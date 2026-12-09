@@ -71,7 +71,7 @@ h2{font-family:var(--pixel);font-size:clamp(30px,3.8vw,52px);font-weight:600;let
 .index-head p{color:var(--graphite);max-width:40ch}
 .index{list-style:none;border-top:1px solid var(--ink)}
 .index.folded li:nth-child(n+4){display:none}
-.index a{position:relative;display:grid;grid-template-columns:9.5rem 1fr auto;gap:24px;align-items:baseline;padding:26px 12px;
+.index a{position:relative;display:grid;grid-template-columns:12.5rem 1fr auto;gap:24px;align-items:baseline;padding:26px 12px;
   border-bottom:1px solid var(--line);text-decoration:none;transition:padding .2s steps(3),color .15s,background-color .15s}
 .index .term{font-family:var(--mono);color:var(--graphite);font-size:14px}
 .index .title{font-size:clamp(20px,2.4vw,30px);font-weight:600;font-stretch:105%;letter-spacing:-.01em}
@@ -153,7 +153,7 @@ h2{font-family:var(--pixel);font-size:clamp(30px,3.8vw,52px);font-weight:600;let
 }
 
 /* pixel cursor: arrow everywhere, pixel hand on anything clickable */
-a,button,.plates img,#lb,#lb img{cursor:var(--cur-hand,pointer)}
+a,button,.plates img,#lb,#lb img{cursor:var(--cur-arrow,default)}
 .contact-block{margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
 .contact-block h3{font-family:var(--pixel);font-weight:600;font-size:24px;letter-spacing:-.02em;color:var(--marker)}
 .contact-block .facts{margin-top:16px}
@@ -312,13 +312,155 @@ a,button,.plates img,#lb,#lb img{cursor:var(--cur-hand,pointer)}
 /* ===== Header bar in the pop-up glass colour (Dec 2026) ===== */
 .top{--ink:#0F181E;--paper:#E9E4D6;--marker:#0F181E;background:rgba(233,228,214,.8);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);color:#0F181E;border:1px solid rgba(8,27,44,.18)}
 .top nav a{color:#0F181E}
+
+/* ===== Sheet numbers: every project is a sheet set (A-01 ...), every plate gets a small title block ===== */
+.sh{font-family:var(--mono);font-weight:500;color:var(--marker);margin-right:.9em}
+.index a:hover .sh,.index a:focus-visible .sh{color:inherit}
+.plates figcaption{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
+.plates figcaption .no{font-family:var(--mono);font-size:12px;color:var(--marker);white-space:nowrap}
+/* ===== Work filter ===== */
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:-16px 0 28px}
+.filt button{font:500 13px var(--mono);color:var(--graphite);background:none;border:1px solid var(--line);border-radius:8px;padding:7px 14px;cursor:inherit;transition:background-color .12s steps(2),color .12s steps(2)}
+.filt button:hover{color:var(--ink);border-color:var(--graphite)}
+.filt button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.index[data-f] li{display:none}
+.index[data-f="studio"] li[data-cat="studio"],.index[data-f="practice"] li[data-cat="practice"],.index[data-f="making"] li[data-cat="making"]{display:block}
+.index[data-f]~.more{display:none}
+/* ===== CAD coordinates: the pointer position read like a drawing's status bar ===== */
+#coord{position:fixed;z-index:19;left:max(16px,calc(var(--gutter) - 20px));bottom:22px;display:flex;align-items:baseline;gap:8px;padding:8px 14px;font:500 13px var(--mono);
+  border-radius:12px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
+#coord.on{opacity:1;transform:none}
+#coord span{color:#4B5964}
+#coord b{font-weight:500;font-variant-numeric:tabular-nums;min-width:7ch;text-align:right}
+@media (hover:none),(max-width:820px){#coord{display:none}}
+
+/* ===== Semester on the project header ===== */
+.p-head .sem{color:var(--graphite);margin-left:.9em}
+/* ===== Pointer ring: a thin ring that trails the cursor, in the project's colour (cream outside projects) ===== */
+#ring{position:fixed;left:0;top:0;z-index:70;width:36px;height:36px;margin:-18px 0 0 -18px;border:1.5px solid var(--marker);border-radius:50%;pointer-events:none;opacity:0;
+  transition:opacity .2s,width .18s cubic-bezier(.2,.8,.2,1),height .18s cubic-bezier(.2,.8,.2,1),margin .18s cubic-bezier(.2,.8,.2,1),background-color .18s}
+#ring.on{opacity:.9}
+#ring.big{width:58px;height:58px;margin:-29px 0 0 -29px;background:color-mix(in srgb,var(--marker) 12%,transparent)}
+#ring.down{width:28px;height:28px;margin:-14px 0 0 -14px}
+@media (hover:none),(prefers-reduced-motion:reduce){#ring{display:none}}
+
+/* ===== The ring replaces the pointer on mouse screens (the header keeps the pixel cursor, the ring hides there) ===== */
+html.ringed body,html.ringed a,html.ringed button,html.ringed .plates img,html.ringed #lb,html.ringed #lb img{cursor:none}
+html.ringed .top,html.ringed .top *{cursor:var(--cur-arrow,default)}
+html.ringed .top{cursor:var(--cur-arrow,default)}
+/* ===== Hero title block: cream, a little see-through ===== */
+.hero-text{--ink:#0F181E;--graphite:#4B5964;--line:rgba(15,24,30,.2);--marker:#0F181E;color:#0F181E;background:rgba(233,228,214,.84);
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-color:rgba(15,24,30,.2)}
+
+/* ===== Hero card turns over on click: front = name, back = contact ===== */
+.hero-text{display:block;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:auto;perspective:1400px;outline:none}
+.tb-in{position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.hero-text.flip .tb-in{transform:rotateY(180deg)}
+.tb-front,.tb-back{-webkit-backface-visibility:hidden;backface-visibility:hidden;border:1px solid rgba(15,24,30,.2);border-radius:10px;background:rgba(233,228,214,.9);position:relative}
+.tb-front{display:grid;grid-template-columns:auto 1fr}
+.tb-back{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:16px 20px}
+.tb-back .bk-k{font:500 13px var(--mono);color:#4B5964}
+.tb-back a{font-size:clamp(17px,1.5vw,21px);font-weight:600;text-decoration:none;padding:2px 8px;margin-left:-8px;border-radius:6px;color:#0F181E;transition:background-color .12s steps(2),color .12s steps(2)}
+.tb-back a:hover,.tb-back a:focus-visible{background:#0F181E;color:#E9E4D6;outline:none}
+.tb-back .bk-s{font-size:14px;color:#4B5964}
+.tb-turn{position:absolute;top:10px;right:12px;font:500 11px var(--mono);color:#4B5964;letter-spacing:.04em}
+.hero-text:focus-visible .tb-front,.hero-text:focus-visible .tb-back{outline:2px solid #C7BFAE;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.tb-in{transition:none}}
+
+/* front face stays dark like the page (the cream is saved for the back, so it doesn't echo the header) */
+.tb-front{--ink:#E9E4D6;--graphite:color-mix(in srgb,#E9E4D6 58%,#0D1419);--line:color-mix(in srgb,#E9E4D6 16%,#0D1419);--marker:#C7BFAE;color:#E9E4D6;
+  background:rgba(13,20,25,.82);border-color:color-mix(in srgb,#E9E4D6 16%,#0D1419)}
+.tb-front .tb-turn{color:color-mix(in srgb,#E9E4D6 58%,#0D1419)}
+
+/* ring inverts whatever is under it (always in contrast), a little larger */
+#ring{width:46px;height:46px;margin:-23px 0 0 -23px;border:2px solid #fff;mix-blend-mode:difference}
+#ring.on{opacity:1}
+#ring.big{width:72px;height:72px;margin:-36px 0 0 -36px;background:rgba(255,255,255,.12)}
+#ring.down{width:36px;height:36px;margin:-18px 0 0 -18px}
+
+/* filled disc: inverts everything under it; shrinks over anything clickable */
+#ring{width:40px;height:40px;margin:-20px 0 0 -20px;border:0;background:#fff;mix-blend-mode:difference}
+#ring.big{width:18px;height:18px;margin:-9px 0 0 -9px;background:#fff}
+#ring.down{width:12px;height:12px;margin:-6px 0 0 -6px}
+
+/* hero symbol field: no disc, the pixel cursor comes back (the symbols already react to the pointer) */
+html.ringed #field{cursor:var(--cur-arrow,default)}
+
+/* the pixel hand, used sparingly: header links and a clickable hero symbol */
+html.ringed .top a,html.ringed .top button{cursor:var(--cur-hand,pointer)}
+
+/* hero field: the disc between symbols, the pixel hand on a clickable symbol, no arrow */
+html.ringed #field,html.ringed #field *{cursor:none!important}
+#ring.off{opacity:0!important}
+
+/* ===== Header search (replaces the name; the scale figure stays as the home link) ===== */
+.top .hs{position:relative;flex:0 1 420px;margin:0 auto 0 18px;display:flex;align-items:center}
+.hs-ic{position:absolute;left:12px;width:14px;height:14px;color:#4B5964;pointer-events:none}
+#hs-in{width:100%;height:38px;padding:0 40px 0 34px;border:1px solid rgba(15,24,30,.18);border-radius:10px;background:rgba(15,24,30,.06);
+  font:500 14px var(--mono);color:#0F181E;outline:none;-webkit-appearance:none;appearance:none;transition:background-color .15s,border-color .15s}
+#hs-in::placeholder{color:#4B5964}
+#hs-in:focus{background:rgba(255,255,255,.5);border-color:#0F181E}
+#hs-in::-webkit-search-cancel-button{display:none}
+.hs kbd{position:absolute;right:9px;font:500 11px var(--mono);color:#4B5964;border:1px solid rgba(15,24,30,.25);border-radius:4px;padding:1px 6px;pointer-events:none}
+#hs-in:focus~kbd,#hs-in:not(:placeholder-shown)~kbd{display:none}
+#hs-out{position:absolute;left:0;right:0;top:calc(100% + 10px);margin:0;padding:6px;list-style:none;max-height:min(60vh,440px);overflow:auto}
+#hs-out a{display:grid;grid-template-columns:22px 1fr auto;gap:2px 10px;align-items:center;padding:8px 10px;border-radius:8px;color:#0F181E;text-decoration:none}
+#hs-out a .pix{width:18px;height:18px;color:var(--c);grid-row:span 2}
+#hs-out a b{font-weight:600;font-size:15px}
+#hs-out a .sh{font:500 11px var(--mono);color:#4B5964;grid-row:span 2}
+#hs-out a>svg{grid-row:1/3;grid-column:1;width:18px;height:18px;color:var(--c)}
+#hs-out a b{grid-column:2}#hs-out a .sh{grid-column:3;grid-row:1/3}
+#hs-out a small{grid-column:2;grid-row:2;min-width:0;font:500 12px var(--mono);color:#4B5964;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hs-out a small mark{background:none;color:#0F181E;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--c)}
+#hs-out a[aria-selected="true"],#hs-out a:hover{background:var(--c);color:#0F181E}
+#hs-out a[aria-selected="true"]>svg,#hs-out a:hover>svg{color:#0F181E}
+#hs-out a[aria-selected="true"] small,#hs-out a:hover small,#hs-out a[aria-selected="true"] .sh,#hs-out a:hover .sh{color:#0F181E}
+#hs-out .none{white-space:normal;padding:10px 12px;font:500 13px var(--mono);color:#4B5964}
+@media (max-width:700px){.top .hs{margin:0 12px 0 10px}#hs-in{height:34px;font-size:13px}.hs kbd{display:none}}
+
+/* ===== Work list: see-through rows, smooth slide, floating plate preview ===== */
+.index{border-top:0;display:grid;gap:8px}
+.index a{border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);background:color-mix(in srgb,var(--ink) 4%,transparent);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transition:padding .5s cubic-bezier(.2,.8,.2,1),color .25s,background-color .3s,border-color .3s}
+.index a:hover,.index a:focus-visible{background:color-mix(in srgb,var(--c) 94%,transparent);border-color:transparent}
+.index a{row-gap:0}.index .strip{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1)}
+.index .strip>span{overflow:hidden;display:flex;gap:10px;min-height:0}
+.index .strip img{height:clamp(90px,11vw,150px);aspect-ratio:4/3;flex:0 1 auto;min-width:0;object-fit:cover;border-radius:6px;margin-top:18px;
+  opacity:0;transform:translateY(10px);transition:opacity .3s,transform .5s cubic-bezier(.2,.8,.2,1);background:color-mix(in srgb,var(--paper) 30%,transparent)}
+.index a:hover .strip,.index a:focus-visible .strip{grid-template-rows:1fr;transition-delay:.18s}
+.index a:hover .strip img,.index a:focus-visible .strip img{opacity:1;transform:none;transition-delay:calc(.25s + var(--i) * .06s)}
+@media (hover:none){.index .strip{display:none}}
+@media (prefers-reduced-motion:reduce){.index a,.index .strip,.index .strip img{transition:none}}
+
+.index .term .sem,#pop .term .sem,.others .term .sem{display:block;margin-top:2px;font-size:12px;opacity:.75}
+
+.term .yr{display:none}
+.index .term .sem,#pop .term .sem,.others .term .sem{display:inline;margin:0;font-size:inherit;opacity:1}
+.index .term .sh,#pop .term .sh{margin-right:.7em}
+.p-head .term .sem{margin-left:0}
+.p-head .term .sh{margin-right:.9em}
+
+/* sheet numbers readable everywhere: the row's own colour on dark, dark ink on the cream pop-up */
+.index .term .sh{color:var(--c)}
+.index a:hover .term .sh,.index a:focus-visible .term .sh{color:inherit}
+#pop .term .sh{color:#0F181E}
+#pop .term .sem{color:#4B5964}
+.index .term .sem{color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.index a:hover .term .sem,.index a:focus-visible .term .sem{color:inherit}
 </style>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><div class="bm"></div><div class="bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Laying out the sheets</p></div>
 <script>try{if(sessionStorage.getItem('ac-boot')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('boot').remove()}catch(e){}</script>
 <header class="top">
-  <a class="name" href="#" aria-label="Ali Çolak, back to top"><svg class="me" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h1v1h-1zM4 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1z"/></svg>Ali Çolak</a>
+  <a class="name" href="#" aria-label="Ali Çolak, back to top"><svg class="me" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h1v1h-1zM4 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1z"/></svg></a>
+  <div class="hs" role="search">
+    <svg class="hs-ic" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M2 0h3v1h-3zM1 1h1v1h-1zM5 1h1v1h-1zM0 2h1v3h-1zM6 2h1v3h-1zM1 5h1v1h-1zM5 5h1v1h-1zM2 6h3v1h-3zM6 6h1v1h-1zM7 7h1v1h-1zM8 8h1v1h-1z"/></svg>
+    <input id="hs-in" type="search" placeholder="Search works, places, drawings" autocomplete="off" spellcheck="false" aria-label="Search the portfolio" aria-controls="hs-out" aria-expanded="false">
+    <kbd>/</kbd>
+    <ul id="hs-out" class="glass" role="listbox" hidden></ul>
+  </div>
   <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </header>
 <div class="progress" aria-hidden="true"><span></span></div>
@@ -326,8 +468,10 @@ a,button,.plates img,#lb,#lb img{cursor:var(--cur-hand,pointer)}
 <div id="wipe" aria-hidden="true"></div>
 <div id="wipe-mark" aria-hidden="true"></div>
 <div id="datum" class="glass" aria-hidden="true"><svg class="me" viewBox="0 0 9 9" shape-rendering="crispEdges"><path class="a" fill="currentColor" d="M3 0h1v1h-1zM4 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1z"/><path class="b" fill="currentColor" d="M3 0h1v1h-1zM4 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM2 7h1v1h-1zM6 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1z"/></svg><svg viewBox="0 0 9 7" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h9v1h-9zM1 1h1v1h-1zM7 1h1v1h-1zM2 2h1v1h-1zM6 2h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM4 4h1v1h-1zM0 6h9v1h-9z"/></svg><span class="lv">±0.00</span><span class="at"></span></div>
+<div id="coord" class="glass" aria-hidden="true"><span>X</span><b class="x">0.00</b><span>Y</span><b class="y">0.00</b></div>
 <div id="grid" aria-hidden="true"></div>
 <div id="loupe" aria-hidden="true"></div>
+<div id="ring" aria-hidden="true"></div>
 <div id="toast" class="glass" role="status" aria-live="polite"></div>
 <div id="ctx" class="glass" role="menu" aria-label="Site menu">
   <button type="button" role="menuitem" data-act="view">View this plate larger</button>
@@ -346,10 +490,22 @@ a,button,.plates img,#lb,#lb img{cursor:var(--cur-hand,pointer)}
 <main>
 <section class="hero" aria-label="Introduction" data-bg="#0D1419" data-accent="#C7BFAE">
   <canvas id="field" aria-hidden="true"></canvas>
-  <div class="hero-text">
+  <div class="hero-text" role="button" tabindex="0" aria-label="Turn the card for contact details">
+    <div class="tb-in">
+      <div class="tb-front">
     <div class="tb-mark"><svg class="me" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h1v1h-1zM4 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1z"/></svg></div><h1>Ali Çolak</h1>
     <p class="kicker">Architecture Portfolio, 2023–2026</p>
     <p>Architecture student at Istanbul Technical University, working between the city, the model table and the drawing.</p>
+        <span class="tb-turn" aria-hidden="true">Turn</span>
+      </div>
+      <div class="tb-back">
+        <span class="bk-k">Contact</span>
+        <a href="mailto:acolak22@itu.edu.tr">acolak22@itu.edu.tr</a>
+        <a href="Ali-Colak-Portfolio.pdf" download>Download portfolio (PDF)</a>
+        <span class="bk-s">Istanbul Technical University, Architecture</span>
+        <span class="tb-turn" aria-hidden="true">Turn</span>
+      </div>
+    </div>
   </div>
   <a id="hcard" class="glass" href="#"><img alt=""><span class="term"></span><b></b><em>Open project</em></a>
   <div class="hint">Move across the sheet, click a symbol</div>
@@ -360,16 +516,17 @@ a,button,.plates img,#lb,#lb img{cursor:var(--cur-hand,pointer)}
     <h2>Work 2023–2026</h2>
     <p>Studio projects, an internship and coursework, newest first. Each project brings its own colour.</p>
   </div>
+  <div class="filt" role="group" aria-label="Filter projects"><button type="button" aria-pressed="true" data-f="">All</button><button type="button" aria-pressed="false" data-f="studio">Studio</button><button type="button" aria-pressed="false" data-f="practice">Practice</button><button type="button" aria-pressed="false" data-f="making">Making</button></div>
   <ul class="index folded">
-    <li><a href="#lisnave" style="--c:#E2463A"><span class="term">2026–27 Fall</span><span class="title">Old Lisnave, Almada</span><span class="kind">Studio, in progress</span></a></li>
-    <li><a href="#survey" style="--c:#A9C1D6"><span class="term">2026–27 Fall</span><span class="title">Measured Survey, Cedid Ali Paşa</span><span class="kind">Survey and restoration</span></a></li>
-    <li><a href="#notperfect" style="--c:#D9A45C"><span class="term">Summer 2026</span><span class="title">Not-Perfect, Kurtuluş</span><span class="kind">Internship, Base Architect</span></a></li>
-    <li><a href="#hotel" style="--c:#E0708C"><span class="term">2025–26 Spring</span><span class="title">Boutique Hotel, Kılıçalipaşa</span><span class="kind">Studio</span></a></li>
-    <li><a href="#uncanny" style="--c:#D99A8E"><span class="term">2025–26 Fall</span><span class="title">The Uncanny</span><span class="kind">Studio</span></a></li>
-    <li><a href="#karasurlari" style="--c:#B4CB8C"><span class="term">2024–25 Spring</span><span class="title">Karasurları Healing Centre</span><span class="kind">Studio</span></a></li>
-    <li><a href="#model" style="--c:#F0A443"><span class="term">2024–25 Spring</span><span class="title">1:20 Section Model</span><span class="kind">Building Elements Design</span></a></li>
-    <li><a href="#atlas" style="--c:#74CEC6"><span class="term">2024–25 Fall</span><span class="title">Atlas, Cibali</span><span class="kind">Studio</span></a></li>
-    <li><a href="#bio" style="--c:#D2AE7E"><span class="term">2023–24 Spring</span><span class="title">Biomaterial Studies</span><span class="kind">Studio</span></a></li>
+    <li data-cat="studio"><a href="#lisnave" style="--c:#E2463A"><span class="term">2026–27 Fall</span><span class="title">Old Lisnave, Almada</span><span class="kind">Studio, in progress</span></a></li>
+    <li data-cat="practice"><a href="#survey" style="--c:#A9C1D6"><span class="term">2026–27 Fall</span><span class="title">Measured Survey, Cedid Ali Paşa</span><span class="kind">Survey and restoration</span></a></li>
+    <li data-cat="practice"><a href="#notperfect" style="--c:#D9A45C"><span class="term">Summer 2026</span><span class="title">Not-Perfect, Kurtuluş</span><span class="kind">Internship, Base Architect</span></a></li>
+    <li data-cat="studio"><a href="#hotel" style="--c:#E0708C"><span class="term">2025–26 Spring</span><span class="title">Boutique Hotel, Kılıçalipaşa</span><span class="kind">Studio</span></a></li>
+    <li data-cat="studio"><a href="#uncanny" style="--c:#D99A8E"><span class="term">2025–26 Fall</span><span class="title">The Uncanny</span><span class="kind">Studio</span></a></li>
+    <li data-cat="studio"><a href="#karasurlari" style="--c:#B4CB8C"><span class="term">2024–25 Spring</span><span class="title">Karasurları Healing Centre</span><span class="kind">Studio</span></a></li>
+    <li data-cat="making"><a href="#model" style="--c:#F0A443"><span class="term">2024–25 Spring</span><span class="title">1:20 Section Model</span><span class="kind">Building Elements Design</span></a></li>
+    <li data-cat="studio"><a href="#atlas" style="--c:#74CEC6"><span class="term">2024–25 Fall</span><span class="title">Atlas, Cibali</span><span class="kind">Studio</span></a></li>
+    <li data-cat="making"><a href="#bio" style="--c:#D2AE7E"><span class="term">2023–24 Spring</span><span class="title">Biomaterial Studies</span><span class="kind">Studio</span></a></li>
   </ul>
   <button type="button" class="btn more" aria-expanded="false" aria-controls="projects" aria-label="Show all projects"><span class="more-t" aria-hidden="true"><span>Show all projects</span><span>Hide projects</span></span></button>
 </section>
@@ -568,7 +725,7 @@ document.querySelectorAll('section.project').forEach(p => p.querySelector('h3').
   // every symbol belongs to one project: its colour near the pointer, its card when clicked
   const toPts = r => { const p = []; r.forEach((row, y) => [...row].forEach((ch, x) => ch === '#' && p.push([x - 4, y - 4]))); return p; };
   const PROJ = [...document.querySelectorAll('section.project')].map(p => ({id: p.id, accent: p.dataset.accent,
-    title: p.querySelector('h3').textContent, pts: toPts(MARKS[p.id]), term: p.querySelector('.term').textContent, img: p.querySelector('.plates img')?.getAttribute('src') || ''}));
+    title: p.querySelector('h3').textContent, pts: toPts(MARKS[p.id]), term: (m => m ? 'Semester ' + ((+m[1] - 2023) * 2 + (m[2] === 'Fall' ? 1 : 2)) : 'Internship')(p.querySelector('.term').textContent.match(/(\d{4})–\d{2} (Fall|Spring)/)), img: p.querySelector('.plates img')?.getAttribute('src') || ''}));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let W, H, dpr, cells = [], mouse = {x: -9999, y: -9999, active: false}, t = 0;
   const STEP = () => innerWidth < 700 ? 54 : 70;
@@ -596,7 +753,7 @@ document.querySelectorAll('section.project').forEach(p => p.querySelector('h3').
   let hole = null, hover = null;
   const parts = []; // pixel confetti after a click
   function pick(x, y) {
-    const s = STEP(); let best = null, bd = s * .55;
+    const s = STEP(); let best = null, bd = s * .32; // only right on a symbol (the gaps show the disc)
     for (const c of cells) {
       if (hole && c.x > hole.l && c.x < hole.r && c.y > hole.t && c.y < hole.b) continue;
       const d = Math.hypot(x - c.x, y - c.y); if (d < bd) { bd = d; best = c; }
@@ -873,7 +1030,7 @@ document.addEventListener('click', e => {
   const about = document.querySelector('#about > div:nth-child(2)'), contact = document.getElementById('contact');
   const build = {
     work: () => '<h2>Work</h2><ul>' + [...document.querySelectorAll('#work .index a')].map(a =>
-      `<li><a href="${a.getAttribute('href')}" style="--c:${a.style.getPropertyValue('--c')}"><span class="term">${a.querySelector('.term').textContent}</span><span class="title">${a.querySelector('.title').innerHTML}</span></a></li>`).join('') + '</ul>',
+      `<li><a href="${a.getAttribute('href')}" style="--c:${a.style.getPropertyValue('--c')}"><span class="term">${a.querySelector('.term').innerHTML}</span><span class="title">${a.querySelector('.title').innerHTML}</span></a></li>`).join('') + '</ul>',
     about: () => '<h2>About</h2>' + [...about.children].filter(n => n !== contact).map(n => n.outerHTML).join(''),
     contact: () => '<h2>Contact</h2>' + [...contact.children].filter(n => n.tagName !== 'H3').map(n => n.outerHTML).join('')
   };
@@ -915,7 +1072,7 @@ document.documentElement.classList.toggle('grid-on', prefs.get('grid', false));
 // loupe: a round lens that magnifies plates under the pointer (mouse only)
 const loupe = (() => {
   const L = document.getElementById('loupe'), Z = 2.6, R = 95;
-  let on = prefs.get('loupe', true);
+  let on = prefs.get('loupe', false); // off by default: the ring shows over plates; the right-click menu turns the lens on
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   document.addEventListener('pointermove', e => {
     const im = on && fine && !document.getElementById('ctx').classList.contains('on') && e.target.closest && e.target.closest('.plates img');
@@ -1012,6 +1169,184 @@ const loupe = (() => {
     d.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => d.classList.remove('on'), 1400);
   }, {passive: true});
 })();
+
+/* ===== Sheet numbers on the list, the project titles and every plate ===== */
+(() => {
+  const ids = [...document.querySelectorAll('section.project')].map(p => p.id), no = id => 'A-' + String(ids.indexOf(id) + 1).padStart(2, '0');
+  document.querySelectorAll('#work .index a').forEach(a => a.querySelector('.term').insertAdjacentHTML('afterbegin', `<b class="sh">${no(a.getAttribute('href').slice(1))}</b>`));
+  document.querySelectorAll('section.project').forEach(p => {
+    p.querySelector('.p-head .term').insertAdjacentHTML('afterbegin', `<b class="sh">${no(p.id)}</b>`);
+    p.querySelectorAll('.plates figcaption').forEach((f, i) => f.innerHTML = `<span>${f.innerHTML}</span><span class="no">${no(p.id)}.${String(i + 1).padStart(2, '0')}</span>`);
+  });
+})();
+/* ===== Work filter: Studio / Practice / Making ===== */
+(() => {
+  const list = document.querySelector('#work .index'), bs = [...document.querySelectorAll('.filt button')];
+  bs.forEach(b => b.addEventListener('click', () => {
+    bs.forEach(x => x.setAttribute('aria-pressed', x === b));
+    if (b.dataset.f) list.dataset.f = b.dataset.f; else delete list.dataset.f;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) [...list.children].filter(li => li.offsetParent).forEach((li, i) =>
+      li.animate([{opacity: 0, transform: 'translateY(10px)'}, {opacity: 1, transform: 'none'}], {duration: 260, delay: i * 40, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards'}));
+    dispatchEvent(new Event('scroll'));
+  }));
+})();
+/* ===== CAD coordinates: shown while the pointer moves, once the hero's title block is out of the way ===== */
+(() => {
+  const c = document.getElementById('coord'), x = c.querySelector('.x'), y = c.querySelector('.y');
+  if (!matchMedia('(hover: hover)').matches) return;
+  let t, raf = 0, ev;
+  const draw = () => { raf = 0; x.textContent = (ev.pageX / 10).toFixed(2); y.textContent = ((document.documentElement.scrollHeight - ev.pageY) / 10).toFixed(2); };
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    ev = e; if (!raf) raf = requestAnimationFrame(draw);
+    const show = scrollY > innerHeight * .6 && !document.querySelector('#lb.on, #ctx.on');
+    c.classList.toggle('on', show); clearTimeout(t); t = setTimeout(() => c.classList.remove('on'), 1400);
+  }, {passive: true});
+})();
+
+/* ===== Semester number next to the term (first year 2023–24 = semesters 1 and 2) ===== */
+document.querySelectorAll('section.project .p-head .term').forEach(t => {
+  const m = t.textContent.match(/(\d{4})–\d{2} (Fall|Spring)/);
+  t.insertAdjacentHTML('beforeend', `<span class="sem">${m ? 'Semester ' + ((+m[1] - 2023) * 2 + (m[2] === 'Fall' ? 1 : 2)) : 'Internship'}</span>`);
+});
+/* ===== Pointer ring ===== */
+(() => {
+  const r = document.getElementById('ring'), lp = document.getElementById('loupe');
+  if (!matchMedia('(hover: hover)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('ringed');
+  let x = -99, y = -99, rx = x, ry = y, raf = 0;
+  const step = () => {
+    rx += (x - rx) * .45; ry += (y - ry) * .45;
+    r.style.transform = `translate(${rx}px,${ry}px)`;
+    raf = Math.abs(x - rx) + Math.abs(y - ry) > .3 ? requestAnimationFrame(step) : 0;
+  };
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(step);
+    r.classList.toggle('on', !lp.classList.contains('on') && !e.target.closest('.top, #field'));
+    r.classList.toggle('big', !!e.target.closest('a,button,.plates figure,#hcard,.hero-text'));
+  }, {passive: true});
+  addEventListener('pointerdown', () => r.classList.add('down'));
+  addEventListener('pointerup', () => r.classList.remove('down'));
+  document.addEventListener('mouseleave', () => r.classList.remove('on'));
+})();
+
+/* ===== Hero card: click (or Enter / Space) turns it over ===== */
+(() => {
+  const c = document.querySelector('.hero-text');
+  const turn = () => { c.classList.toggle('flip'); c.setAttribute('aria-label', c.classList.contains('flip') ? 'Turn the card back' : 'Turn the card for contact details'); };
+  c.addEventListener('click', e => { if (!e.target.closest('a')) turn(); });
+  c.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === c) { e.preventDefault(); turn(); } });
+})();
+
+/* ===== Header search: smart, runs in the page (synonyms TR/EN, typos, semesters, quick actions) ===== */
+(() => {
+  const inp = document.getElementById('hs-in'), out = document.getElementById('hs-out'); if (!inp) return;
+  const norm = t => t.toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const esc = t => t.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  // words people may type (Turkish or loose English) -> words that are in the texts
+  const SYN = {
+    maket: ['model'], model: ['model', 'maquette'], otel: ['hotel'], hotel: ['hotel'], staj: ['internship', 'base architect'], intern: ['internship'], ofis: ['office'], practice: ['internship', 'survey'],
+    rolove: ['survey', 'measured'], restorasyon: ['restoration'], restore: ['restoration'], cami: ['mosque', 'mescidi'], mescit: ['mescidi', 'mosque'], olcum: ['measured', 'survey'],
+    tersane: ['shipyard'], liman: ['shipyard', 'tagus'], portekiz: ['lisbon', 'almada'], lizbon: ['lisbon'], portugal: ['lisbon'],
+    saglik: ['healing'], sifa: ['healing'], hastane: ['healing'], health: ['healing'], bostan: ['bostans', 'gardens'], bahce: ['gardens', 'bostans'], sur: ['walls'], surlar: ['walls'],
+    kutuphane: ['library', 'study'], kitap: ['library', 'atlas'], egitim: ['study'], halic: ['golden horn'], kafe: ['cafeteria'],
+    biyo: ['bio'], malzeme: ['material'], kolaj: ['collage'], aks: ['axonometric'], aksonometri: ['axonometric'],
+    plan: ['plan'], kesit: ['section'], cephe: ['elevation', 'façade', 'facade'], gorunus: ['elevation'], vaziyet: ['site'], analiz: ['analysis'], diyagram: ['diagram'], eskiz: ['sketch', 'concept'], render: ['render'], gorsel: ['render'],
+    bar: ['bar'], meyhane: ['bar'], tekinsiz: ['uncanny'], garip: ['uncanny'], korku: ['uncanny'], kent: ['urban', 'city'], sehir: ['urban', 'city'],
+    sketchup: ['sketchup'], autocad: ['autocad', 'cad'], cad: ['cad', 'autocad'], d5: ['d5'], ai: ['ai'], yapay: ['ai'],
+    istanbul: ['istanbul', 'cihangir', 'kurtulus', 'cibali', 'golden horn', 'land walls'], lisbon: ['lisbon', 'almada']
+  };
+  const ACT = [
+    {k: ['contact', 'iletisim', 'mail', 'email', 'eposta', 'e-posta', 'ulas', 'phone', 'telefon', 'tel', 'hire', 'reach'], t: 'Email Ali', d: 'acolak22@itu.edu.tr', href: 'mailto:acolak22@itu.edu.tr'},
+    {k: ['cv', 'resume', 'pdf', 'download', 'indir', 'portfolio', 'portfolyo'], t: 'Download the portfolio', d: 'PDF, all projects', href: 'Ali-Colak-Portfolio.pdf', dl: 1},
+    {k: ['about', 'hakkinda', 'who', 'kim', 'ali', 'colak', 'bio me', 'itu', 'school', 'okul', 'universite'], t: 'About Ali', d: 'Architecture student at ITU', fn: () => document.querySelector('.top nav a[href="#about"]').click()},
+    {k: ['random', 'surprise', 'rastgele', 'sasirt', 'any'], t: 'Surprise me', d: 'Open a random project', fn: () => { const l = [...document.querySelectorAll('#work .index a')]; l[Math.random() * l.length | 0].click(); }},
+    {k: ['all', 'hepsi', 'tum', 'projects', 'projeler', 'works', 'isler'], t: 'All works', d: 'The full list', href: '#work'}
+  ];
+  const idx = [...document.querySelectorAll('section.project')].map((p, n) => {
+    const li = document.querySelector(`#work .index a[href="#${p.id}"]`), term = (p.querySelector('.term').textContent.match(/\d{4}–\d{2} (?:Fall|Spring)|Summer \d{4}/) || [''])[0];
+    const m = term.match(/(\d{4})–(\d{2}) (Fall|Spring)/), sem = m ? (+m[1] - 2023) * 2 + (m[3] === 'Fall' ? 1 : 2) : 0;
+    const parts = [p.querySelector('h3').textContent, term, li?.querySelector('.kind')?.textContent || '', sem ? `Semester ${sem}` : 'Internship, practice',
+      ...[...p.querySelectorAll('.p-info dd')].map(d => d.textContent), p.querySelector('.p-info p')?.textContent || '',
+      ...[...p.querySelectorAll('.plates figcaption')].map(f => (f.querySelector('span') || f).textContent)].map(t => t.trim()).filter(Boolean);
+    return {id: p.id, n, sem, years: m ? [m[1], '20' + m[2]] : ['2026'], c: li ? li.style.getPropertyValue('--c') : p.dataset.accent, title: parts[0], no: 'A-' + String(n + 1).padStart(2, '0'), parts, all: norm(parts.join(' '))};
+  });
+  const vocab = [...new Set(idx.flatMap(r => r.all.split(/[^a-z0-9]+/)).filter(w => w.length > 3))];
+  const lev = (a, b) => { if (Math.abs(a.length - b.length) > 1) return 2; const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let pr = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, pr + (a[i - 1] === b[j - 1] ? 0 : 1)); pr = t; } } return d[b.length]; };
+  const STOP = new Set(['the', 'a', 'an', 'of', 'and', 've', 'ile', 'bir', 'in', 'on', 'with', 'show', 'me', 'goster', 'proje', 'project', 'projesi', 'projeleri', 'var', 'mi', 'mı', 'hangi', 'which', 'nerede', 'where', 'what', 'ne', 'olan', 'icin', 'for', 'da', 'de', 'en', 'most', 'the', 'my', 'your', 'his', 'ali\'s']);
+  // a word -> the terms it can stand for
+  const expand = w => {
+    const set = new Set([w]);
+    for (const k in SYN) if (w === k || (k.length > 3 && w.startsWith(k))) SYN[k].forEach(x => set.add(norm(x)));
+    const ana = x => [...x].sort().join('');
+    if (set.size === 1 && w.length > 4 && !idx.some(r => r.all.includes(w))) vocab.forEach(v => { if (lev(w, v) <= 1 || (v.length === w.length && ana(v) === ana(w)) || (v.length > w.length && lev(w, v.slice(0, w.length)) <= 1 && w.length > 5)) set.add(v); });
+    return [...set];
+  };
+  let sel = -1;
+  const mark = (txt, terms) => { const n = norm(txt); for (const t of terms) { const i = n.indexOf(t); if (i >= 0) { let a = Math.max(0, i - 28), pre = txt.slice(a, i); if (a) pre = '… ' + pre.replace(/^\S*\s/, ''); return esc(pre) + '<mark>' + esc(txt.slice(i, i + t.length)) + '</mark>' + esc(txt.slice(i + t.length)); } } return null; };
+  const row = (href, c, icon, title, no, sub, extra = '') => `<li><a href="${href}" role="option" style="--c:${c}"${extra}>${icon}<b>${esc(title)}</b><span class="sh">${no}</span><small>${sub}</small></a></li>`;
+  const plus = '<svg viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M4 0h1v9h-1zM0 4h9v1h-9z"/></svg>';
+  const render = () => {
+    const raw = inp.value.trim(), q = norm(raw); sel = -1;
+    if (!q) { out.innerHTML = '<li class="none">Try: model, Istanbul, plans, internship, 4. semester, contact</li>'; out.hidden = false; inp.setAttribute('aria-expanded', 'true'); return; }
+    let words = q.split(/[\s,.;:?!]+/).filter(w => w && !STOP.has(w));
+    // semester / year / newest questions
+    const semQ = q.match(/(\d)\s*\.?\s*(?:semester|donem|yariyil)|(?:semester|donem)\s*(\d)/), yrQ = q.match(/20\d\d/);
+    const newest = /(latest|newest|recent|current|son |en son|yeni|guncel)/.test(q + ' '), oldest = /(oldest|first|ilk|eski)/.test(q);
+    if (semQ || yrQ || newest || oldest) words = words.filter(w => !/^\d|semester|donem|yariyil|latest|newest|recent|current|son|yeni|guncel|oldest|first|ilk|eski/.test(w));
+    const acts = ACT.filter(a => a.k.some(k => q === k || (k.length > 2 && q.startsWith(k)) || words.includes(k)));
+    const groups = words.map(expand);
+    let res = idx.map(r => {
+      if (semQ && r.sem !== +(semQ[1] || semQ[2])) return null;
+      if (yrQ && !r.years.includes(yrQ[0])) return null;
+      if (!groups.every(g => g.some(t => r.all.includes(t)))) return null;
+      const terms = groups.flat(), tn = norm(r.title);
+      const score = groups.reduce((s, g) => s + (g.some(t => tn.includes(t)) ? 3 : 1), 0) - r.n * .01 * (oldest ? -1 : 1);
+      let sub = null; for (const t of r.parts.slice(1)) { sub = mark(t, terms.filter(x => x.length > 1)); if (sub) break; }
+      return {...r, score, sub: sub || esc(r.parts[1] + (r.sem ? ', semester ' + r.sem : ', internship'))};
+    }).filter(Boolean).sort((a, b) => b.score - a.score);
+    if (newest || oldest) res = (oldest ? res.sort((a, b) => b.n - a.n) : res.sort((a, b) => a.n - b.n)).slice(0, words.length ? 9 : 1);
+    if (acts.length && !groups.length) res = [];
+    const html = acts.map(a => row(a.href || '#', '#C7BFAE', plus, a.t, '', esc(a.d), (a.dl ? ' download' : '') + (a.fn ? ` data-act="${ACT.indexOf(a)}"` : ''))).join('')
+      + res.map(r => row('#' + r.id, r.c, pixSVG(r.id), r.title, r.no, r.sub)).join('');
+    out.innerHTML = html || '<li class="none">Nothing for that yet. Try a place, a drawing type or a course.</li>';
+    out.hidden = false; inp.setAttribute('aria-expanded', 'true');
+  };
+  const move = d => { const o = [...out.querySelectorAll('a')]; if (!o.length) return; sel = (sel + d + o.length) % o.length; o.forEach((a, i) => a.setAttribute('aria-selected', i === sel)); o[sel].scrollIntoView({block: 'nearest'}); };
+  const close = () => { out.hidden = true; inp.setAttribute('aria-expanded', 'false'); };
+  inp.addEventListener('input', render);
+  inp.addEventListener('focus', render);
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Enter') { const a = out.querySelectorAll('a')[Math.max(sel, 0)]; if (a) { e.preventDefault(); a.click(); } }
+    else if (e.key === 'Escape') { inp.value = ''; close(); inp.blur(); }
+  });
+  out.addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a) return;
+    if (a.dataset.act) { e.preventDefault(); e.stopPropagation(); ACT[+a.dataset.act].fn(); }
+    inp.value = ''; close(); inp.blur();
+  });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('.hs')) close(); });
+  document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); inp.focus(); } });
+})();
+
+/* ===== Work list: which semester of school each project was (same rule as the project headers) ===== */
+document.querySelectorAll('#work .index a .term').forEach(t => {
+  const m = t.textContent.match(/(\d{4})–\d{2} (Fall|Spring)/);
+  t.insertAdjacentHTML('beforeend', `<span class="sem">${m ? 'Semester ' + ((+m[1] - 2023) * 2 + (m[2] === 'Fall' ? 1 : 2)) : 'Internship'}</span>`);
+});
+/* ===== Work list: the hovered row opens to a strip of its plates ===== */
+document.querySelectorAll('#work .index a').forEach(a => {
+  const imgs = [...document.querySelectorAll(`${a.getAttribute('href')} .plates img`)].slice(0, 4);
+  if (imgs.length) a.insertAdjacentHTML('beforeend', `<span class="strip" aria-hidden="true"><span>${imgs.map((im, i) => `<img src="${im.getAttribute('src')}" alt="" loading="lazy" style="--i:${i}">`).join('')}</span></span>`);
+});
+
+/* ===== Show the school semester only: the calendar term stays in the page (search reads it) but is hidden ===== */
+document.querySelectorAll('#work .index .term, section.project .p-head .term').forEach(t => {
+  [...t.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).forEach(n => { const y = document.createElement('span'); y.className = 'yr'; y.textContent = n.textContent; n.replaceWith(y); });
+});
 </script>
 </body>
 </html>
