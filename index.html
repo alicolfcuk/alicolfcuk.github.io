@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#0D1419">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ali Çolak, Architecture Portfolio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-2%20-2%2013%2013%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%22-2%22%20y%3D%22-2%22%20width%3D%2213%22%20height%3D%2213%22%20rx%3D%222%22%20fill%3D%22%230D1419%22/%3E%3Cpath%20fill%3D%22%23E9E4D6%22%20d%3D%22M3%200h1v1h-1zM4%200h1v1h-1zM3%201h1v1h-1zM4%201h1v1h-1zM2%202h1v1h-1zM3%202h1v1h-1zM4%202h1v1h-1zM5%202h1v1h-1zM1%203h1v1h-1zM3%203h1v1h-1zM4%203h1v1h-1zM6%203h1v1h-1zM7%203h1v1h-1zM3%204h1v1h-1zM4%204h1v1h-1zM7%204h1v1h-1zM3%205h1v1h-1zM4%205h1v1h-1zM3%206h1v1h-1zM5%206h1v1h-1zM3%207h1v1h-1zM5%207h1v1h-1zM2%208h1v1h-1zM3%208h1v1h-1zM5%208h1v1h-1zM6%208h1v1h-1z%22/%3E%3C/svg%3E">
 <meta name="description" content="Architecture portfolio of Ali Çolak, Istanbul Technical University.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +42,7 @@ a{color:inherit}
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top a{text-decoration:none}
 .top .name{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;font-size:17px;letter-spacing:-.01em}
-.top .name i{width:8px;height:8px;background:var(--marker);box-shadow:3px 3px 0 color-mix(in srgb,var(--marker) 35%,transparent)}
+.top .name .me{width:18px;height:18px;color:var(--marker)}
 .top nav{display:flex;gap:clamp(24px,3vw,48px);font-size:16px}
 .top nav a{color:var(--graphite);padding:4px 8px;margin:-4px -8px;transition:color .15s,background-color .15s}
 .top nav a:hover{color:var(--ink)}
@@ -53,10 +54,12 @@ a{color:inherit}
 /* hero */
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;border-bottom:1px solid var(--line);padding:0}
 #field{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:none;image-rendering:pixelated}
-.hero-text{position:absolute;left:50%;top:calc(50% + var(--header) / 2);transform:translate(-50%,-50%);width:calc(100% - 2 * var(--gutter));max-width:640px;text-align:center;pointer-events:none}
-.hero h1 svg{display:block;margin:0 auto;width:clamp(260px,40vw,540px);height:auto}
-.hero p{margin:clamp(20px,3vh,32px) auto 0;max-width:36ch;font-size:clamp(17px,1.6vw,21px);color:var(--graphite)}
-.hint{font-family:var(--mono);position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:clamp(28px,6vh,56px);font-size:13px;color:var(--graphite);pointer-events:none}
+.hero-text{position:absolute;left:var(--gutter);bottom:clamp(24px,5vh,48px);width:calc(100% - 2 * var(--gutter));max-width:520px;pointer-events:none;display:grid;grid-template-columns:auto 1fr;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--paper) 88%,transparent)}
+.tb-mark{grid-row:1/4;display:flex;align-items:center;padding:0 clamp(14px,2vw,24px);border-right:1px solid var(--line);color:var(--marker)}
+.tb-mark .me{width:clamp(40px,5vw,64px);height:auto;display:block}
+.hero h1{font-size:clamp(30px,3.6vw,48px);font-weight:600;letter-spacing:-.01em;line-height:1;padding:16px 20px 14px;border-bottom:1px solid var(--line);color:var(--ink)}
+.hero p{margin:0;padding:10px 20px 12px;font-size:clamp(14px,1.1vw,16px);color:var(--graphite)}
+.hint{font-family:var(--mono);position:absolute;right:var(--gutter);white-space:nowrap;bottom:clamp(28px,6vh,56px);font-size:13px;color:var(--graphite);pointer-events:none}
 
 section{padding:clamp(112px,16vh,200px) var(--gutter);scroll-margin-top:var(--header)}
 h2{font-family:var(--pixel);font-size:clamp(30px,3.8vw,52px);font-weight:600;letter-spacing:-.03em;line-height:1}
@@ -114,7 +117,7 @@ h2{font-family:var(--pixel);font-size:clamp(30px,3.8vw,52px);font-weight:600;let
 .foot-top div{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .foot-name{display:flex;align-items:center;gap:12px;font-weight:600;font-size:24px;letter-spacing:-.01em;line-height:1;margin-bottom:10px}
 .foot-top .foot-name{color:#0F181E}
-.foot-name i{width:10px;height:10px;background:#0F181E;box-shadow:3px 3px 0 #C7BFAE}
+.foot-name .me{width:24px;height:24px;color:#0F181E}
 .foot-top p{color:#4B5964;max-width:32ch}
 .foot a{color:#0F181E;text-decoration:none;border-bottom:2px solid #C7BFAE;padding:4px 8px;margin-left:-8px}
 .foot a{transition:background-color .12s,color .12s}
@@ -195,8 +198,8 @@ a,button,.plates img,#lb,#lb img{cursor:var(--cur-hand,pointer)}
 .more[aria-expanded="true"] .more-t span+span{transform:none;opacity:1}
 .more::after{transition:transform .38s cubic-bezier(.2,.8,.2,1)}
 .more[aria-expanded="true"]::after{transform:translateY(1px) rotate(-135deg)}
-.hero .kicker{margin-top:clamp(16px,2.4vh,24px);font-family:var(--mono);font-size:14px;letter-spacing:.02em;color:var(--marker)}
-.hero .kicker+p{margin-top:12px}
+.hero .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--marker);border-bottom:1px solid var(--line);padding:8px 20px}
+@media (max-width:700px){.tb-mark{padding:0 14px}.tb-mark .me{width:34px}.hero h1{font-size:28px;padding:12px 14px 10px}.hero .kicker{font-size:12px;padding:7px 14px}.hero p{font-size:13px;padding:8px 14px 10px}}
 /* lightbox: step through the plates of the same project */
 #lb .lb-nav{position:absolute;z-index:1;top:50%;width:52px;height:52px;margin-top:-26px;background:#0D1419;border:2px solid var(--ink);color:var(--ink);box-shadow:4px 4px 0 var(--marker);cursor:inherit;transition:transform .12s steps(2),box-shadow .12s steps(2)}
 #lb .prev{left:var(--gutter)}
@@ -298,6 +301,7 @@ a,button,.plates img,#lb,#lb img{cursor:var(--cur-hand,pointer)}
   font:500 13px var(--mono);border-radius:12px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
 #datum.on{opacity:1;transform:none}
 #datum svg{width:18px;height:14px;flex:none}
+#datum .me{width:18px;height:18px;margin-right:-4px}#datum .me .b,#datum.st .me .a{display:none}#datum.st .me .b{display:inline}
 #datum .lv{font-variant-numeric:tabular-nums;min-width:6.2ch}
 #datum .at{color:#4B5964;max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:820px){#datum .at{display:none}}
@@ -308,14 +312,14 @@ a,button,.plates img,#lb,#lb img{cursor:var(--cur-hand,pointer)}
 <div id="boot" aria-hidden="true"><div class="bm"></div><div class="bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Laying out the sheets</p></div>
 <script>try{if(sessionStorage.getItem('ac-boot')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('boot').remove()}catch(e){}</script>
 <header class="top">
-  <a class="name" href="#" aria-label="Ali Çolak, back to top"><i aria-hidden="true"></i>Ali Çolak</a>
+  <a class="name" href="#" aria-label="Ali Çolak, back to top"><svg class="me" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h1v1h-1zM4 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1z"/></svg>Ali Çolak</a>
   <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </header>
 <div class="progress" aria-hidden="true"><span></span></div>
 <div id="pop" role="dialog" aria-label="Menu" tabindex="-1"></div>
 <div id="wipe" aria-hidden="true"></div>
 <div id="wipe-mark" aria-hidden="true"></div>
-<div id="datum" class="glass" aria-hidden="true"><svg viewBox="0 0 9 7" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h9v1h-9zM1 1h1v1h-1zM7 1h1v1h-1zM2 2h1v1h-1zM6 2h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM4 4h1v1h-1zM0 6h9v1h-9z"/></svg><span class="lv">±0.00</span><span class="at"></span></div>
+<div id="datum" class="glass" aria-hidden="true"><svg class="me" viewBox="0 0 9 9" shape-rendering="crispEdges"><path class="a" fill="currentColor" d="M3 0h1v1h-1zM4 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1z"/><path class="b" fill="currentColor" d="M3 0h1v1h-1zM4 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM2 7h1v1h-1zM6 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1z"/></svg><svg viewBox="0 0 9 7" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h9v1h-9zM1 1h1v1h-1zM7 1h1v1h-1zM2 2h1v1h-1zM6 2h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM4 4h1v1h-1zM0 6h9v1h-9z"/></svg><span class="lv">±0.00</span><span class="at"></span></div>
 <div id="grid" aria-hidden="true"></div>
 <div id="loupe" aria-hidden="true"></div>
 <div id="toast" class="glass" role="status" aria-live="polite"></div>
@@ -337,7 +341,7 @@ a,button,.plates img,#lb,#lb img{cursor:var(--cur-hand,pointer)}
 <section class="hero" aria-label="Introduction" data-bg="#0D1419" data-accent="#C7BFAE">
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="hero-text">
-    <h1 aria-label="Ali Çolak, Architecture Portfolio"><svg viewBox="0 0 67 14" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M1 0h5v1h-5zM0 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM6 4h1v1h-1zM0 5h7v1h-7zM0 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM6 7h1v1h-1zM0 8h1v1h-1zM6 8h1v1h-1zM0 9h1v1h-1zM6 9h1v1h-1zM0 10h1v1h-1zM6 10h1v1h-1zM9 0h1v1h-1zM9 1h1v1h-1zM9 2h1v1h-1zM9 3h1v1h-1zM9 4h1v1h-1zM9 5h1v1h-1zM9 6h1v1h-1zM9 7h1v1h-1zM9 8h1v1h-1zM9 9h1v1h-1zM9 10h6v1h-6zM17 0h3v1h-3zM18 1h1v1h-1zM18 2h1v1h-1zM18 3h1v1h-1zM18 4h1v1h-1zM18 5h1v1h-1zM18 6h1v1h-1zM18 7h1v1h-1zM18 8h1v1h-1zM18 9h1v1h-1zM17 10h3v1h-3zM26 0h5v1h-5zM25 1h1v1h-1zM31 1h1v1h-1zM25 2h1v1h-1zM25 3h1v1h-1zM25 4h1v1h-1zM25 5h1v1h-1zM25 6h1v1h-1zM25 7h1v1h-1zM25 8h1v1h-1zM25 9h1v1h-1zM31 9h1v1h-1zM26 10h5v1h-5zM28 11h1v1h-1zM29 12h1v1h-1zM27 13h2v1h-2zM35 0h5v1h-5zM34 1h1v1h-1zM40 1h1v1h-1zM34 2h1v1h-1zM40 2h1v1h-1zM34 3h1v1h-1zM40 3h1v1h-1zM34 4h1v1h-1zM40 4h1v1h-1zM34 5h1v1h-1zM40 5h1v1h-1zM34 6h1v1h-1zM40 6h1v1h-1zM34 7h1v1h-1zM40 7h1v1h-1zM34 8h1v1h-1zM40 8h1v1h-1zM34 9h1v1h-1zM40 9h1v1h-1zM35 10h5v1h-5zM43 0h1v1h-1zM43 1h1v1h-1zM43 2h1v1h-1zM43 3h1v1h-1zM43 4h1v1h-1zM43 5h1v1h-1zM43 6h1v1h-1zM43 7h1v1h-1zM43 8h1v1h-1zM43 9h1v1h-1zM43 10h6v1h-6zM52 0h5v1h-5zM51 1h1v1h-1zM57 1h1v1h-1zM51 2h1v1h-1zM57 2h1v1h-1zM51 3h1v1h-1zM57 3h1v1h-1zM51 4h1v1h-1zM57 4h1v1h-1zM51 5h7v1h-7zM51 6h1v1h-1zM57 6h1v1h-1zM51 7h1v1h-1zM57 7h1v1h-1zM51 8h1v1h-1zM57 8h1v1h-1zM51 9h1v1h-1zM57 9h1v1h-1zM51 10h1v1h-1zM57 10h1v1h-1zM60 0h1v1h-1zM66 0h1v1h-1zM60 1h1v1h-1zM65 1h1v1h-1zM60 2h1v1h-1zM64 2h1v1h-1zM60 3h1v1h-1zM63 3h1v1h-1zM60 4h1v1h-1zM62 4h1v1h-1zM60 5h2v1h-2zM60 6h1v1h-1zM62 6h1v1h-1zM60 7h1v1h-1zM63 7h1v1h-1zM60 8h1v1h-1zM64 8h1v1h-1zM60 9h1v1h-1zM65 9h1v1h-1zM60 10h1v1h-1zM66 10h1v1h-1z"/></svg></h1>
+    <div class="tb-mark"><svg class="me" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h1v1h-1zM4 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1z"/></svg></div><h1>Ali Çolak</h1>
     <p class="kicker">Architecture Portfolio, 2023–2026</p>
     <p>Architecture student at Istanbul Technical University, working between the city, the model table and the drawing.</p>
   </div>
@@ -520,7 +524,7 @@ a,button,.plates img,#lb,#lb img{cursor:var(--cur-hand,pointer)}
 </main>
 <footer class="foot">
   <div class="foot-top">
-    <div><p class="foot-name"><i aria-hidden="true"></i>Ali Çolak</p><p>Architecture student at Istanbul Technical University.</p></div>
+    <div><p class="foot-name"><svg class="me" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h1v1h-1zM4 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1z"/></svg>Ali Çolak</p><p>Architecture student at Istanbul Technical University.</p></div>
     <div><a href="mailto:acolak22@itu.edu.tr">acolak22@itu.edu.tr</a><a href="tel:+905550484626">+90 555 048 46 26</a></div>
     <div><a href="Ali-Colak-Portfolio.pdf" download>Portfolio (PDF)</a><a href="#">Back to top</a></div>
   </div>
@@ -542,6 +546,7 @@ const MARKS = {
   atlas:   [".........",".##...##.","#..#.#..#","#...#...#","#...#...#","#...#...#","#...#...#","####.####","........."], // open book
   bio:     ["..#####..",".#.....#.","#..##...#","#..##...#","#.....#.#","#.#.....#","#.......#",".#.....#.","..#####.."]  // cell
 };
+const ME = ["...##....", "...##....", "..####...", ".#.##.##.", "...##..#.", "...##....", "...#.#...", "...#.#...", "..##.##.."], WALK = ["...##....", "...##....", "..####...", ".#.##.##.", "...##..#.", "...##....", "...#.#...", "..#...#..", ".##...##."]; // Ali's own mark: a scale figure with a drawing roll
 const pixSVG = id => {
   const m = MARKS[id]; if (!m) return '';
   let d = ''; m.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === '#') d += `M${x} ${y}h1v1h-1z`; }));
@@ -666,7 +671,7 @@ document.querySelectorAll('section.project').forEach(p => p.querySelector('h3').
     let left = x < mid ? x - 268 : x + 18; if (left < 12 || left > W - 262) left = x < mid ? x + 18 : x - 268;
     if (W < 700) { // narrow screens: no room beside the name, so the card sits under the intro
       card.style.left = (W - 250) / 2 + 'px';
-      card.style.top = Math.min(document.querySelector('.hero-text > :last-child').getBoundingClientRect().bottom - r.top + 20, H - 290) + 'px';
+      card.style.top = Math.max(84, Math.min(y + 24, tr.top - r.top - 280)) + 'px';
     } else {
       card.style.left = Math.min(Math.max(12, left), W - 262) + 'px';
       card.style.top = Math.min(Math.max(90, y - 40), H - 290) + 'px';
@@ -968,8 +973,9 @@ const loupe = (() => {
 (() => {
   const b = document.getElementById('boot'); if (!b) return;
   const ids = Object.keys(MARKS), cols = [...document.querySelectorAll('section.project')].map(p => p.dataset.accent), bm = b.querySelector('.bm');
-  let k = 0; const tick = () => { bm.innerHTML = pixSVG(ids[k % ids.length]); bm.style.color = cols[k % cols.length]; k++; };
-  tick(); const iv = setInterval(tick, 110);
+  const fr = [ME, WALK].map(m => `<svg viewBox="0 0 9 9" shape-rendering="crispEdges"><path fill="currentColor" d="${m.map((r, y) => [...r].map((c, x) => c === '#' ? `M${x} ${y}h1v1h-1z` : '').join('')).join('')}"/></svg>`);
+  let k = 0; const tick = () => { bm.innerHTML = fr[k++ % 2]; };
+  tick(); const iv = setInterval(tick, 220);
   const t0 = performance.now();
   const out = () => {
     clearInterval(iv); try { sessionStorage.setItem('ac-boot', '1'); } catch (e) {}
@@ -986,7 +992,7 @@ const loupe = (() => {
   const d = document.getElementById('datum'), lv = d.querySelector('.lv'), at = d.querySelector('.at');
   let timer, raf = 0;
   const place = () => {
-    const y = scrollY; raf = 0;
+    const y = scrollY; raf = 0; d.classList.toggle('st', Math.floor(y / 70) % 2 === 1);
     lv.textContent = y < 5 ? '±0.00' : '−' + (y / 100).toFixed(2);
     // which place are we in: the visible project, the work list or the hero
     const mid = innerHeight * .4;
