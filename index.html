@@ -456,6 +456,7 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
 /* selected pieces: drawings sit on one fixed grey, model photos are cut out onto the same grey */
 :root{--board:#DEDDDB}
 .plates .pc{background:var(--board);padding:clamp(14px,2.2vw,32px);isolation:isolate;border-radius:6px;transition:box-shadow .15s steps(2),transform .15s steps(2)}
+.plates img{display:block;margin:0 auto}
 .plates .pc img{mix-blend-mode:multiply;background:transparent;box-shadow:none;border-radius:0}
 .plates .draw:hover img{box-shadow:none;transform:none}
 .plates .draw:hover .pc{box-shadow:6px 6px 0 var(--marker);transform:translate(-3px,-3px)}
@@ -558,14 +559,12 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
     <div class="p-info"><dl><dt>Course</dt><dd>Architectural Design Studio</dd><dt>Site</dt><dd>Lisnave shipyard, Almada, Lisbon</dd><dt>Status</dt><dd>In progress</dd><dt>Team</dt><dd>Individual</dd></dl><p>A mapping study of the abandoned Lisnave shipyard on the Tagus. The drawings read what a century of shipbuilding put into the ground, the water and the city across the river.</p><p>Carnation and Shipyard follows the yard from the 1974 revolution to its closure; Fractal Lisnave turns the site into a field guide of objects.</p></div>
   </header>
   <div class="plates">
-    <figure class="full render"><img src="pieces/lis-fractal.jpg" alt="Fractal Lisnave" loading="lazy"><figcaption><strong>Fractal Lisnave.</strong> The yard, its dry docks and the Almada ridge built up block by block as an isometric pixel landscape.</figcaption></figure>
-    <figure class="half draw"><div class="pc"><img src="pieces/lis-collage.jpg" alt="Carnation and Shipyard" loading="lazy"></div><figcaption><strong>Carnation and Shipyard.</strong> Archive photographs of cranes and hulls, cut out and laid over the route of the 1974 workers' march.</figcaption></figure>
-    <figure class="half draw"><div class="pc"><img src="pieces/lis-carnation.jpg" alt="25 April 1974" loading="lazy"></div><figcaption><strong>25 April 1974.</strong> Numbered photographs pinned along the march from Margueira to Praça de Londres.</figcaption></figure>
-    <figure class="full draw"><div class="pc"><img src="pieces/lis-strata.jpg" alt="The ground as archive" loading="lazy"></div><figcaption><strong>The ground as archive.</strong> One section through the yard, read as layers from waiting and emptying to building and filling.</figcaption></figure>
-    <figure class="full draw"><div class="pc"><img src="pieces/lis-sections.jpg" alt="Sections at equal intervals" loading="lazy"></div><figcaption><strong>Sections at equal intervals.</strong> Lisnave and the Golden Horn cut the same way and stacked, so the two waterfronts can be read side by side.</figcaption></figure>
-    <figure class="third draw"><div class="pc"><img src="pieces/lis-guide-crane.jpg" alt="Field guide 01, 04" loading="lazy"></div><figcaption><strong>Field guide 01, 04.</strong> The red gantry crane and the Tejo tram line.</figcaption></figure>
-    <figure class="third draw"><div class="pc"><img src="pieces/lis-guide-olive.jpg" alt="Field guide 07" loading="lazy"></div><figcaption><strong>Field guide 07.</strong> The olive trees left over from the old gardens on the ridge.</figcaption></figure>
-    <figure class="third draw"><div class="pc"><img src="pieces/lis-guide-roofs.jpg" alt="Field guide 17" loading="lazy"></div><figcaption><strong>Field guide 17.</strong> Tiled roofs and chimneys of Cacilhas and Almada Velha.</figcaption></figure>
+    <figure class="full render"><img src="p2/lis-map.jpg" alt="Fractal Lisnave" loading="lazy" style="max-width:3508px"><figcaption><strong>Fractal Lisnave.</strong> The whole yard at 1:1500, drawn as one map and printed across four A3 sheets.</figcaption></figure>
+    <figure class="full render"><img src="p2/lis-mid.jpg" alt="Closer in" loading="lazy" style="max-width:2600px"><figcaption><strong>Closer in.</strong> The dry docks and the two hulls on the Tagus.</figcaption></figure>
+    <figure class="full render"><img src="p2/lis-zoom-hull.jpg" alt="At print size" loading="lazy" style="max-width:2200px"><figcaption><strong>At print size.</strong> Workers on a hull, gulls on the rail and people on the avenue behind the yard.</figcaption></figure>
+    <figure class="full render"><img src="p2/lis-3dmodel.jpg" alt="3D model" loading="lazy" style="max-width:2400px"><figcaption><strong>3D model.</strong> Margueira and Almada modelled in SketchUp as the base for the drawings.</figcaption></figure>
+    <figure class="half draw"><div class="pc"><img src="p2/lis-strata.jpg" alt="The ground as archive" loading="lazy" style="max-width:1951px"></div><figcaption><strong>The ground as archive.</strong> One section through the yard read as layers, from waiting and emptying to building and filling.</figcaption></figure>
+    <figure class="half draw"><div class="pc"><img src="p2/lis-sections.jpg" alt="Sections at equal intervals" loading="lazy" style="max-width:1444px"></div><figcaption><strong>Sections at equal intervals.</strong> Lisnave and the Golden Horn cut the same way and stacked side by side.</figcaption></figure>
   </div>
   <details class="sheets"><summary>Full sheets (7)</summary>
   <div class="plates">
@@ -585,9 +584,12 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
     <div class="p-info"><dl><dt>Course</dt><dd>Survey and Restoration</dd><dt>Building</dt><dd>Cedid Ali Paşa Mescidi, Istanbul</dd><dt>Status</dt><dd>In progress</dd><dt>Team</dt><dd>Group A, with Yusuf Adem, Fatih Mehmet Yılmaz, İsmail Sarı and Haluk Emir Hasancebi</dd></dl><p>A measured survey of a small Ottoman mosque, drawn up from site measurements into CAD plans and elevations, with a research board on the building&#x27;s history.</p></div>
   </header>
   <div class="plates">
-    <figure class="half render"><img src="pieces/sv-photo.jpg" alt="The mescid today" loading="lazy"><figcaption><strong>The mescid today.</strong> The timber porch and the 1994 concrete annex seen from the courtyard.</figcaption></figure>
-    <figure class="half draw"><div class="pc"><img src="pieces/sv-plan.jpg" alt="Measured plan" loading="lazy"></div><figcaption><strong>Measured plan.</strong> Drawn in CAD from our site measurements, with the triangulation lines left in.</figcaption></figure>
-    <figure class="full draw"><div class="pc"><img src="pieces/sv-elev.jpg" alt="Section B-B" loading="lazy"></div><figcaption><strong>Section B-B.</strong> Through the timber last-congregation porch.</figcaption></figure>
+    <figure class="half draw"><div class="pc"><img src="p2/sv-sketch-plan.jpg" alt="Site sketch, plan" loading="lazy" style="max-width:1489px"></div><figcaption><strong>Site sketch, plan.</strong> Measured on site and drawn by hand, with the triangulation lines.</figcaption></figure>
+    <figure class="half draw"><div class="pc"><img src="p2/sv-sketch-elev.jpg" alt="Site sketch, elevation" loading="lazy" style="max-width:2400px"></div><figcaption><strong>Site sketch, elevation.</strong> Drawn on graph paper with the levels taken on site.</figcaption></figure>
+    <figure class="full draw"><div class="pc"><img src="p2/sv-sketch-ceiling.jpg" alt="Ceiling sketch" loading="lazy" style="max-width:2400px"></div><figcaption><strong>Ceiling sketch.</strong> The timber ceiling of the prayer hall drawn by hand and scanned.</figcaption></figure>
+    <figure class="full draw"><div class="pc"><img src="p2/sv-cad-plan.jpg" alt="Ground floor plan" loading="lazy" style="max-width:2600px"></div><figcaption><strong>Ground floor plan.</strong> The sketches redrawn in CAD with spaces, finishes and levels.</figcaption></figure>
+    <figure class="full draw"><div class="pc"><img src="p2/sv-cad-elev.jpg" alt="South-west elevation" loading="lazy" style="max-width:2600px"></div><figcaption><strong>South-west elevation.</strong> Stone, timber and the minaret drawn from the survey.</figcaption></figure>
+    <figure class="full draw"><div class="pc"><img src="p2/sv-cad-section.jpg" alt="Section A-A" loading="lazy" style="max-width:2600px"></div><figcaption><strong>Section A-A.</strong> Through the prayer hall, the women's gallery and the annex.</figcaption></figure>
   </div>
   <details class="sheets"><summary>Full sheets (3)</summary>
   <div class="plates">
@@ -603,11 +605,11 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
     <div class="p-info"><dl><dt>Office</dt><dd>Base Architect</dd><dt>Program</dt><dd>Bar and lounge</dd><dt>Tools</dt><dd>SketchUp, D5 Render, AI for the street</dd><dt>Team</dt><dd>With Zeynep Kamanlı, fellow intern</dd><dt>My part</dt><dd>Interior and façade model, presentation renders</dd></dl><p>A neighbourhood bar on a Kurtuluş corner, designed during my internship. I modelled the interior and the façade and produced the presentation renders, using AI to build up the street around it.</p></div>
   </header>
   <div class="plates">
-    <figure class="full render"><img src="pieces/np-p016.jpg" alt="Corner at dusk" loading="lazy"><figcaption><strong>Corner at dusk.</strong> The SketchUp model rendered in D5, with the street built up around it using AI.</figcaption></figure>
-    <figure class="half render"><img src="pieces/np-p017.jpg" alt="From across the street" loading="lazy"><figcaption><strong>From across the street.</strong> The bar opens to the pavement through the corner glazing.</figcaption></figure>
-    <figure class="half render"><img src="pieces/np-p018.jpg" alt="Window seating" loading="lazy"><figcaption><strong>Window seating.</strong> Looking out from the front bar.</figcaption></figure>
-    <figure class="half render"><img src="pieces/np-p019.jpg" alt="Mezzanine stair" loading="lazy"><figcaption><strong>Mezzanine stair.</strong> Stair and the framed wall behind it.</figcaption></figure>
-    <figure class="half render"><img src="pieces/np-p020.jpg" alt="Back bar" loading="lazy"><figcaption><strong>Back bar.</strong> The lower, darker room at the back.</figcaption></figure>
+    <figure class="full render"><img src="p2/np-p017.jpg" alt="From across the street" loading="lazy" style="max-width:2000px"><figcaption><strong>From across the street.</strong> The SketchUp model rendered in D5, with the street built up around it using AI.</figcaption></figure>
+    <figure class="half render"><img src="p2/np-p016.jpg" alt="Corner at dusk" loading="lazy" style="max-width:1280px"><figcaption><strong>Corner at dusk.</strong> The façade on the Kurtuluş corner.</figcaption></figure>
+    <figure class="half render"><img src="p2/np-p018.jpg" alt="Window seating" loading="lazy" style="max-width:2000px"><figcaption><strong>Window seating.</strong> Looking out from the front bar.</figcaption></figure>
+    <figure class="half render"><img src="p2/np-p019.jpg" alt="Mezzanine stair" loading="lazy" style="max-width:2000px"><figcaption><strong>Mezzanine stair.</strong> Stair and the framed wall behind it.</figcaption></figure>
+    <figure class="half render"><img src="p2/np-p020.jpg" alt="Back bar" loading="lazy" style="max-width:2000px"><figcaption><strong>Back bar.</strong> The lower room at the back.</figcaption></figure>
   </div>
   <details class="sheets"><summary>Full sheets (8)</summary>
   <div class="plates">
@@ -628,12 +630,12 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
     <div class="p-info"><dl><dt>Course</dt><dd>Architectural Design Studio</dd><dt>Site</dt><dd>Cihangir, Istanbul</dd><dt>Program</dt><dd>Boutique hotel</dd><dt>Team</dt><dd>Individual</dd></dl><p>A small hotel inserted into the tight street fabric of Cihangir. The site analysis was drawn as dark AutoCAD sheets; the building was then worked out in plans, sections and street elevations.</p></div>
   </header>
   <div class="plates">
-    <figure class="full render"><img src="img/otel-hero.jpg" alt="Street front" loading="lazy"><figcaption><strong>Street front.</strong> The hotel set between its neighbours in Cihangir.</figcaption></figure>
-    <figure class="half render"><img src="pieces/ht-site.jpg" alt="Site analysis" loading="lazy"><figcaption><strong>Site analysis.</strong> Drawn as dark AutoCAD sheets: contours, street layers and building heights of Cihangir.</figcaption></figure>
-    <figure class="half draw"><div class="pc"><img src="pieces/ht-fground.jpg" alt="Figure-ground" loading="lazy"></div><figcaption><strong>Figure-ground.</strong> Block and void studies of the neighbourhood around the plot.</figcaption></figure>
-    <figure class="half draw"><div class="pc"><img src="pieces/ht-ground.jpg" alt="Ground floor" loading="lazy"></div><figcaption><strong>Ground floor.</strong> The plan inside its street block.</figcaption></figure>
-    <figure class="half draw"><div class="pc"><img src="pieces/ht-section.jpg" alt="Section A-A" loading="lazy"></div><figcaption><strong>Section A-A.</strong> The hotel cut together with the buildings on either side.</figcaption></figure>
-    <figure class="full draw"><div class="pc"><img src="pieces/ht-street.jpg" alt="Street elevation" loading="lazy"></div><figcaption><strong>Street elevation.</strong> Akarsu Yokuşu façade, drawn with the existing row.</figcaption></figure>
+    <figure class="full render"><img src="p2/ht-front.jpg" alt="Street front" loading="lazy" style="max-width:1688px"><figcaption><strong>Street front.</strong> The hotel between its neighbours in Cihangir.</figcaption></figure>
+    <figure class="half render"><img src="p2/ht-site-map.jpg" alt="Site analysis" loading="lazy" style="max-width:2400px"><figcaption><strong>Site analysis.</strong> Cihangir drawn as a dark AutoCAD sheet: contours, streets and building layers.</figcaption></figure>
+    <figure class="half render"><img src="p2/ht-site-layers.jpg" alt="Layers" loading="lazy" style="max-width:2000px"><figcaption><strong>Layers.</strong> The district pulled apart into separate layers.</figcaption></figure>
+    <figure class="half draw"><div class="pc"><img src="p2/ht-ground.jpg" alt="Ground floor" loading="lazy" style="max-width:1413px"></div><figcaption><strong>Ground floor.</strong> The plan inside its street block.</figcaption></figure>
+    <figure class="half draw"><div class="pc"><img src="p2/ht-section.jpg" alt="Section A-A" loading="lazy" style="max-width:1413px"></div><figcaption><strong>Section A-A.</strong> The hotel cut together with the buildings on either side.</figcaption></figure>
+    <figure class="full draw"><div class="pc"><img src="p2/ht-street.jpg" alt="Street elevation" loading="lazy" style="max-width:1052px"></div><figcaption><strong>Street elevation.</strong> Akarsu Yokuşu façade, drawn with the existing row.</figcaption></figure>
   </div>
   <details class="sheets"><summary>Full sheets (8)</summary>
   <div class="plates">
@@ -654,10 +656,8 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
     <div class="p-info"><dl><dt>Course</dt><dd>Architectural Design Studio</dd><dt>Method</dt><dd>Layered urban analysis</dd><dt>Team</dt><dd>Individual; the two site analysis sheets were group work (four students)</dd></dl><p>An attempt to find, map and finally design for the feeling of uncanniness: the familiar city made slightly strange.</p></div>
   </header>
   <div class="plates">
-    <figure class="full render"><img src="img/uncanny-hero.jpg" alt="Concept" loading="lazy"><figcaption><strong>Concept.</strong> Photographs and notes on the moments where a familiar street turns strange.</figcaption></figure>
-    <figure class="half render"><img src="pieces/un-model1.jpg" alt="Conceptual model, 1:1000" loading="lazy"><figcaption><strong>Conceptual model, 1:1000.</strong> The route through the district drawn onto the model by hand.</figcaption></figure>
-    <figure class="half render"><img src="pieces/un-model2.jpg" alt="Model from above" loading="lazy"><figcaption><strong>Model from above.</strong> The route cut into the ground as one white path.</figcaption></figure>
-    <figure class="half draw"><div class="pc"><img src="pieces/un-sketch.jpg" alt="Circulation sketches" loading="lazy"></div><figcaption><strong>Circulation sketches.</strong> A maze-like route of dead ends, overhead links and underground tunnels.</figcaption></figure>
+    <figure class="full render"><img src="p2/un-concept.jpg" alt="Concept" loading="lazy" style="max-width:1800px"><figcaption><strong>Concept.</strong> Photographs and notes on where a familiar street turns strange.</figcaption></figure>
+    <figure class="full draw"><div class="pc"><img src="p2/un-heat.jpg" alt="Multisensory mapping" loading="lazy" style="max-width:1888px"></div><figcaption><strong>Multisensory mapping.</strong> Where the senses get crowded along the route. Group work.</figcaption></figure>
   </div>
   <details class="sheets"><summary>Full sheets (4)</summary>
   <div class="plates">
@@ -674,11 +674,11 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
     <div class="p-info"><dl><dt>Course</dt><dd>Architectural Design Studio IV</dd><dt>Site</dt><dd>Bostans along the land walls, Istanbul</dd><dt>Sheets</dt><dd>2 × A1 and process book</dd><dt>Team</dt><dd>Individual</dd></dl><p>A healing centre in the market gardens beside the Theodosian walls, with plant care, nature walks and group therapy.</p><p>A modular timber frame and rainwater harvesting let the units sit lightly between the wall and the gardens.</p></div>
   </header>
   <div class="plates">
-    <figure class="full render"><img src="img/kara-hero.jpg" alt="Between the wall and the gardens" loading="lazy"><figcaption><strong>Between the wall and the gardens.</strong> The units among the bostans under the Theodosian walls.</figcaption></figure>
-    <figure class="full draw"><div class="pc"><img src="pieces/ks-collage.jpg" alt="Module 1" loading="lazy"></div><figcaption><strong>Module 1.</strong> Collage of the walk along the walls, from the road into the gardens.</figcaption></figure>
-    <figure class="third draw"><div class="pc"><img src="pieces/ks-story.jpg" alt="Module 2" loading="lazy"></div><figcaption><strong>Module 2.</strong> Storyboard on the legacy of the Marble Emperor.</figcaption></figure>
-    <figure class="third draw"><div class="pc"><img src="pieces/ks-module3.jpg" alt="Module 3" loading="lazy"></div><figcaption><strong>Module 3.</strong> Model studies of the timber frame overgrown with planting.</figcaption></figure>
-    <figure class="third draw"><div class="pc"><img src="pieces/ks-axo.jpg" alt="Unit axonometric" loading="lazy"></div><figcaption><strong>Unit axonometric.</strong> A unit stepping down the terrain without changing the ground levels.</figcaption></figure>
+    <figure class="full render"><img src="p2/ks-render.jpg" alt="Between the wall and the gardens" loading="lazy" style="max-width:2600px"><figcaption><strong>Between the wall and the gardens.</strong> The units among the bostans under the Theodosian walls.</figcaption></figure>
+    <figure class="half draw"><div class="pc"><img src="p2/ks-axo.jpg" alt="Axonometric, 1:500" loading="lazy" style="max-width:2200px"></div><figcaption><strong>Axonometric, 1:500.</strong> The units stepping down the terrain beside the wall.</figcaption></figure>
+    <figure class="half render"><img src="p2/ks-wall-module.jpg" alt="Module and wall" loading="lazy" style="max-width:2000px"><figcaption><strong>Module and wall.</strong> A frame unit set against the stone of the land walls.</figcaption></figure>
+    <figure class="half render"><img src="p2/ks-modules.jpg" alt="Module types" loading="lazy" style="max-width:1600px"><figcaption><strong>Module types.</strong> The steel frame filled in different ways, from open platforms to closed rooms.</figcaption></figure>
+    <figure class="half render"><img src="p2/ks-garden.jpg" alt="Platforms" loading="lazy" style="max-width:1600px"><figcaption><strong>Platforms.</strong> Shared platforms for gardening, rest and group sessions.</figcaption></figure>
   </div>
   <details class="sheets"><summary>Full sheets (6)</summary>
   <div class="plates">
@@ -697,9 +697,9 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
     <div class="p-info"><dl><dt>Course</dt><dd>Building Elements Design</dd><dt>Model</dt><dd>Cardboard, foam board, acetate, cork</dd><dt>Team</dt><dd>With Başak Yenigün and Berat Ali Turgut</dd></dl><p>A cut-away model of a narrow three-storey house, built to study how a building is put together, from the slabs and wall layers to the timber façade and the gravel roof.</p></div>
   </header>
   <div class="plates">
-    <figure class="half grey"><img src="pieces/yet-model.jpg" alt="Full model" loading="lazy"><figcaption><strong>Full model.</strong> Three storeys cut open on one side, built from cardboard, foam board, acetate and cork.</figcaption></figure>
-    <figure class="quarter grey"><img src="pieces/yet-d1.jpg" alt="Slab and window" loading="lazy"><figcaption><strong>Slab and window.</strong> The floor build-up and the timber window.</figcaption></figure>
-    <figure class="quarter grey"><img src="pieces/yet-d2.jpg" alt="Roof build-up" loading="lazy"><figcaption><strong>Roof build-up.</strong> Layers of the gravel roof and the parapet.</figcaption></figure>
+    <figure class="half grey"><img src="p2/yet-model.jpg" alt="Full model" loading="lazy" style="max-width:1650px"><figcaption><strong>Full model.</strong> Three storeys cut open on one side, built from cardboard, foam board, acetate and cork.</figcaption></figure>
+    <figure class="quarter grey"><img src="p2/yet-d1.jpg" alt="Slab and window" loading="lazy" style="max-width:1500px"><figcaption><strong>Slab and window.</strong> The floor build-up and the timber window.</figcaption></figure>
+    <figure class="quarter grey"><img src="p2/yet-d2.jpg" alt="Roof build-up" loading="lazy" style="max-width:1333px"><figcaption><strong>Roof build-up.</strong> Layers of the gravel roof and the parapet.</figcaption></figure>
   </div>
   <details class="sheets"><summary>Full sheets (3)</summary>
   <div class="plates">
@@ -715,9 +715,12 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
     <div class="p-info"><dl><dt>Course</dt><dd>Architectural Design Studio III</dd><dt>Site</dt><dd>Golden Horn waterfront, Cibali</dd><dt>Program</dt><dd>Study centre</dd><dt>Team</dt><dd>Individual</dd></dl><p>A study centre that separates quiet and noisy use: a cafeteria, library and group areas on the ground floor, group rooms and a digital library above.</p></div>
   </header>
   <div class="plates">
-    <figure class="twothird draw"><div class="pc"><img src="pieces/at-persp.jpg" alt="Perspective" loading="lazy"></div><figcaption><strong>Perspective.</strong> The study centre on the Cibali waterfront.</figcaption></figure>
-    <figure class="third draw"><div class="pc"><img src="pieces/at-bubble.jpg" alt="Bubble diagram" loading="lazy"></div><figcaption><strong>Bubble diagram.</strong> Quiet and noisy areas drawn over the ground floor.</figcaption></figure>
-    <figure class="full draw"><div class="pc"><img src="pieces/at-exploded.jpg" alt="Exploded isometric, 1:200" loading="lazy"></div><figcaption><strong>Exploded isometric, 1:200.</strong> The two floors and the roof pulled apart.</figcaption></figure>
+    <figure class="half draw"><div class="pc"><img src="p2/at-persp.jpg" alt="Perspective" loading="lazy" style="max-width:1860px"></div><figcaption><strong>Perspective.</strong> The study centre on the Cibali waterfront.</figcaption></figure>
+    <figure class="half grey"><img src="p2/at-model-1.jpg" alt="Mockup" loading="lazy" style="max-width:2061px"><figcaption><strong>Mockup.</strong> The latest model with its timber roof structure.</figcaption></figure>
+    <figure class="full draw"><div class="pc"><img src="p2/at-exploded.jpg" alt="Exploded isometric, 1:200" loading="lazy" style="max-width:2600px"></div><figcaption><strong>Exploded isometric, 1:200.</strong> The two floors and the roof pulled apart.</figcaption></figure>
+    <figure class="half draw"><div class="pc"><img src="p2/at-bubble.jpg" alt="Bubble diagram" loading="lazy" style="max-width:2200px"></div><figcaption><strong>Bubble diagram.</strong> Quiet and noisy areas drawn over both floors.</figcaption></figure>
+    <figure class="half render"><img src="p2/at-model-parts.jpg" alt="Model parts" loading="lazy" style="max-width:1800px"><figcaption><strong>Model parts.</strong> The physical model taken apart floor by floor.</figcaption></figure>
+    <figure class="half draw"><div class="pc"><img src="p2/at-site.jpg" alt="Site plan, 1:500" loading="lazy" style="max-width:2200px"></div><figcaption><strong>Site plan, 1:500.</strong> Sun, wind and the waterfront path, coloured by hand.</figcaption></figure>
   </div>
   <details class="sheets"><summary>Full sheets (3)</summary>
   <div class="plates">
@@ -733,12 +736,11 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
     <div class="p-info"><dl><dt>Course</dt><dd>Architectural Design Studio II</dd><dt>Theme</dt><dd>Biomaterials and architecture</dd><dt>Team</dt><dd>Individual</dd></dl><p>A test studio on combining biomaterials with architecture, worked through collage models and axonometric drawings.</p></div>
   </header>
   <div class="plates">
-    <figure class="third grey"><img src="pieces/bio-61.jpg" alt="Material sample" loading="lazy"><figcaption><strong>Material sample.</strong> A flat cast, dried and photographed against the light.</figcaption></figure>
-    <figure class="third grey"><img src="pieces/bio-64.jpg" alt="Cast form" loading="lazy"><figcaption><strong>Cast form.</strong> A standing piece built up in layers.</figcaption></figure>
-    <figure class="third grey"><img src="pieces/bio-71.jpg" alt="Collage model 01" loading="lazy"><figcaption><strong>Collage model 01.</strong> Fibre, mesh and a dark shell.</figcaption></figure>
-    <figure class="third grey"><img src="pieces/bio-72.jpg" alt="Collage model 02" loading="lazy"><figcaption><strong>Collage model 02.</strong> A shell held up on twisted fibre.</figcaption></figure>
-    <figure class="third grey"><img src="pieces/bio-74.jpg" alt="Collage model 03" loading="lazy"><figcaption><strong>Collage model 03.</strong> Fibre wrapped around the shell.</figcaption></figure>
-    <figure class="third grey"><img src="pieces/bio-76.jpg" alt="Collage model 04" loading="lazy"><figcaption><strong>Collage model 04.</strong> Loose fibre over a dark core.</figcaption></figure>
+    <figure class="third draw"><div class="pc"><img src="p2/bio-64.jpg" alt="Cast form" loading="lazy" style="max-width:574px"></div><figcaption><strong>Cast form.</strong> A standing piece built up in layers.</figcaption></figure>
+    <figure class="third draw"><div class="pc"><img src="p2/bio-71.jpg" alt="Collage model 01" loading="lazy" style="max-width:474px"></div><figcaption><strong>Collage model 01.</strong> Fibre, mesh and a dark shell.</figcaption></figure>
+    <figure class="third draw"><div class="pc"><img src="p2/bio-72.jpg" alt="Collage model 02" loading="lazy" style="max-width:560px"></div><figcaption><strong>Collage model 02.</strong> A shell held up on twisted fibre.</figcaption></figure>
+    <figure class="third draw"><div class="pc"><img src="p2/bio-74.jpg" alt="Collage model 03" loading="lazy" style="max-width:544px"></div><figcaption><strong>Collage model 03.</strong> Fibre wrapped around the shell.</figcaption></figure>
+    <figure class="third draw"><div class="pc"><img src="p2/bio-76.jpg" alt="Collage model 04" loading="lazy" style="max-width:536px"></div><figcaption><strong>Collage model 04.</strong> Loose fibre over a dark core.</figcaption></figure>
   </div>
   <details class="sheets"><summary>Full sheets (5)</summary>
   <div class="plates">
