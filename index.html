@@ -395,6 +395,7 @@ html.ringed .top a,html.ringed .top button{cursor:var(--cur-hand,pointer)}
 
 /* hero field: the disc between symbols, the pixel hand on a clickable symbol, no arrow */
 html.ringed #field,html.ringed #field *{cursor:none!important}
+#field{image-rendering:auto}
 #ring.off{opacity:0!important}
 
 /* ===== Header search (replaces the name; the scale figure stays as the home link) ===== */
@@ -580,7 +581,7 @@ h1,h2,h3,.index .title,.tgrid b,.p-head h3,figcaption strong,#pop h2,.foot-name{
     </div>
   </div>
   <a id="hcard" class="glass" href="#"><img alt=""><span class="term"></span><b></b><em>Open project</em></a>
-  <div class="hint">Move across the sheet, click a symbol</div>
+  <div class="hint">Move the disc through the drawing, click for the next one</div>
 </section>
 
 <section id="work" class="work" data-bg="#0B0B0B" data-accent="#FFFFFF">
@@ -590,15 +591,16 @@ h1,h2,h3,.index .title,.tgrid b,.p-head h3,figcaption strong,#pop h2,.foot-name{
   </div>
   <div class="filt" role="group" aria-label="Filter projects"><button type="button" aria-pressed="true" data-f="">All</button><button type="button" aria-pressed="false" data-f="studio">Studio</button><button type="button" aria-pressed="false" data-f="practice">Practice</button><button type="button" aria-pressed="false" data-f="making">Making</button></div>
   <ul class="index folded">
-    <li data-cat="studio"><a href="#lisnave" style="--c:#E2463A"><span class="term">2026–27 Fall</span><span class="title">Old Lisnave, Almada</span><span class="kind">Studio, in progress</span></a></li>
-    <li data-cat="practice"><a href="#survey" style="--c:#A9C1D6"><span class="term">2026–27 Fall</span><span class="title">Measured Survey, Cedid Ali Paşa</span><span class="kind">Survey and restoration</span></a></li>
-    <li data-cat="practice"><a href="#notperfect" style="--c:#D9A45C"><span class="term">Summer 2026</span><span class="title">Not-Perfect, Kurtuluş</span><span class="kind">Internship, Base Architect</span></a></li>
+    <li data-cat="studio"><a href="#lisnave" style="--c:#E2463A"><span class="term">2026–27 Fall</span><span class="title">The Old Lisnave Shipyard, Lisbon</span><span class="kind">Studio, in progress</span></a></li>
+    <li data-cat="practice"><a href="#survey" style="--c:#A9C1D6"><span class="term">2026–27 Fall</span><span class="title">Architectural Survey and Restoration</span><span class="kind">Survey and restoration</span></a></li>
+    <li data-cat="practice"><a href="#notperfect" style="--c:#D9A45C"><span class="term">Summer 2026</span><span class="title">Not-Perfect Bar, Kurtuluş</span><span class="kind">Internship, Base Architect</span></a></li>
     <li data-cat="studio"><a href="#hotel" style="--c:#E0708C"><span class="term">2025–26 Spring</span><span class="title">Boutique Hotel, Kılıçalipaşa</span><span class="kind">Studio</span></a></li>
     <li data-cat="studio"><a href="#uncanny" style="--c:#D99A8E"><span class="term">2025–26 Fall</span><span class="title">The Uncanny</span><span class="kind">Studio</span></a></li>
-    <li data-cat="studio"><a href="#karasurlari" style="--c:#B4CB8C"><span class="term">2024–25 Spring</span><span class="title">Karasurları Healing Centre</span><span class="kind">Studio</span></a></li>
+    <li data-cat="studio"><a href="#karasurlari" style="--c:#B4CB8C"><span class="term">2024–25 Spring</span><span class="title">Karasurları</span><span class="kind">Studio</span></a></li>
     <li data-cat="making"><a href="#model" style="--c:#F0A443"><span class="term">2024–25 Spring</span><span class="title">1:20 Section Model</span><span class="kind">Building Elements Design</span></a></li>
     <li data-cat="studio"><a href="#atlas" style="--c:#74CEC6"><span class="term">2024–25 Fall</span><span class="title">Atlas, Cibali</span><span class="kind">Studio</span></a></li>
-    <li data-cat="making"><a href="#bio" style="--c:#D2AE7E"><span class="term">2023–24 Spring</span><span class="title">Biomaterial Studies</span><span class="kind">Studio</span></a></li>
+    <li data-cat="making"><a href="#bio" style="--c:#D2AE7E"><span class="term">2023–24 Spring</span><span class="title">Biomaterial Studies – test</span><span class="kind">Studio</span></a></li>
+    <li data-cat="studio"><a href="#stairs" style="--c:#E8D27A"><span class="term">2023–24 Fall</span><span class="title">Stairways to Power</span><span class="kind">Studio</span></a></li>
   </ul>
   <button type="button" class="btn more" aria-expanded="false" aria-controls="projects" aria-label="Show all projects"><span class="more-t" aria-hidden="true"><span>Show all projects</span><span>Hide projects</span></span></button>
 </section>
@@ -615,7 +617,7 @@ h1,h2,h3,.index .title,.tgrid b,.p-head h3,figcaption strong,#pop h2,.foot-name{
 <div id="projects" hidden>
 <section class="project" id="lisnave" data-bg="#0B0B0B" data-accent="#FFFFFF">
   <header class="p-head">
-    <div><div class="term">2026–27 Fall</div><h3>Old Lisnave, Almada</h3></div>
+    <div><div class="term">2026–27 Fall</div><h3>The Old Lisnave Shipyard, Lisbon</h3></div>
     <div class="p-info"><dl><dt>Course</dt><dd>Architectural Design Studio</dd><dt>Site</dt><dd>Lisnave shipyard, Almada, Lisbon</dd><dt>Status</dt><dd>In progress</dd><dt>Instructor</dt><dd>Assoc. Prof. Dr. Aslıhan Şenel</dd><dt>Team</dt><dd>With Zeynep Kamanlı</dd></dl><p>A mapping study of the abandoned Lisnave shipyard on the Tagus. The drawings read what a century of shipbuilding put into the ground, the water and the city across the river.</p><p>Carnation and Shipyard follows the yard from the 1974 revolution to its closure; Fractal Lisnave turns the site into a field guide of objects.</p></div>
   </header>
   <div class="plates">
@@ -649,7 +651,7 @@ h1,h2,h3,.index .title,.tgrid b,.p-head h3,figcaption strong,#pop h2,.foot-name{
 </section>
 <section class="project" id="survey" data-bg="#0B0B0B" data-accent="#FFFFFF">
   <header class="p-head">
-    <div><div class="term">2026–27 Fall</div><h3>Measured Survey, Cedid Ali Paşa</h3></div>
+    <div><div class="term">2026–27 Fall</div><h3>Architectural Survey and Restoration</h3></div>
     <div class="p-info"><dl><dt>Course</dt><dd>Survey and Restoration</dd><dt>Building</dt><dd>Cedid Ali Paşa Mescidi, Istanbul</dd><dt>Status</dt><dd>In progress</dd><dt>Instructor</dt><dd>Assoc. Prof. Dr. Lana Kudumovic</dd><dt>Team</dt><dd>Group A, with Yusuf Adem, Fatih Mehmet Yılmaz, İsmail Sarı and Haluk Emir Hasancebi</dd></dl><p>A measured survey of a small Ottoman mosque, drawn up from site measurements into CAD plans and elevations, with a research board on the building&#x27;s history.</p></div>
   </header>
   <div class="plates">
@@ -670,7 +672,7 @@ h1,h2,h3,.index .title,.tgrid b,.p-head h3,figcaption strong,#pop h2,.foot-name{
 </section>
 <section class="project" id="notperfect" data-bg="#0B0B0B" data-accent="#FFFFFF">
   <header class="p-head">
-    <div><div class="term">Summer 2026</div><h3>Not-Perfect, Kurtuluş</h3></div>
+    <div><div class="term">Summer 2026</div><h3>Not-Perfect Bar, Kurtuluş</h3></div>
     <div class="p-info"><dl><dt>Office</dt><dd>Base Architect</dd><dt>Program</dt><dd>Bar and lounge</dd><dt>Tools</dt><dd>SketchUp, D5 Render, AI for the street</dd><dt>Team</dt><dd>With Zeynep Kamanlı, fellow intern</dd><dt>My part</dt><dd>Interior and façade model, presentation renders</dd></dl><p>A neighbourhood bar on a Kurtuluş corner, designed during my internship. I modelled the interior and the façade and produced the presentation renders, using AI to build up the street around it.</p></div>
   </header>
   <div class="plates">
@@ -739,7 +741,7 @@ h1,h2,h3,.index .title,.tgrid b,.p-head h3,figcaption strong,#pop h2,.foot-name{
 </section>
 <section class="project" id="karasurlari" data-bg="#0B0B0B" data-accent="#FFFFFF">
   <header class="p-head">
-    <div><div class="term">2024–25 Spring</div><h3>Karasurları Healing Centre</h3></div>
+    <div><div class="term">2024–25 Spring</div><h3>Karasurları</h3></div>
     <div class="p-info"><dl><dt>Course</dt><dd>Architectural Design Studio IV</dd><dt>Site</dt><dd>Bostans along the land walls, Istanbul</dd><dt>Sheets</dt><dd>2 × A1 and process book</dd><dt>Instructors</dt><dd>Assoc. Prof. Dr. Derya Güleç Özer, Elif Erkol</dd><dt>Team</dt><dd>Individual</dd></dl><p>A healing centre in the market gardens beside the Theodosian walls, with plant care, nature walks and group therapy.</p><p>A modular timber frame and rainwater harvesting let the units sit lightly between the wall and the gardens.</p></div>
   </header>
   <div class="plates">
@@ -801,10 +803,11 @@ h1,h2,h3,.index .title,.tgrid b,.p-head h3,figcaption strong,#pop h2,.foot-name{
 </section>
 <section class="project" id="bio" data-bg="#0B0B0B" data-accent="#FFFFFF">
   <header class="p-head">
-    <div><div class="term">2023–24 Spring</div><h3>Biomaterial Studies</h3></div>
+    <div><div class="term">2023–24 Spring</div><h3>Biomaterial Studies – test</h3></div>
     <div class="p-info"><dl><dt>Course</dt><dd>Architectural Design Studio II</dd><dt>Theme</dt><dd>Biomaterials and architecture</dd><dt>Team</dt><dd>Individual</dd></dl><p>A test studio on combining biomaterials with architecture, worked through collage models and axonometric drawings.</p></div>
   </header>
   <div class="plates">
+    <figure id="f-bio-axo-hand" data-kind="sketch" class="full draw"><div class="pc"><img src="p2/bio-axo-hand.jpg" alt="Axonometric drawing" loading="lazy" style="max-width:940px"></div><figcaption><strong>Axonometric drawing.</strong> Drawn by hand in ink for the portfolio cover of the term.</figcaption></figure>
     <figure id="f-bio-64" data-kind="model" class="half draw"><div class="pc"><img src="p2/bio-64.jpg" alt="Cast form" loading="lazy" style="max-width:688px"></div><figcaption><strong>Cast form.</strong> A standing piece built up in layers.</figcaption></figure>
     <figure id="f-bio-71" data-kind="model" class="half draw"><div class="pc"><img src="p2/bio-71.jpg" alt="Collage model 01" loading="lazy" style="max-width:568px"></div><figcaption><strong>Collage model 01.</strong> Fibre, mesh and a dark shell.</figcaption></figure>
     <figure id="f-bio-72" data-kind="model" class="half draw"><div class="pc"><img src="p2/bio-72.jpg" alt="Collage model 02" loading="lazy" style="max-width:672px"></div><figcaption><strong>Collage model 02.</strong> A shell held up on twisted fibre.</figcaption></figure>
@@ -821,6 +824,23 @@ h1,h2,h3,.index .title,.tgrid b,.p-head h3,figcaption strong,#pop h2,.foot-name{
   </div>
   </details>
 </section>
+<section class="project" id="stairs" data-bg="#0B0B0B" data-accent="#E8D27A">
+  <header class="p-head">
+    <div><div class="term">2023–24 Fall</div><h3>Stairways to Power</h3></div>
+    <div class="p-info"><dl><dt>Course</dt><dd>Architectural Design Studio I</dd><dt>Team</dt><dd>Individual</dd></dl><p>The first studio project: hand-drawn maps at A0 and A5 then a typography composition built up by hand into a cardboard model.</p></div>
+  </header>
+  <div class="plates">
+    <figure id="f-p1-letters-2" data-kind="model" class="half grey"><img src="p2/p1-letters-2.jpg" alt="Letter model" loading="lazy" style="max-width:1665px"><figcaption><strong>Letter model.</strong> Corrugated cardboard letters cut by hand and stacked into a tower over a relief of type.</figcaption></figure>
+    <figure id="f-p1-letters-1" data-kind="model" class="half grey"><img src="p2/p1-letters-1.jpg" alt="Letter model, side view" loading="lazy" style="max-width:1215px"><figcaption><strong>Letter model, side view.</strong> The tower and the letters folded up from the base.</figcaption></figure>
+    <figure id="f-p1-type" data-kind="collage" class="third draw"><div class="pc"><img src="p2/p1-type.jpg" alt="Typography composition" loading="lazy" style="max-width:1139px"></div><figcaption><strong>Typography composition.</strong> Cut-out letters laid over each other on the sheet the model grew from.</figcaption></figure>
+    <figure id="f-p1-trace" data-kind="sketch" class="third render"><img src="p2/p1-trace.jpg" alt="Tracing" loading="lazy" style="max-width:1200px"><figcaption><strong>Tracing.</strong> The composition traced by hand before it was cut into card.</figcaption></figure>
+    <figure id="f-p1-letters-top" data-kind="model" class="third grey"><img src="p2/p1-letters-top.jpg" alt="Letter model, top view" loading="lazy" style="max-width:1243px"><figcaption><strong>Letter model, top view.</strong> Seen from above, the model reads as the composition again.</figcaption></figure>
+    <figure id="f-p1-sheet" data-kind="map" class="third draw"><div class="pc"><img src="p2/p1-sheet.jpg" alt="Stairways to power" loading="lazy" style="max-width:426px"></div><figcaption><strong>Stairways to power.</strong> The cover sheet over the hand-drawn map.</figcaption></figure>
+    <figure id="f-p1-maps" data-kind="map" class="third draw"><div class="pc"><img src="p2/p1-maps.jpg" alt="A0 map and A5 maps" loading="lazy" style="max-width:426px"></div><figcaption><strong>A0 map and A5 maps.</strong> Frames taken from the large map as small sheets.</figcaption></figure>
+    <figure id="f-p1-maps-2" data-kind="map" class="third draw"><div class="pc"><img src="p2/p1-maps-2.jpg" alt="Map frames" loading="lazy" style="max-width:426px"></div><figcaption><strong>Map frames.</strong> Two A5 frames pulled out of the map.</figcaption></figure>
+  </div>
+</section>
+
 <nav class="others" aria-label="Other works">
   <h2>See other works</h2>
   <ul class="index others-list"></ul>
@@ -880,6 +900,7 @@ const MARKS = {
   karasurlari: [".........","..##.##..",".#..#..#.",".#..#..#.","..#.#.#..","...###...","....#....","....#....","..#####.."], // sprout
   model:   ["....#....","..##.##..","##.....##","#.##.##.#","#...#...#","#...#...#","#...#...#",".##.#.##.","...###..."], // model block, axonometric
   atlas:   [".........",".##...##.","#..#.#..#","#...#...#","#...#...#","#...#...#","#...#...#","####.####","........."], // open book
+  stairs:  ["......###","......#..","....###..","....#....","..###....","..#......","###......","#........","#########"], // stair
   bio:     ["..#####..",".#.....#.","#..##...#","#..##...#","#.....#.#","#.#.....#","#.......#",".#.....#.","..#####.."]  // cell
 };
 const ME = ["...##....", "...##....", "..####...", ".#.##.##.", "...##..#.", "...##....", "...#.#...", "...#.#...", "..##.##.."], WALK = ["...##....", "...##....", "..####...", ".#.##.##.", "...##..#.", "...##....", "...#.#...", "..#...#..", ".##...##."]; // Ali's own mark: a scale figure with a drawing roll
@@ -891,134 +912,90 @@ const pixSVG = id => {
 // put each project's mark in the work list and on its project title
 document.querySelectorAll('#work .index a').forEach(a => a.querySelector('.title').insertAdjacentHTML('afterbegin', pixSVG(a.getAttribute('href').slice(1))));
 document.querySelectorAll('section.project').forEach(p => p.querySelector('h3').insertAdjacentHTML('afterbegin', pixSVG(p.id)));
-/* ===== Hero: a sheet of project marks that turn toward the cursor ===== */
+/* ===== Hero: one of my drawings, made of grains; the disc pushes them away and they settle back ===== */
 (() => {
-  const cv = document.getElementById('field'), ctx = cv.getContext('2d');
-  const INK = '#BDBDBD', LINE = '#5A5A5A', MARK = '#EFEFEF';
-  // every symbol belongs to one project: its colour near the pointer, its card when clicked
-  const toPts = r => { const p = []; r.forEach((row, y) => [...row].forEach((ch, x) => ch === '#' && p.push([x - 4, y - 4]))); return p; };
-  const PROJ = [...document.querySelectorAll('section.project')].map(p => ({id: p.id, accent: p.dataset.accent,
-    title: p.querySelector('h3').textContent, pts: toPts(MARKS[p.id]), term: (m => m ? 'Semester ' + ((+m[1] - 2023) * 2 + (m[2] === 'Fall' ? 1 : 2)) : 'Internship')(p.querySelector('.term').textContent.match(/(\d{4})–\d{2} (Fall|Spring)/)), img: p.querySelector('.plates img')?.getAttribute('src') || ''}));
+  const cv = document.getElementById('field'), ctx = cv.getContext('2d'), hint = document.querySelector('.hint');
+  const SHAPES = [
+    {src: 'p2/bio-axo-hand.jpg', id: 'bio', label: 'Axonometric, drawn by hand'},
+    {src: 'p2/ks-axo.jpg', id: 'karasurlari', label: 'Axonometric, Karasurları'},
+    {src: 'p2/sv-cad-elev.jpg', id: 'survey', label: 'Elevation, measured survey'},
+    {src: 'p2/p1-type.jpg', id: 'stairs', label: 'Typography composition, Stairways to Power', crop: [.07, .05, .07, .05]}
+  ].map(s => ({...s, accent: document.getElementById(s.id)?.dataset.accent || '#FFFFFF'}));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W, H, dpr, cells = [], mouse = {x: -9999, y: -9999, active: false}, t = 0;
-  const STEP = () => innerWidth < 700 ? 54 : 70;
-  function build() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    W = cv.clientWidth; H = cv.clientHeight;
+  let W, H, dpr, N, P = [], cur = 0, homes = [], mouse = {x: -9999, y: -9999, px: -9999, py: -9999, on: false};
+  const imgs = SHAPES.map(s => { const i = new Image(); i.src = s.src; return i; });
+  const ready = i => i.complete && i.naturalWidth ? Promise.resolve(i) : new Promise(r => { i.onload = () => r(i); i.onerror = () => r(null); });
+  // the box the drawing sits in: right of the name card on wide screens, above it on narrow ones
+  const box = () => W < 700 ? {x: 16, y: 84, w: W - 32, h: H * .52} : {x: W * .4, y: 96, w: W * .56, h: H - 180};
+  function sample(img) {
+    const cr = SHAPES[imgs.indexOf(img)].crop || [0, 0, 0, 0], iw = img.naturalWidth, ih = img.naturalHeight;
+    const sx = iw * cr[0], sy = ih * cr[1], sw = iw * (1 - cr[0] - cr[2]), sh = ih * (1 - cr[1] - cr[3]);
+    const b = box(), s = Math.min(b.w / sw, b.h / sh), w = Math.round(sw * s), h = Math.round(sh * s);
+    const ox = b.x + (b.w - w) / 2, oy = b.y + (b.h - h) / 2, o = document.createElement('canvas'); o.width = w; o.height = h;
+    const c = o.getContext('2d', {willReadFrequently: true}); c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+    const d = c.getImageData(0, 0, w, h).data, L = new Float32Array(w * h), pts = [];
+    for (let i = 0; i < w * h; i++) L[i] = d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11;
+    // lines shrink to grey when the drawing is scaled down, so the cut-off follows the sheet's own paper tone
+    const paper = [...L.filter((_, i) => i % 7 === 0)].sort((a, b) => a - b)[Math.floor(L.length / 7 * .6)];
+    const cut = paper - 38;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = L[y * w + x]; if (v < cut && Math.random() < .25 + .75 * Math.min(1, (cut - v) / 90)) pts.push([ox + x, oy + y]); }
+    for (let i = pts.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [pts[i], pts[j]] = [pts[j], pts[i]]; }
+    const out = []; for (let i = 0; i < N; i++) out.push(pts.length ? pts[i % pts.length] : [W / 2, H / 2]);
+    return out;
+  }
+  async function build() {
+    dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.imageSmoothingEnabled = false;
-    cells = []; const s = STEP();
-    for (let y = s * .8; y < H; y += s) for (let x = s * .6; x < W; x += s) {
-      const r = Math.random();
-      const proj = PROJ[Math.floor(r * PROJ.length)];
-      cells.push({x: Math.round(x), y: Math.round(y), fall: .35 + Math.random() * 1.1, spin: Math.random() < .5 ? 1 : 3, pts: proj.pts, q: 0, k: 0, proj, pop: 0});
-    }
+    N = W < 700 ? 3200 : 7000;
+    const all = await Promise.all(imgs.map(ready));
+    homes = all.map(i => i ? sample(i) : null);
+    if (P.length !== N) P = Array.from({length: N}, () => ({x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, f: .35 + Math.random() * 1.1}));
+    setShape(cur);
   }
-  // rotation snaps to 90 degree steps, like a real sprite
-  function sym(c, px) {
-    const pts = c.pts, q = c.q;
-    for (const [x, y] of pts) {
-      const rx = q === 0 ? x : q === 1 ? -y : q === 2 ? -x : y;
-      const ry = q === 0 ? y : q === 1 ? x : q === 2 ? -y : -x;
-      ctx.fillRect(Math.round(c.x + rx * px - px / 2), Math.round(c.y + ry * px - px / 2), Math.ceil(px), Math.ceil(px));
-    }
+  function setShape(i) {
+    cur = i; const h = homes[cur]; if (!h) return;
+    P.forEach((p, k) => { p.hx = h[k][0]; p.hy = h[k][1]; });
+    if (hint) hint.innerHTML = `<b style="color:${SHAPES[cur].accent};font-weight:500">${SHAPES[cur].label}</b> · move the disc through it, click for the next drawing`;
   }
-  let hole = null, hover = null;
-  const parts = []; // pixel confetti after a click
-  function pick(x, y) {
-    const s = STEP(); let best = null, bd = s * .32; // only right on a symbol (the gaps show the disc)
-    for (const c of cells) {
-      if (hole && c.x > hole.l && c.x < hole.r && c.y > hole.t && c.y < hole.b) continue;
-      const d = Math.hypot(x - c.x, y - c.y); if (d < bd) { bd = d; best = c; }
-    }
-    return best;
-  }
-  const measureHole = () => { const r = document.querySelector('.hero-text').getBoundingClientRect(), c = cv.getBoundingClientRect(); hole = {l: r.left - c.left - 30, t: r.top - c.top - 30, r: r.right - c.left + 30, b: r.bottom - c.top + 20}; };
+  const R = () => W < 700 ? 60 : 95;
   function frame() {
-    if (!hole) measureHole();
-    t += .006;
-    // with no pointer, a slow wandering "ghost" point keeps the sheet alive
-    const tx = mouse.active ? mouse.x : W * (.62 + .22 * Math.cos(t)), ty = mouse.active ? mouse.y : H * (.42 + .2 * Math.sin(t * 1.3));
     ctx.clearRect(0, 0, W, H);
-    const sc = Math.min(1, Math.max(0, scrollY / H)), drop = sc * sc * H * .9; // 0 at the top, 1 once the hero has scrolled away
-    const reach = Math.max(W, H) * .32, s = STEP();
-    hover = mouse.active && scrollY < 5 ? pick(tx, ty) : null; // once the sheet starts falling, marks are not clickable
-    for (const c of cells) {
-      if (c.x > hole.l && c.x < hole.r && c.y > hole.t && c.y < hole.b) continue; // keep the name clear
-      const dx = tx - c.x, dy = ty - c.y, d = Math.hypot(dx, dy);
-      // only symbols near the pointer turn to face it; the rest rest facing north
-      const near = Math.max(0, 1 - d / reach);
-      c.k += (near - c.k) * (reduce ? 1 : .15);
-      if (c.k > .08) { const ang = Math.atan2(dy, dx) + Math.PI / 2; c.q = ((Math.round(ang / (Math.PI / 2)) % 4) + 4) % 4; } else c.q = 0;
-      if (c === hover || c.pop > 0) c.q = 0; // the mark you point at stands upright so it can be read
-      if (c.pop > 0) c.pop = Math.max(0, c.pop - .025);
-      const px = Math.max(1.5, s / 34 * (1 + 1.2 * c.k * c.k) * (1 + .9 * c.pop));
-      const lit = c === hover || c.pop > 0;
-      ctx.fillStyle = lit || c.k > .42 ? c.proj.accent : c.k > .18 ? INK : LINE;
-      ctx.globalAlpha = lit ? 1 : .55 + .45 * c.k;
-      if (sc > 0) { // scrolling: the sheet comes apart and drops, each mark at its own speed
-        const oy = c.y, oq = c.q; c.y += drop * c.fall; if (sc > .15) c.q = (c.q + c.spin) % 4;
-        ctx.globalAlpha *= 1 - sc * .85; sym(c, px); c.y = oy; c.q = oq;
-      } else sym(c, px);
-    }
-    for (let i = parts.length - 1; i >= 0; i--) {
-      const q = parts[i]; q.x += q.vx; q.y += q.vy; q.vy += .12; q.life -= .03;
-      if (q.life <= 0) { parts.splice(i, 1); continue; }
-      ctx.globalAlpha = q.life; ctx.fillStyle = q.c; ctx.fillRect(Math.round(q.x), Math.round(q.y), 4, 4);
-    }
-    // the symbol under the pointer gets drafting-style corner marks
-    if (hover) {
-      const b = s * .42, L = 8; ctx.fillStyle = hover.proj.accent; ctx.globalAlpha = 1;
-      for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
-        const X = hover.x + sx * b, Y = hover.y + sy * b;
-        ctx.fillRect(X - (sx > 0 ? L : 0), Y - (sy > 0 ? 2 : 0), L, 2);
-        ctx.fillRect(X - (sx > 0 ? 2 : 0), Y - (sy > 0 ? L : 0), 2, L);
+    const sc = Math.min(1, Math.max(0, scrollY / H)), drop = sc * sc * H * .9, r = R(), r2 = r * r;
+    const mvx = mouse.x - mouse.px, mvy = mouse.y - mouse.py; mouse.px = mouse.x; mouse.py = mouse.y;
+    const acc = SHAPES[cur].accent;
+    const calm = [], busy = [];
+    for (const p of P) {
+      if (mouse.on) {
+        const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+        if (d2 < r2 && d2 > .01) { const d = Math.sqrt(d2), f = (1 - d / r) * 2.6; p.vx += dx / d * f + mvx * .06 * (1 - d / r); p.vy += dy / d * f + mvy * .06 * (1 - d / r); }
       }
+      p.vx += (p.hx - p.x) * .028; p.vy += (p.hy - p.y) * .028; p.vx *= .86; p.vy *= .86;
+      p.x += p.vx; p.y += p.vy;
+      (Math.abs(p.vx) + Math.abs(p.vy) > 1.2 ? busy : calm).push(p);
     }
-    // pixel cursor: a small block crosshair
-    if (mouse.active) {
-      const g = 4; ctx.fillStyle = hover ? hover.proj.accent : MARK; ctx.globalAlpha = 1;
-      const cx = Math.round(tx / g) * g, cy = Math.round(ty / g) * g;
-      for (let i = -3; i <= 3; i++) if (i) { ctx.fillRect(cx + i * g * 2, cy, g, g); ctx.fillRect(cx, cy + i * g * 2, g, g); }
-    }
+    ctx.globalAlpha = 1 - sc * .85;
+    ctx.fillStyle = '#D6D6D6'; for (const p of calm) ctx.fillRect(p.x, p.y + drop * p.f, 1.6, 1.6);
+    ctx.fillStyle = acc; for (const p of busy) ctx.fillRect(p.x, p.y + drop * p.f, 2, 2); // grains in motion take the project's colour
     ctx.globalAlpha = 1;
     if (!reduce && onScreen) requestAnimationFrame(frame); else running = false;
   }
   let onScreen = true, running = true;
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen && !running && !reduce) { running = true; requestAnimationFrame(frame); } }).observe(cv);
   const hero = cv.parentElement;
-  const set = (x, y) => { const r = cv.getBoundingClientRect(); mouse.x = x - r.left; mouse.y = y - r.top; mouse.active = true; if (reduce) frame(); };
+  const set = (x, y) => { const b = cv.getBoundingClientRect(); mouse.x = x - b.left; mouse.y = y - b.top; if (!mouse.on) { mouse.px = mouse.x; mouse.py = mouse.y; } mouse.on = true; if (reduce) frame(); };
   hero.addEventListener('pointermove', e => set(e.clientX, e.clientY));
-  hero.addEventListener('pointerleave', () => mouse.active = false);
+  hero.addEventListener('pointerleave', () => mouse.on = false);
   hero.addEventListener('touchmove', e => set(e.touches[0].clientX, e.touches[0].clientY), {passive: true});
-  // click a symbol: it pops, and a card for its project appears next to it
-  const card = document.getElementById('hcard'), hideCard = () => card.classList.remove('on');
+  hero.addEventListener('touchend', () => mouse.on = false);
+  // click: the grains burst from the disc and gather into the next drawing
   hero.addEventListener('click', e => {
-    if (e.target.closest('#hcard')) return hideCard();
-    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, c = scrollY < 5 ? pick(x, y) : null;
-    if (!c) return hideCard();
-    c.pop = 1;
-    for (let i = 0; i < 16; i++) { const a = Math.random() * Math.PI * 2, v = 1.5 + Math.random() * 3; parts.push({x: c.x, y: c.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.5, life: 1, c: c.proj.accent}); }
-    const p = c.proj;
-    card.href = '#' + p.id; card.style.setProperty('--c', p.accent);
-    card.querySelector('img').src = p.img; card.querySelector('.term').textContent = p.term; card.querySelector('b').innerHTML = pixSVG(p.id) + p.title;
-    // place the card beside the symbol, on whichever side keeps the name readable
-    const tr = document.querySelector('.hero-text').getBoundingClientRect(), mid = tr.left - r.left + tr.width / 2;
-    let left = x < mid ? x - 268 : x + 18; if (left < 12 || left > W - 262) left = x < mid ? x + 18 : x - 268;
-    if (W < 700) { // narrow screens: no room beside the name, so the card sits under the intro
-      card.style.left = (W - 250) / 2 + 'px';
-      card.style.top = Math.max(84, Math.min(y + 24, tr.top - r.top - 280)) + 'px';
-    } else {
-      card.style.left = Math.min(Math.max(12, left), W - 262) + 'px';
-      card.style.top = Math.min(Math.max(90, y - 40), H - 290) + 'px';
-    }
-    card.classList.remove('on'); void card.offsetWidth; card.classList.add('on');
-    if (reduce) frame();
+    if (e.target.closest('.hero-text, a, button')) return;
+    const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+    for (const p of P) { const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1, f = 4 + Math.random() * 10; p.vx += dx / d * f; p.vy += dy / d * f; }
+    setShape((cur + 1) % SHAPES.length); if (reduce) frame();
   });
-  new IntersectionObserver(([e]) => { if (!e.isIntersecting) hideCard(); }).observe(hero);
-  addEventListener('keydown', e => { if (e.key === 'Escape') hideCard(); });
-  addEventListener('resize', () => { build(); measureHole(); if (reduce) frame(); });
-  build(); document.fonts && document.fonts.ready.then(measureHole); frame();
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 150); });
+  build().then(() => requestAnimationFrame(frame));
 })();
 
 
@@ -1397,7 +1374,7 @@ document.querySelectorAll('section.project .p-head .term').forEach(t => {
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
     x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(step);
-    r.classList.toggle('on', !lp.classList.contains('on') && !e.target.closest('.top, #field'));
+    r.classList.toggle('on', !lp.classList.contains('on') && !e.target.closest('.top'));
     r.classList.toggle('big', !!e.target.closest('a,button,.plates figure,#hcard,.hero-text'));
   }, {passive: true});
   addEventListener('pointerdown', () => r.classList.add('down'));
