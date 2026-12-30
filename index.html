@@ -484,6 +484,15 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
 .plates figure[data-kind="collage"] .no::before{content:"Collage · "}
 .plates figure[data-kind="map"] .no::before{content:"Map · "}
 .plates figure[data-kind="visual"] .no::before{content:"Visual · "}
+
+/* ===== About: skills ===== */
+.skills{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;margin:32px 0 8px}
+.skills h3{font:500 13px var(--mono);color:var(--graphite);text-transform:none;margin-bottom:12px}
+.sk,.hand{list-style:none;font-size:15px}
+.sk li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}
+.lv{display:flex;gap:4px}.lv i{width:10px;height:10px;border:1px solid var(--graphite)}.lv i.on{background:var(--ink);border-color:var(--ink)}
+.hand li{padding:7px 0;border-bottom:1px solid var(--line)}
+@media (max-width:700px){.skills{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -792,12 +801,15 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
   <div><h2>About</h2></div>
   <div>
     <p>I study architecture at Istanbul Technical University. I like projects that start from a close reading of a place, whether a shipyard, a city wall or a single street corner.</p>
-    <p>I work across hand-built models, CAD drawing and rendering, and I have interned at Base Architect and at Yapı magazine.</p>
+    <p>I work across hand-built models, CAD drawing and rendering, and I have interned at Base Architect and at Yapı magazine. Away from the screen I build models by hand and sew.</p>
+    <div class="skills">
+      <div><h3>Digital</h3><ul class="sk"><li><span>SketchUp</span><span class="lv" role="img" aria-label="5 of 5"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i></span></li><li><span>AutoCAD</span><span class="lv" role="img" aria-label="5 of 5"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i></span></li><li><span>D5 Render</span><span class="lv" role="img" aria-label="4 of 5"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></span></li><li><span>Figma</span><span class="lv" role="img" aria-label="4 of 5"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></span></li><li><span>Photoshop, Illustrator</span><span class="lv" role="img" aria-label="4 of 5"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></span></li><li><span>Revit</span><span class="lv" role="img" aria-label="3 of 5"><i class=on></i><i class=on></i><i class=on></i><i></i><i></i></span></li><li><span>Rhino</span><span class="lv" role="img" aria-label="3 of 5"><i class=on></i><i class=on></i><i class=on></i><i></i><i></i></span></li><li><span>Grasshopper</span><span class="lv" role="img" aria-label="2 of 5"><i class=on></i><i class=on></i><i></i><i></i><i></i></span></li><li><span>ArchiCAD</span><span class="lv" role="img" aria-label="2 of 5"><i class=on></i><i class=on></i><i></i><i></i><i></i></span></li><li><span>Blender</span><span class="lv" role="img" aria-label="2 of 5"><i class=on></i><i class=on></i><i></i><i></i><i></i></span></li></ul></div>
+      <div><h3>By hand</h3><ul class="hand"><li>Model making</li><li>Hand drawing and sketching</li><li>Sewing</li></ul></div>
+    </div>
     <dl class="facts">
       <dt>Education</dt><dd>B.Arch, Istanbul Technical University, 2023–</dd>
       <dt>Experience</dt><dd>Base Architect, Yapı Dergisi</dd>
-      <dt>Software</dt><dd>Rhino, Grasshopper, AutoCAD, Revit, ArchiCAD, SketchUp, D5 Render, Figma, Adobe</dd>
-      <dt>Languages</dt><dd>Turkish, English</dd>
+            <dt>Languages</dt><dd>Turkish, English</dd>
     </dl>
     <div class="contact-block" id="contact">
       <h3>Contact</h3>
