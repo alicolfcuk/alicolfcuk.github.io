@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0D1419">
+<meta name="theme-color" content="#0B0B0B">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>alicolak</title>
 <meta name="application-name" content="alicolak">
@@ -19,9 +19,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#0D1419;        /* page ground, changes per project */
-  --marker:#C7BFAE;       /* accent, changes per project */
-  --ink:#E9E4D6;          /* chalk text */
+  --paper:#0B0B0B;        /* page ground, changes per project */
+  --marker:#FFFFFF;       /* accent, changes per project */
+  --ink:#EFEFEF;          /* chalk text */
   --graphite:color-mix(in srgb,var(--ink) 58%,var(--paper));
   --line:color-mix(in srgb,var(--ink) 16%,var(--paper));
   --sheet:color-mix(in srgb,var(--ink) 6%,var(--paper));
@@ -31,8 +31,8 @@
   --mono:"Geist Mono",ui-monospace,monospace;
   --pixel:"Geist Mono",ui-monospace,monospace;
 }
-@property --paper{syntax:'<color>';inherits:true;initial-value:#0D1419}
-@property --marker{syntax:'<color>';inherits:true;initial-value:#C7BFAE}
+@property --paper{syntax:'<color>';inherits:true;initial-value:#0B0B0B}
+@property --marker{syntax:'<color>';inherits:true;initial-value:#FFFFFF}
 html{transition:--paper .9s ease,--marker .9s ease}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -118,26 +118,26 @@ h2{font-family:var(--pixel);font-size:clamp(30px,3.8vw,52px);font-weight:600;let
 .contact{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
 .btn{display:inline-block;padding:14px 24px;line-height:1.2;border:2px solid var(--ink);text-decoration:none;font-weight:600;box-shadow:4px 4px 0 var(--marker);transition:transform .12s steps(2),box-shadow .12s steps(2)}
 .btn:hover,.btn:focus-visible{transform:translate(4px,4px);box-shadow:0 0 0 var(--marker)}
-.foot{background:#E9E4D6;color:#0F181E;padding:clamp(48px,8vh,88px) var(--gutter) 28px;font-size:15px}
+.foot{background:#EFEFEF;color:#0B0B0B;padding:clamp(48px,8vh,88px) var(--gutter) 28px;font-size:15px}
 .foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding-bottom:clamp(40px,7vh,72px)}
 .foot-top div{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .foot-name{display:flex;align-items:center;gap:12px;font-weight:600;font-size:24px;letter-spacing:-.01em;line-height:1;margin-bottom:10px}
-.foot-top .foot-name{color:#0F181E}
-.foot-name .me{width:24px;height:24px;color:#0F181E}
-.foot-top p{color:#4B5964;max-width:32ch}
-.foot a{color:#0F181E;text-decoration:none;border-bottom:2px solid #C7BFAE;padding:4px 8px;margin-left:-8px}
+.foot-top .foot-name{color:#0B0B0B}
+.foot-name .me{width:24px;height:24px;color:#0B0B0B}
+.foot-top p{color:#5A5A5A;max-width:32ch}
+.foot a{color:#0B0B0B;text-decoration:none;border-bottom:2px solid #BDBDBD;padding:4px 8px;margin-left:-8px}
 .foot a{transition:background-color .12s,color .12s}
-.foot a:hover,.foot a:focus-visible{background:#0F181E;color:#E9E4D6;border-bottom-color:#0F181E}
-.foot-bottom{display:flex;justify-content:space-between;border-top:2px solid #0F181E;padding-top:16px;font-family:var(--mono);font-size:12px;color:#4B5964}
+.foot a:hover,.foot a:focus-visible{background:#0B0B0B;color:#EFEFEF;border-bottom-color:#0B0B0B}
+.foot-bottom{display:flex;justify-content:space-between;border-top:2px solid #0B0B0B;padding-top:16px;font-family:var(--mono);font-size:12px;color:#5A5A5A}
 @media (max-width:820px){.foot-top{grid-template-columns:1fr}}
 
 /* lightbox */
-#lb{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,#02070B 80%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:88px 4vw 4vh}
+#lb{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,#000000 80%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:88px 4vw 4vh}
 #lb::before{content:"";position:absolute;inset:0 0 auto 0;height:160px;background:linear-gradient(rgba(0,0,0,.75),transparent);opacity:.45;transition:opacity .25s;pointer-events:none}
 #lb:has(.lb-close:hover)::before,#lb:has(.lb-close:focus-visible)::before{opacity:1}
 #lb.on{display:flex}
 #lb img{position:relative;max-height:calc(100dvh - 88px - 4vh);max-width:calc(100vw - 2 * var(--gutter) - 150px);will-change:transform,opacity;width:auto;background:#fff;box-shadow:8px 8px 0 var(--marker)}
-#lb .lb-close{position:absolute;z-index:1;top:24px;right:var(--gutter);font:600 15px var(--font);background:#0D1419;border:2px solid var(--ink);padding:10px 18px;cursor:inherit;color:var(--ink);box-shadow:4px 4px 0 var(--marker);transition:transform .12s steps(2),box-shadow .12s steps(2)}
+#lb .lb-close{position:absolute;z-index:1;top:24px;right:var(--gutter);font:600 15px var(--font);background:#0B0B0B;border:2px solid var(--ink);padding:10px 18px;cursor:inherit;color:var(--ink);box-shadow:4px 4px 0 var(--marker);transition:transform .12s steps(2),box-shadow .12s steps(2)}
 #lb .lb-close:hover,#lb .lb-close:focus-visible{transform:translate(4px,4px);box-shadow:0 0 0 var(--marker)}
 
 @media (max-width:820px){
@@ -167,9 +167,9 @@ a,button,.plates img,#lb,#lb img{cursor:var(--cur-arrow,default)}
 /* ===== Header pop-ups + colour wipe between places ===== */
 .top nav a[aria-expanded="true"]{color:var(--paper);background:var(--ink)}
 #pop{position:fixed;z-index:30;top:calc(var(--header) + 6px);right:var(--gutter);width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - var(--header) - 24px);overflow:auto;overscroll-behavior:contain;
-  border:2px solid;padding:22px 24px 24px;opacity:0;visibility:hidden;transform:translate(6px,6px);box-shadow:0 0 0 #4B5964;will-change:transform,opacity;
+  border:2px solid;padding:22px 24px 24px;opacity:0;visibility:hidden;transform:translate(6px,6px);box-shadow:0 0 0 #5A5A5A;will-change:transform,opacity;
   transition:opacity .14s ease,transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s cubic-bezier(.2,.8,.2,1),visibility 0s .22s}
-#pop.on{opacity:1;visibility:visible;transform:none;box-shadow:6px 6px 0 #4B5964;transition-delay:0s}
+#pop.on{opacity:1;visibility:visible;transform:none;box-shadow:6px 6px 0 #5A5A5A;transition-delay:0s}
 #pop h2{font-size:22px;color:var(--marker);margin-bottom:14px}
 #pop p{font-size:16px;max-width:none}
 #pop p+p{margin-top:10px}
@@ -185,15 +185,15 @@ a,button,.plates img,#lb,#lb img{cursor:var(--cur-arrow,default)}
 @media (prefers-reduced-motion:reduce){#pop,#pop.on{transition:none;transform:none}}
 .about[hidden]{display:none}
 /* pop-ups use the light side of the palette */
-#pop{--ink:#0F181E;--paper:#E9E4D6;--graphite:#4B5964;--line:#C7BFAE;--sheet:#E9E4D6;background:#E9E4D6;color:#0F181E;border-color:#0F181E}
-#pop h2{color:#4B5964}
-#pop .btn{box-shadow:4px 4px 0 #4B5964}
-#pop .btn:hover,#pop .btn:focus-visible{box-shadow:0 0 0 #4B5964}
-#pop .facts a{border-bottom-color:#4B5964}
-#pop li a:hover,#pop li a:focus-visible{background:var(--c);color:#0F181E;outline:none}
-#pop li a:hover .term,#pop li a:focus-visible .term{color:#0F181E}
+#pop{--ink:#0B0B0B;--paper:#EFEFEF;--graphite:#5A5A5A;--line:#BDBDBD;--sheet:#EFEFEF;background:#EFEFEF;color:#0B0B0B;border-color:#0B0B0B}
+#pop h2{color:#5A5A5A}
+#pop .btn{box-shadow:4px 4px 0 #5A5A5A}
+#pop .btn:hover,#pop .btn:focus-visible{box-shadow:0 0 0 #5A5A5A}
+#pop .facts a{border-bottom-color:#5A5A5A}
+#pop li a:hover,#pop li a:focus-visible{background:var(--c);color:#0B0B0B;outline:none}
+#pop li a:hover .term,#pop li a:focus-visible .term{color:#0B0B0B}
 #pop .facts a{padding:2px 6px;margin-left:-6px;transition:background-color .12s,color .12s}
-#pop .facts a:hover,#pop .facts a:focus-visible{background:#0F181E;color:#E9E4D6;border-bottom-color:#0F181E}
+#pop .facts a:hover,#pop .facts a:focus-visible{background:#0B0B0B;color:#EFEFEF;border-bottom-color:#0B0B0B}
 .more{margin-top:40px;background:none;color:var(--ink);font:600 16px var(--font);cursor:inherit}
 .more::after{content:"";display:inline-block;width:7px;height:7px;margin-left:14px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-3px) rotate(45deg)}
 /* label swap: the old line slides up and out, the new one rises from below */
@@ -207,7 +207,7 @@ a,button,.plates img,#lb,#lb img{cursor:var(--cur-arrow,default)}
 .hero .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--marker);border-bottom:1px solid var(--line);padding:8px 20px}
 @media (max-width:700px){.tb-mark{padding:0 14px}.tb-mark .me{width:34px}.hero h1{font-size:28px;padding:12px 14px 10px}.hero .kicker{font-size:12px;padding:7px 14px}.hero p{font-size:13px;padding:8px 14px 10px}}
 /* lightbox: step through the plates of the same project */
-#lb .lb-nav{position:absolute;z-index:1;top:50%;width:52px;height:52px;margin-top:-26px;background:#0D1419;border:2px solid var(--ink);color:var(--ink);box-shadow:4px 4px 0 var(--marker);cursor:inherit;transition:transform .12s steps(2),box-shadow .12s steps(2)}
+#lb .lb-nav{position:absolute;z-index:1;top:50%;width:52px;height:52px;margin-top:-26px;background:#0B0B0B;border:2px solid var(--ink);color:var(--ink);box-shadow:4px 4px 0 var(--marker);cursor:inherit;transition:transform .12s steps(2),box-shadow .12s steps(2)}
 #lb .prev{left:var(--gutter)}
 #lb .next{right:var(--gutter)}
 #lb .lb-nav::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;border-right:2px solid;border-bottom:2px solid}
@@ -229,7 +229,7 @@ a,button,.plates img,#lb,#lb img{cursor:var(--cur-arrow,default)}
 .others .btn{margin-top:40px}
 
 /* ===== Glass layers (mac-like): only things that float above the page ===== */
-.glass{background:rgba(233,228,214,.8);color:#0F181E;-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
+.glass{background:rgba(233,228,214,.8);color:#0B0B0B;-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
   border:1px solid rgba(8,27,44,.18);border-radius:14px;box-shadow:5px 5px 0 rgba(60,90,115,.55),0 20px 50px rgba(0,0,0,.35)}
 .top{background:color-mix(in srgb,var(--paper) 52%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
 .top nav a{border-radius:6px}
@@ -243,7 +243,7 @@ a,button,.plates img,#lb,#lb img{cursor:var(--cur-arrow,default)}
   opacity:0;visibility:hidden;transform:translateY(8px) scale(.97);transition:opacity .18s,transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}
 #hcard.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 #hcard img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#fff;margin-bottom:6px}
-#hcard .term{font-family:var(--mono);font-size:12px;color:#4B5964}
+#hcard .term{font-family:var(--mono);font-size:12px;color:#5A5A5A}
 #hcard b{font-weight:600;font-size:17px;line-height:1.2}
 #hcard em{font-style:normal;font-size:13px;margin-top:6px;display:flex;align-items:center;gap:8px;align-self:flex-start;padding:3px 8px 3px 6px;border-radius:6px;transition:background-color .12s}
 #hcard em::before{content:"";width:8px;height:8px;background:var(--c)}
@@ -251,12 +251,12 @@ a,button,.plates img,#lb,#lb img{cursor:var(--cur-arrow,default)}
 /* right-click menu */
 #ctx{position:fixed;z-index:70;min-width:230px;padding:6px;opacity:0;visibility:hidden;transform:scale(.97);transform-origin:top left;transition:opacity .12s,transform .16s cubic-bezier(.2,.8,.2,1),visibility 0s .16s}
 #ctx.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-#ctx button{display:flex;justify-content:space-between;gap:16px;width:100%;padding:7px 10px;border:0;border-radius:8px;background:none;color:#0F181E;font:500 15px var(--font);text-align:left;cursor:inherit}
-#ctx button:hover,#ctx button:focus-visible{background:#0F181E;color:#E9E4D6;outline:none}
+#ctx button{display:flex;justify-content:space-between;gap:16px;width:100%;padding:7px 10px;border:0;border-radius:8px;background:none;color:#0B0B0B;font:500 15px var(--font);text-align:left;cursor:inherit}
+#ctx button:hover,#ctx button:focus-visible{background:#0B0B0B;color:#EFEFEF;outline:none}
 #ctx button span{font-family:var(--mono);font-size:12px;opacity:.7}
 #ctx button[hidden]{display:none}
 #ctx hr{border:0;border-top:1px solid rgba(8,27,44,.15);margin:5px 6px}
-#ctx p{font-family:var(--mono);font-size:11px;color:#4B5964;padding:6px 10px 2px}
+#ctx p{font-family:var(--mono);font-size:11px;color:#5A5A5A;padding:6px 10px 2px}
 /* toast */
 #toast{position:fixed;z-index:80;left:50%;bottom:28px;padding:10px 16px;font:500 14px var(--font);transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -276,7 +276,7 @@ a,button,.plates img,#lb,#lb img{cursor:var(--cur-arrow,default)}
 .pi{display:inline-block;width:.78em;height:.78em;margin-right:.5em;vertical-align:-.04em;color:var(--c,var(--marker));flex:none}
 .index a:hover .pi,.index a:focus-visible .pi,#pop li a:hover .pi,#pop li a:focus-visible .pi{color:inherit}
 .project h3 .pi{color:var(--marker)}
-#pop .pi,#hcard b .pi{color:color-mix(in srgb,var(--c) 55%,#0F181E)} /* darker on the cream glass so pale accents stay visible */
+#pop .pi,#hcard b .pi{color:color-mix(in srgb,var(--c) 55%,#0B0B0B)} /* darker on the cream glass so pale accents stay visible */
 
 /* ===== Rounder boxes, square pixels (pixel marks, cursor, logo stay sharp) ===== */
 .top{inset:10px max(10px,calc(var(--gutter) - 20px)) auto;height:calc(var(--header) - 20px);padding:0 20px;border-radius:14px;
@@ -289,18 +289,18 @@ a,button,.plates img,#lb,#lb img{cursor:var(--cur-arrow,default)}
 #lb .lb-close,#lb .lb-nav{border-radius:10px}
 .progress{z-index:21}
 /* ===== Boot screen (first visit of the session) ===== */
-#boot{position:fixed;inset:0;z-index:90;background:#0D1419;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:#E9E4D6}
-#boot .bm{width:72px;height:72px;color:#C7BFAE}
+#boot{position:fixed;inset:0;z-index:90;background:#0B0B0B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:#EFEFEF}
+#boot .bm{width:72px;height:72px;color:#BDBDBD}
 #boot .bm svg{width:100%;height:100%;display:block}
-#boot p{font:500 12px "Geist Mono",ui-monospace,monospace;color:#8C969D;letter-spacing:.02em}
+#boot p{font:500 12px "Geist Mono",ui-monospace,monospace;color:#8C8C8C;letter-spacing:.02em}
 #boot .bar{display:flex;gap:4px}
-#boot .bar i{width:10px;height:10px;background:#E9E4D6;opacity:.15;animation:bootb .9s steps(1) infinite}
+#boot .bar i{width:10px;height:10px;background:#EFEFEF;opacity:.15;animation:bootb .9s steps(1) infinite}
 #boot .bar i:nth-child(2){animation-delay:.1s}#boot .bar i:nth-child(3){animation-delay:.2s}#boot .bar i:nth-child(4){animation-delay:.3s}
 #boot .bar i:nth-child(5){animation-delay:.4s}#boot .bar i:nth-child(6){animation-delay:.5s}#boot .bar i:nth-child(7){animation-delay:.6s}
 #boot .bar i:nth-child(8){animation-delay:.7s}#boot .bar i:nth-child(9){animation-delay:.8s}
 @keyframes bootb{0%{opacity:.15}10%,100%{opacity:1}}
 /* project mark shown in the middle of the colour wipe */
-#wipe-mark{position:fixed;left:50%;top:50%;z-index:61;width:84px;height:84px;margin:-42px 0 0 -42px;pointer-events:none;opacity:0;color:#0D1419}
+#wipe-mark{position:fixed;left:50%;top:50%;z-index:61;width:84px;height:84px;margin:-42px 0 0 -42px;pointer-events:none;opacity:0;color:#0B0B0B}
 #wipe-mark svg{width:100%;height:100%;display:block}
 /* ===== Level datum: an elevation marker that reads how deep you have scrolled ===== */
 #datum{position:fixed;z-index:19;right:max(16px,calc(var(--gutter) - 20px));bottom:22px;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;
@@ -309,13 +309,13 @@ a,button,.plates img,#lb,#lb img{cursor:var(--cur-arrow,default)}
 #datum svg{width:18px;height:14px;flex:none}
 #datum .me{width:18px;height:18px;margin-right:-4px}#datum .me .b,#datum.st .me .a{display:none}#datum.st .me .b{display:inline}
 #datum .lv{font-variant-numeric:tabular-nums;min-width:6.2ch}
-#datum .at{color:#4B5964;max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#datum .at{color:#5A5A5A;max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:820px){#datum .at{display:none}}
 @media (prefers-reduced-motion:reduce){#datum{transition:none}}
 
 /* ===== Header bar in the pop-up glass colour (Dec 2026) ===== */
-.top{--ink:#0F181E;--paper:#E9E4D6;--marker:#0F181E;background:rgba(233,228,214,.8);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);color:#0F181E;border:1px solid rgba(8,27,44,.18)}
-.top nav a{color:#0F181E}
+.top{--ink:#0B0B0B;--paper:#EFEFEF;--marker:#0B0B0B;background:rgba(233,228,214,.8);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);color:#0B0B0B;border:1px solid rgba(8,27,44,.18)}
+.top nav a{color:#0B0B0B}
 
 /* ===== Sheet numbers: every project is a sheet set (A-01 ...), every plate gets a small title block ===== */
 .sh{font-family:var(--mono);font-weight:500;color:var(--marker);margin-right:.9em}
@@ -334,7 +334,7 @@ a,button,.plates img,#lb,#lb img{cursor:var(--cur-arrow,default)}
 #coord{position:fixed;z-index:19;left:max(16px,calc(var(--gutter) - 20px));bottom:22px;display:flex;align-items:baseline;gap:8px;padding:8px 14px;font:500 13px var(--mono);
   border-radius:12px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
 #coord.on{opacity:1;transform:none}
-#coord span{color:#4B5964}
+#coord span{color:#5A5A5A}
 #coord b{font-weight:500;font-variant-numeric:tabular-nums;min-width:7ch;text-align:right}
 @media (hover:none),(max-width:820px){#coord{display:none}}
 
@@ -353,7 +353,7 @@ html.ringed body,html.ringed a,html.ringed button,html.ringed .plates img,html.r
 html.ringed .top,html.ringed .top *{cursor:var(--cur-arrow,default)}
 html.ringed .top{cursor:var(--cur-arrow,default)}
 /* ===== Hero title block: cream, a little see-through ===== */
-.hero-text{--ink:#0F181E;--graphite:#4B5964;--line:rgba(15,24,30,.2);--marker:#0F181E;color:#0F181E;background:rgba(233,228,214,.84);
+.hero-text{--ink:#0B0B0B;--graphite:#5A5A5A;--line:rgba(15,24,30,.2);--marker:#0B0B0B;color:#0B0B0B;background:rgba(233,228,214,.84);
   -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-color:rgba(15,24,30,.2)}
 
 /* ===== Hero card turns over on click: front = name, back = contact ===== */
@@ -363,18 +363,18 @@ html.ringed .top{cursor:var(--cur-arrow,default)}
 .tb-front,.tb-back{-webkit-backface-visibility:hidden;backface-visibility:hidden;border:1px solid rgba(15,24,30,.2);border-radius:10px;background:rgba(233,228,214,.9);position:relative}
 .tb-front{display:grid;grid-template-columns:auto 1fr}
 .tb-back{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:16px 20px}
-.tb-back .bk-k{font:500 13px var(--mono);color:#4B5964}
-.tb-back a{font-size:clamp(17px,1.5vw,21px);font-weight:600;text-decoration:none;padding:2px 8px;margin-left:-8px;border-radius:6px;color:#0F181E;transition:background-color .12s steps(2),color .12s steps(2)}
-.tb-back a:hover,.tb-back a:focus-visible{background:#0F181E;color:#E9E4D6;outline:none}
-.tb-back .bk-s{font-size:14px;color:#4B5964}
-.tb-turn{position:absolute;top:10px;right:12px;font:500 11px var(--mono);color:#4B5964;letter-spacing:.04em}
-.hero-text:focus-visible .tb-front,.hero-text:focus-visible .tb-back{outline:2px solid #C7BFAE;outline-offset:3px}
+.tb-back .bk-k{font:500 13px var(--mono);color:#5A5A5A}
+.tb-back a{font-size:clamp(17px,1.5vw,21px);font-weight:600;text-decoration:none;padding:2px 8px;margin-left:-8px;border-radius:6px;color:#0B0B0B;transition:background-color .12s steps(2),color .12s steps(2)}
+.tb-back a:hover,.tb-back a:focus-visible{background:#0B0B0B;color:#EFEFEF;outline:none}
+.tb-back .bk-s{font-size:14px;color:#5A5A5A}
+.tb-turn{position:absolute;top:10px;right:12px;font:500 11px var(--mono);color:#5A5A5A;letter-spacing:.04em}
+.hero-text:focus-visible .tb-front,.hero-text:focus-visible .tb-back{outline:2px solid #BDBDBD;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.tb-in{transition:none}}
 
 /* front face stays dark like the page (the cream is saved for the back, so it doesn't echo the header) */
-.tb-front{--ink:#E9E4D6;--graphite:color-mix(in srgb,#E9E4D6 58%,#0D1419);--line:color-mix(in srgb,#E9E4D6 16%,#0D1419);--marker:#C7BFAE;color:#E9E4D6;
-  background:rgba(13,20,25,.82);border-color:color-mix(in srgb,#E9E4D6 16%,#0D1419)}
-.tb-front .tb-turn{color:color-mix(in srgb,#E9E4D6 58%,#0D1419)}
+.tb-front{--ink:#EFEFEF;--graphite:color-mix(in srgb,#EFEFEF 58%,#0B0B0B);--line:color-mix(in srgb,#EFEFEF 16%,#0B0B0B);--marker:#FFFFFF;color:#EFEFEF;
+  background:rgba(13,20,25,.82);border-color:color-mix(in srgb,#EFEFEF 16%,#0B0B0B)}
+.tb-front .tb-turn{color:color-mix(in srgb,#EFEFEF 58%,#0B0B0B)}
 
 /* ring inverts whatever is under it (always in contrast), a little larger */
 #ring{width:46px;height:46px;margin:-23px 0 0 -23px;border:2px solid #fff;mix-blend-mode:difference}
@@ -399,27 +399,27 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
 
 /* ===== Header search (replaces the name; the scale figure stays as the home link) ===== */
 .top .hs{position:relative;flex:0 1 420px;margin:0 auto 0 18px;display:flex;align-items:center}
-.hs-ic{position:absolute;left:12px;width:14px;height:14px;color:#4B5964;pointer-events:none}
+.hs-ic{position:absolute;left:12px;width:14px;height:14px;color:#5A5A5A;pointer-events:none}
 #hs-in{width:100%;height:38px;padding:0 40px 0 34px;border:1px solid rgba(15,24,30,.18);border-radius:10px;background:rgba(15,24,30,.06);
-  font:500 14px var(--mono);color:#0F181E;outline:none;-webkit-appearance:none;appearance:none;transition:background-color .15s,border-color .15s}
-#hs-in::placeholder{color:#4B5964}
-#hs-in:focus{background:rgba(255,255,255,.5);border-color:#0F181E}
+  font:500 14px var(--mono);color:#0B0B0B;outline:none;-webkit-appearance:none;appearance:none;transition:background-color .15s,border-color .15s}
+#hs-in::placeholder{color:#5A5A5A}
+#hs-in:focus{background:rgba(255,255,255,.5);border-color:#0B0B0B}
 #hs-in::-webkit-search-cancel-button{display:none}
-.hs kbd{position:absolute;right:9px;font:500 11px var(--mono);color:#4B5964;border:1px solid rgba(15,24,30,.25);border-radius:4px;padding:1px 6px;pointer-events:none}
+.hs kbd{position:absolute;right:9px;font:500 11px var(--mono);color:#5A5A5A;border:1px solid rgba(15,24,30,.25);border-radius:4px;padding:1px 6px;pointer-events:none}
 #hs-in:focus~kbd,#hs-in:not(:placeholder-shown)~kbd{display:none}
 #hs-out{position:absolute;left:0;right:0;top:calc(100% + 10px);margin:0;padding:6px;list-style:none;max-height:min(60vh,440px);overflow:auto}
-#hs-out a{display:grid;grid-template-columns:22px 1fr auto;gap:2px 10px;align-items:center;padding:8px 10px;border-radius:8px;color:#0F181E;text-decoration:none}
+#hs-out a{display:grid;grid-template-columns:22px 1fr auto;gap:2px 10px;align-items:center;padding:8px 10px;border-radius:8px;color:#0B0B0B;text-decoration:none}
 #hs-out a .pix{width:18px;height:18px;color:var(--c);grid-row:span 2}
 #hs-out a b{font-weight:600;font-size:15px}
-#hs-out a .sh{font:500 11px var(--mono);color:#4B5964;grid-row:span 2}
+#hs-out a .sh{font:500 11px var(--mono);color:#5A5A5A;grid-row:span 2}
 #hs-out a>svg{grid-row:1/3;grid-column:1;width:18px;height:18px;color:var(--c)}
 #hs-out a b{grid-column:2}#hs-out a .sh{grid-column:3;grid-row:1/3}
-#hs-out a small{grid-column:2;grid-row:2;min-width:0;font:500 12px var(--mono);color:#4B5964;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#hs-out a small mark{background:none;color:#0F181E;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--c)}
-#hs-out a[aria-selected="true"],#hs-out a:hover{background:var(--c);color:#0F181E}
-#hs-out a[aria-selected="true"]>svg,#hs-out a:hover>svg{color:#0F181E}
-#hs-out a[aria-selected="true"] small,#hs-out a:hover small,#hs-out a[aria-selected="true"] .sh,#hs-out a:hover .sh{color:#0F181E}
-#hs-out .none{white-space:normal;padding:10px 12px;font:500 13px var(--mono);color:#4B5964}
+#hs-out a small{grid-column:2;grid-row:2;min-width:0;font:500 12px var(--mono);color:#5A5A5A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hs-out a small mark{background:none;color:#0B0B0B;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--c)}
+#hs-out a[aria-selected="true"],#hs-out a:hover{background:var(--c);color:#0B0B0B}
+#hs-out a[aria-selected="true"]>svg,#hs-out a:hover>svg{color:#0B0B0B}
+#hs-out a[aria-selected="true"] small,#hs-out a:hover small,#hs-out a[aria-selected="true"] .sh,#hs-out a:hover .sh{color:#0B0B0B}
+#hs-out .none{white-space:normal;padding:10px 12px;font:500 13px var(--mono);color:#5A5A5A}
 @media (max-width:700px){.top .hs{margin:0 12px 0 10px}#hs-in{height:34px;font-size:13px}.hs kbd{display:none}}
 
 /* ===== Work list: see-through rows, smooth slide, floating plate preview ===== */
@@ -448,8 +448,8 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
 /* sheet numbers readable everywhere: the row's own colour on dark, dark ink on the cream pop-up */
 .index .term .sh{color:var(--c)}
 .index a:hover .term .sh,.index a:focus-visible .term .sh{color:inherit}
-#pop .term .sh{color:#0F181E}
-#pop .term .sem{color:#4B5964}
+#pop .term .sh{color:#0B0B0B}
+#pop .term .sem{color:#5A5A5A}
 .index .term .sem{color:color-mix(in srgb,var(--ink) 70%,transparent)}
 .index a:hover .term .sem,.index a:focus-visible .term .sem{color:inherit}
 
@@ -469,6 +469,21 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
 .sheets[open] summary::before{content:"\2212  "}
 .sheets summary:hover{color:var(--ink)}
 .sheets .plates{padding-top:24px}
+
+/* ===== By type: every selected piece, grouped by kind ===== */
+.tgrid{columns:4 260px;column-gap:18px}
+.tgrid a{display:block;break-inside:avoid;margin:0 0 22px;text-decoration:none;color:var(--graphite);font-size:13px}
+.tgrid .tb{background:var(--board);border-radius:6px;overflow:hidden;isolation:isolate;transition:transform .15s steps(2),box-shadow .15s steps(2)}
+.tgrid .tb.pad{padding:12px}.tgrid .tb.pad img{mix-blend-mode:multiply}
+.tgrid img{width:100%;display:block}
+.tgrid a:hover .tb{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--marker)}
+.tgrid span{display:block;padding-top:8px}.tgrid b{color:var(--ink);font-weight:600}
+.plates figure[data-kind="drawing"] .no::before{content:"Drawing · "}
+.plates figure[data-kind="model"] .no::before{content:"Model · "}
+.plates figure[data-kind="sketch"] .no::before{content:"Sketch · "}
+.plates figure[data-kind="collage"] .no::before{content:"Collage · "}
+.plates figure[data-kind="map"] .no::before{content:"Map · "}
+.plates figure[data-kind="visual"] .no::before{content:"Visual · "}
 </style>
 </head>
 <body>
@@ -482,7 +497,7 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
     <kbd>/</kbd>
     <ul id="hs-out" class="glass" role="listbox" hidden></ul>
   </div>
-  <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#work">Work</a><a href="#types">By type</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </header>
 <div class="progress" aria-hidden="true"><span></span></div>
 <div id="pop" role="dialog" aria-label="Menu" tabindex="-1"></div>
@@ -509,7 +524,7 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
 </div>
 
 <main>
-<section class="hero" aria-label="Introduction" data-bg="#0D1419" data-accent="#C7BFAE">
+<section class="hero" aria-label="Introduction" data-bg="#0B0B0B" data-accent="#FFFFFF">
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="hero-text" role="button" tabindex="0" aria-label="Turn the card for contact details">
     <div class="tb-in">
@@ -532,43 +547,52 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
   <div class="hint">Move across the sheet, click a symbol</div>
 </section>
 
-<section id="work" class="work" data-bg="#131C23" data-accent="#C7BFAE">
+<section id="work" class="work" data-bg="#0B0B0B" data-accent="#FFFFFF">
   <div class="index-head">
     <h2>Work 2023–2026</h2>
     <p>Studio projects, an internship and coursework, newest first. Each project brings its own colour.</p>
   </div>
   <div class="filt" role="group" aria-label="Filter projects"><button type="button" aria-pressed="true" data-f="">All</button><button type="button" aria-pressed="false" data-f="studio">Studio</button><button type="button" aria-pressed="false" data-f="practice">Practice</button><button type="button" aria-pressed="false" data-f="making">Making</button></div>
   <ul class="index folded">
-    <li data-cat="studio"><a href="#lisnave" style="--c:#E2463A"><span class="term">2026–27 Fall</span><span class="title">Old Lisnave, Almada</span><span class="kind">Studio, in progress</span></a></li>
-    <li data-cat="practice"><a href="#survey" style="--c:#A9C1D6"><span class="term">2026–27 Fall</span><span class="title">Measured Survey, Cedid Ali Paşa</span><span class="kind">Survey and restoration</span></a></li>
-    <li data-cat="practice"><a href="#notperfect" style="--c:#D9A45C"><span class="term">Summer 2026</span><span class="title">Not-Perfect, Kurtuluş</span><span class="kind">Internship, Base Architect</span></a></li>
-    <li data-cat="studio"><a href="#hotel" style="--c:#E0708C"><span class="term">2025–26 Spring</span><span class="title">Boutique Hotel, Kılıçalipaşa</span><span class="kind">Studio</span></a></li>
-    <li data-cat="studio"><a href="#uncanny" style="--c:#D99A8E"><span class="term">2025–26 Fall</span><span class="title">The Uncanny</span><span class="kind">Studio</span></a></li>
-    <li data-cat="studio"><a href="#karasurlari" style="--c:#B4CB8C"><span class="term">2024–25 Spring</span><span class="title">Karasurları Healing Centre</span><span class="kind">Studio</span></a></li>
-    <li data-cat="making"><a href="#model" style="--c:#F0A443"><span class="term">2024–25 Spring</span><span class="title">1:20 Section Model</span><span class="kind">Building Elements Design</span></a></li>
-    <li data-cat="studio"><a href="#atlas" style="--c:#74CEC6"><span class="term">2024–25 Fall</span><span class="title">Atlas, Cibali</span><span class="kind">Studio</span></a></li>
-    <li data-cat="making"><a href="#bio" style="--c:#D2AE7E"><span class="term">2023–24 Spring</span><span class="title">Biomaterial Studies</span><span class="kind">Studio</span></a></li>
+    <li data-cat="studio"><a href="#lisnave" style="--c:#FFFFFF"><span class="term">2026–27 Fall</span><span class="title">Old Lisnave, Almada</span><span class="kind">Studio, in progress</span></a></li>
+    <li data-cat="practice"><a href="#survey" style="--c:#FFFFFF"><span class="term">2026–27 Fall</span><span class="title">Measured Survey, Cedid Ali Paşa</span><span class="kind">Survey and restoration</span></a></li>
+    <li data-cat="practice"><a href="#notperfect" style="--c:#FFFFFF"><span class="term">Summer 2026</span><span class="title">Not-Perfect, Kurtuluş</span><span class="kind">Internship, Base Architect</span></a></li>
+    <li data-cat="studio"><a href="#hotel" style="--c:#FFFFFF"><span class="term">2025–26 Spring</span><span class="title">Boutique Hotel, Kılıçalipaşa</span><span class="kind">Studio</span></a></li>
+    <li data-cat="studio"><a href="#uncanny" style="--c:#FFFFFF"><span class="term">2025–26 Fall</span><span class="title">The Uncanny</span><span class="kind">Studio</span></a></li>
+    <li data-cat="studio"><a href="#karasurlari" style="--c:#FFFFFF"><span class="term">2024–25 Spring</span><span class="title">Karasurları Healing Centre</span><span class="kind">Studio</span></a></li>
+    <li data-cat="making"><a href="#model" style="--c:#FFFFFF"><span class="term">2024–25 Spring</span><span class="title">1:20 Section Model</span><span class="kind">Building Elements Design</span></a></li>
+    <li data-cat="studio"><a href="#atlas" style="--c:#FFFFFF"><span class="term">2024–25 Fall</span><span class="title">Atlas, Cibali</span><span class="kind">Studio</span></a></li>
+    <li data-cat="making"><a href="#bio" style="--c:#FFFFFF"><span class="term">2023–24 Spring</span><span class="title">Biomaterial Studies</span><span class="kind">Studio</span></a></li>
   </ul>
   <button type="button" class="btn more" aria-expanded="false" aria-controls="projects" aria-label="Show all projects"><span class="more-t" aria-hidden="true"><span>Show all projects</span><span>Hide projects</span></span></button>
 </section>
 
+<section id="types" class="work types" data-bg="#0B0B0B" data-accent="#FFFFFF">
+  <div class="index-head">
+    <h2>By type</h2>
+    <p>The same work sorted by what it is. Each piece opens its project.</p>
+  </div>
+  <div class="filt tfilt" role="group" aria-label="Filter by type"><button type="button" aria-pressed="true" data-k="drawing">Drawings</button><button type="button" aria-pressed="false" data-k="model">Models</button><button type="button" aria-pressed="false" data-k="sketch">Sketches</button><button type="button" aria-pressed="false" data-k="collage">Collages</button><button type="button" aria-pressed="false" data-k="map">Maps and diagrams</button><button type="button" aria-pressed="false" data-k="visual">Visuals</button></div>
+  <div class="tgrid"></div>
+</section>
+
 <div id="projects" hidden>
-<section class="project" id="lisnave" data-bg="#141011" data-accent="#E2463A">
+<section class="project" id="lisnave" data-bg="#0B0B0B" data-accent="#FFFFFF">
   <header class="p-head">
     <div><div class="term">2026–27 Fall</div><h3>Old Lisnave, Almada</h3></div>
     <div class="p-info"><dl><dt>Course</dt><dd>Architectural Design Studio</dd><dt>Site</dt><dd>Lisnave shipyard, Almada, Lisbon</dd><dt>Status</dt><dd>In progress</dd><dt>Instructor</dt><dd>Assoc. Prof. Dr. Aslıhan Şenel</dd><dt>Team</dt><dd>With Zeynep Kamanlı</dd></dl><p>A mapping study of the abandoned Lisnave shipyard on the Tagus. The drawings read what a century of shipbuilding put into the ground, the water and the city across the river.</p><p>Carnation and Shipyard follows the yard from the 1974 revolution to its closure; Fractal Lisnave turns the site into a field guide of objects.</p></div>
   </header>
   <div class="plates">
-    <figure class="full render"><img src="p2/lis-map.jpg" alt="Fractal Lisnave" loading="lazy" style="max-width:3508px"><figcaption><strong>Fractal Lisnave.</strong> The whole yard at 1:1500, drawn as one map and printed across four A3 sheets.</figcaption></figure>
-    <figure class="full render"><img src="p2/lis-mid.jpg" alt="Closer in" loading="lazy" style="max-width:2600px"><figcaption><strong>Closer in.</strong> The dry docks and the two hulls on the Tagus.</figcaption></figure>
-    <figure class="full render"><img src="p2/lis-zoom-hull.jpg" alt="At print size" loading="lazy" style="max-width:2200px"><figcaption><strong>At print size.</strong> Workers on a hull, gulls on the rail and people on the avenue behind the yard.</figcaption></figure>
-    <figure class="full draw"><div class="pc"><img src="p2/lis-section-full.jpg" alt="Section 2-2, 1:400" loading="lazy" style="max-width:2600px"></div><figcaption><strong>Section 2-2, 1:400.</strong> One cut through the yard from the city to the river, printed as seven A3 sheets.</figcaption></figure>
-    <figure class="full draw"><div class="pc"><img src="p2/lis-section-zoom.jpg" alt="Section 2-2, closer" loading="lazy" style="max-width:2646px"></div><figcaption><strong>Section 2-2, closer.</strong> The gantry crane, the dock and Almada behind it.</figcaption></figure>
-    <figure class="half grey"><img src="p2/lis-model-1.jpg" alt="Site model" loading="lazy" style="max-width:862px"><figcaption><strong>Site model.</strong> The dry docks and the Lisnave halls in cardboard.</figcaption></figure>
-    <figure class="half grey"><img src="p2/lis-model-2.jpg" alt="Site model, base" loading="lazy" style="max-width:1034px"><figcaption><strong>Site model, base.</strong> The yard and the ridge built up in layers of cardboard.</figcaption></figure>
-    <figure class="full render"><img src="p2/lis-3dmodel.jpg" alt="3D model" loading="lazy" style="max-width:2400px"><figcaption><strong>3D model.</strong> Margueira and Almada modelled in SketchUp as the base for the drawings.</figcaption></figure>
-    <figure class="half draw"><div class="pc"><img src="p2/lis-strata.jpg" alt="The ground as archive" loading="lazy" style="max-width:1951px"></div><figcaption><strong>The ground as archive.</strong> One section through the yard read as layers, from waiting and emptying to building and filling.</figcaption></figure>
-    <figure class="half draw"><div class="pc"><img src="p2/lis-sections.jpg" alt="Sections at equal intervals" loading="lazy" style="max-width:1444px"></div><figcaption><strong>Sections at equal intervals.</strong> Lisnave and the Golden Horn cut the same way and stacked side by side.</figcaption></figure>
+    <figure id="f-lis-map" data-kind="map" class="full render"><img src="p2/lis-map.jpg" alt="Fractal Lisnave" loading="lazy" style="max-width:3508px"><figcaption><strong>Fractal Lisnave.</strong> The whole yard at 1:1500, drawn as one map and printed across four A3 sheets.</figcaption></figure>
+    <figure id="f-lis-mid" data-kind="map" class="full render"><img src="p2/lis-mid.jpg" alt="Closer in" loading="lazy" style="max-width:2600px"><figcaption><strong>Closer in.</strong> The dry docks and the two hulls on the Tagus.</figcaption></figure>
+    <figure id="f-lis-zoom-hull" data-kind="map" class="full render"><img src="p2/lis-zoom-hull.jpg" alt="At print size" loading="lazy" style="max-width:2200px"><figcaption><strong>At print size.</strong> Workers on a hull, gulls on the rail and people on the avenue behind the yard.</figcaption></figure>
+    <figure id="f-lis-section-full" data-kind="drawing" class="full draw"><div class="pc"><img src="p2/lis-section-full.jpg" alt="Section 2-2, 1:400" loading="lazy" style="max-width:2600px"></div><figcaption><strong>Section 2-2, 1:400.</strong> One cut through the yard from the city to the river, printed as seven A3 sheets.</figcaption></figure>
+    <figure id="f-lis-section-zoom" data-kind="drawing" class="full draw"><div class="pc"><img src="p2/lis-section-zoom.jpg" alt="Section 2-2, closer" loading="lazy" style="max-width:2646px"></div><figcaption><strong>Section 2-2, closer.</strong> The gantry crane, the dock and Almada behind it.</figcaption></figure>
+    <figure id="f-lis-model-1" data-kind="model" class="half grey"><img src="p2/lis-model-1.jpg" alt="Site model" loading="lazy" style="max-width:862px"><figcaption><strong>Site model.</strong> The dry docks and the Lisnave halls in cardboard.</figcaption></figure>
+    <figure id="f-lis-model-2" data-kind="model" class="half grey"><img src="p2/lis-model-2.jpg" alt="Site model, base" loading="lazy" style="max-width:1034px"><figcaption><strong>Site model, base.</strong> The yard and the ridge built up in layers of cardboard.</figcaption></figure>
+    <figure id="f-lis-3dmodel" data-kind="visual" class="full render"><img src="p2/lis-3dmodel.jpg" alt="3D model" loading="lazy" style="max-width:2400px"><figcaption><strong>3D model.</strong> Margueira and Almada modelled in SketchUp as the base for the drawings.</figcaption></figure>
+    <figure id="f-lis-strata" data-kind="collage" class="half draw"><div class="pc"><img src="p2/lis-strata.jpg" alt="The ground as archive" loading="lazy" style="max-width:1951px"></div><figcaption><strong>The ground as archive.</strong> One section through the yard read as layers, from waiting and emptying to building and filling.</figcaption></figure>
+    <figure id="f-lis-sections" data-kind="drawing" class="half draw"><div class="pc"><img src="p2/lis-sections.jpg" alt="Sections at equal intervals" loading="lazy" style="max-width:1444px"></div><figcaption><strong>Sections at equal intervals.</strong> Lisnave and the Golden Horn cut the same way and stacked side by side.</figcaption></figure>
   </div>
   <details class="sheets"><summary>Full sheets (7)</summary>
   <div class="plates">
@@ -582,18 +606,18 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
   </div>
   </details>
 </section>
-<section class="project" id="survey" data-bg="#14181C" data-accent="#A9C1D6">
+<section class="project" id="survey" data-bg="#0B0B0B" data-accent="#FFFFFF">
   <header class="p-head">
     <div><div class="term">2026–27 Fall</div><h3>Measured Survey, Cedid Ali Paşa</h3></div>
     <div class="p-info"><dl><dt>Course</dt><dd>Survey and Restoration</dd><dt>Building</dt><dd>Cedid Ali Paşa Mescidi, Istanbul</dd><dt>Status</dt><dd>In progress</dd><dt>Instructor</dt><dd>Assoc. Prof. Dr. Lana Kudumovic</dd><dt>Team</dt><dd>Group A, with Yusuf Adem, Fatih Mehmet Yılmaz, İsmail Sarı and Haluk Emir Hasancebi</dd></dl><p>A measured survey of a small Ottoman mosque, drawn up from site measurements into CAD plans and elevations, with a research board on the building&#x27;s history.</p></div>
   </header>
   <div class="plates">
-    <figure class="half draw"><div class="pc"><img src="p2/sv-sketch-plan.jpg" alt="Site sketch, plan" loading="lazy" style="max-width:1489px"></div><figcaption><strong>Site sketch, plan.</strong> Measured on site and drawn by hand, with the triangulation lines.</figcaption></figure>
-    <figure class="half draw"><div class="pc"><img src="p2/sv-sketch-elev.jpg" alt="Site sketch, elevation" loading="lazy" style="max-width:2400px"></div><figcaption><strong>Site sketch, elevation.</strong> Drawn on graph paper with the levels taken on site.</figcaption></figure>
-    <figure class="full draw"><div class="pc"><img src="p2/sv-sketch-ceiling.jpg" alt="Ceiling sketch" loading="lazy" style="max-width:2400px"></div><figcaption><strong>Ceiling sketch.</strong> The timber ceiling of the prayer hall drawn by hand and scanned.</figcaption></figure>
-    <figure class="full draw"><div class="pc"><img src="p2/sv-cad-plan.jpg" alt="Ground floor plan" loading="lazy" style="max-width:2600px"></div><figcaption><strong>Ground floor plan.</strong> The sketches redrawn in CAD with spaces, finishes and levels.</figcaption></figure>
-    <figure class="full draw"><div class="pc"><img src="p2/sv-cad-elev.jpg" alt="South-west elevation" loading="lazy" style="max-width:2600px"></div><figcaption><strong>South-west elevation.</strong> Stone, timber and the minaret drawn from the survey.</figcaption></figure>
-    <figure class="full draw"><div class="pc"><img src="p2/sv-cad-section.jpg" alt="Section A-A" loading="lazy" style="max-width:2600px"></div><figcaption><strong>Section A-A.</strong> Through the prayer hall, the women's gallery and the annex.</figcaption></figure>
+    <figure id="f-sv-sketch-plan" data-kind="sketch" class="half draw"><div class="pc"><img src="p2/sv-sketch-plan.jpg" alt="Site sketch, plan" loading="lazy" style="max-width:1489px"></div><figcaption><strong>Site sketch, plan.</strong> Measured on site and drawn by hand, with the triangulation lines.</figcaption></figure>
+    <figure id="f-sv-sketch-elev" data-kind="sketch" class="half draw"><div class="pc"><img src="p2/sv-sketch-elev.jpg" alt="Site sketch, elevation" loading="lazy" style="max-width:2400px"></div><figcaption><strong>Site sketch, elevation.</strong> Drawn on graph paper with the levels taken on site.</figcaption></figure>
+    <figure id="f-sv-sketch-ceiling" data-kind="sketch" class="full draw"><div class="pc"><img src="p2/sv-sketch-ceiling.jpg" alt="Ceiling sketch" loading="lazy" style="max-width:2400px"></div><figcaption><strong>Ceiling sketch.</strong> The timber ceiling of the prayer hall drawn by hand and scanned.</figcaption></figure>
+    <figure id="f-sv-cad-plan" data-kind="drawing" class="full draw"><div class="pc"><img src="p2/sv-cad-plan.jpg" alt="Ground floor plan" loading="lazy" style="max-width:2600px"></div><figcaption><strong>Ground floor plan.</strong> The sketches redrawn in CAD with spaces, finishes and levels.</figcaption></figure>
+    <figure id="f-sv-cad-elev" data-kind="drawing" class="full draw"><div class="pc"><img src="p2/sv-cad-elev.jpg" alt="South-west elevation" loading="lazy" style="max-width:2600px"></div><figcaption><strong>South-west elevation.</strong> Stone, timber and the minaret drawn from the survey.</figcaption></figure>
+    <figure id="f-sv-cad-section" data-kind="drawing" class="full draw"><div class="pc"><img src="p2/sv-cad-section.jpg" alt="Section A-A" loading="lazy" style="max-width:2600px"></div><figcaption><strong>Section A-A.</strong> Through the prayer hall, the women's gallery and the annex.</figcaption></figure>
   </div>
   <details class="sheets"><summary>Full sheets (3)</summary>
   <div class="plates">
@@ -603,17 +627,17 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
   </div>
   </details>
 </section>
-<section class="project" id="notperfect" data-bg="#0F1914" data-accent="#D9A45C">
+<section class="project" id="notperfect" data-bg="#0B0B0B" data-accent="#FFFFFF">
   <header class="p-head">
     <div><div class="term">Summer 2026</div><h3>Not-Perfect, Kurtuluş</h3></div>
     <div class="p-info"><dl><dt>Office</dt><dd>Base Architect</dd><dt>Program</dt><dd>Bar and lounge</dd><dt>Tools</dt><dd>SketchUp, D5 Render, AI for the street</dd><dt>Team</dt><dd>With Zeynep Kamanlı, fellow intern</dd><dt>My part</dt><dd>Interior and façade model, presentation renders</dd></dl><p>A neighbourhood bar on a Kurtuluş corner, designed during my internship. I modelled the interior and the façade and produced the presentation renders, using AI to build up the street around it.</p></div>
   </header>
   <div class="plates">
-    <figure class="full render"><img src="p2/np-p017.jpg" alt="From across the street" loading="lazy" style="max-width:2000px"><figcaption><strong>From across the street.</strong> The SketchUp model rendered in D5, with the street built up around it using AI.</figcaption></figure>
-    <figure class="half render"><img src="p2/np-p016.jpg" alt="Corner at dusk" loading="lazy" style="max-width:1280px"><figcaption><strong>Corner at dusk.</strong> The façade on the Kurtuluş corner.</figcaption></figure>
-    <figure class="half render"><img src="p2/np-p018.jpg" alt="Window seating" loading="lazy" style="max-width:2000px"><figcaption><strong>Window seating.</strong> Looking out from the front bar.</figcaption></figure>
-    <figure class="half render"><img src="p2/np-p019.jpg" alt="Mezzanine stair" loading="lazy" style="max-width:2000px"><figcaption><strong>Mezzanine stair.</strong> Stair and the framed wall behind it.</figcaption></figure>
-    <figure class="half render"><img src="p2/np-p020.jpg" alt="Back bar" loading="lazy" style="max-width:2000px"><figcaption><strong>Back bar.</strong> The lower room at the back.</figcaption></figure>
+    <figure id="f-np-p017" data-kind="visual" class="full render"><img src="p2/np-p017.jpg" alt="From across the street" loading="lazy" style="max-width:2000px"><figcaption><strong>From across the street.</strong> The SketchUp model rendered in D5, with the street built up around it using AI.</figcaption></figure>
+    <figure id="f-np-p016" data-kind="visual" class="half render"><img src="p2/np-p016.jpg" alt="Corner at dusk" loading="lazy" style="max-width:1280px"><figcaption><strong>Corner at dusk.</strong> The façade on the Kurtuluş corner.</figcaption></figure>
+    <figure id="f-np-p018" data-kind="visual" class="half render"><img src="p2/np-p018.jpg" alt="Window seating" loading="lazy" style="max-width:2000px"><figcaption><strong>Window seating.</strong> Looking out from the front bar.</figcaption></figure>
+    <figure id="f-np-p019" data-kind="visual" class="half render"><img src="p2/np-p019.jpg" alt="Mezzanine stair" loading="lazy" style="max-width:2000px"><figcaption><strong>Mezzanine stair.</strong> Stair and the framed wall behind it.</figcaption></figure>
+    <figure id="f-np-p020" data-kind="visual" class="half render"><img src="p2/np-p020.jpg" alt="Back bar" loading="lazy" style="max-width:2000px"><figcaption><strong>Back bar.</strong> The lower room at the back.</figcaption></figure>
   </div>
   <details class="sheets"><summary>Full sheets (8)</summary>
   <div class="plates">
@@ -628,18 +652,18 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
   </div>
   </details>
 </section>
-<section class="project" id="hotel" data-bg="#14121E" data-accent="#E0708C">
+<section class="project" id="hotel" data-bg="#0B0B0B" data-accent="#FFFFFF">
   <header class="p-head">
     <div><div class="term">2025–26 Spring</div><h3>Boutique Hotel, Kılıçalipaşa</h3></div>
     <div class="p-info"><dl><dt>Course</dt><dd>Architectural Design Studio</dd><dt>Site</dt><dd>Cihangir, Istanbul</dd><dt>Program</dt><dd>Boutique hotel</dd><dt>Team</dt><dd>Individual</dd></dl><p>A small hotel inserted into the tight street fabric of Cihangir. The site analysis was drawn as dark AutoCAD sheets; the building was then worked out in plans, sections and street elevations.</p></div>
   </header>
   <div class="plates">
-    <figure class="full render"><img src="p2/ht-front.jpg" alt="Street front" loading="lazy" style="max-width:1688px"><figcaption><strong>Street front.</strong> The hotel between its neighbours in Cihangir.</figcaption></figure>
-    <figure class="half render"><img src="p2/ht-site-map.jpg" alt="Site analysis" loading="lazy" style="max-width:2400px"><figcaption><strong>Site analysis.</strong> Cihangir drawn as a dark AutoCAD sheet: contours, streets and building layers.</figcaption></figure>
-    <figure class="half render"><img src="p2/ht-site-layers.jpg" alt="Layers" loading="lazy" style="max-width:2000px"><figcaption><strong>Layers.</strong> The district pulled apart into separate layers.</figcaption></figure>
-    <figure class="half draw"><div class="pc"><img src="p2/ht-ground.jpg" alt="Ground floor" loading="lazy" style="max-width:1413px"></div><figcaption><strong>Ground floor.</strong> The plan inside its street block.</figcaption></figure>
-    <figure class="half draw"><div class="pc"><img src="p2/ht-section.jpg" alt="Section A-A" loading="lazy" style="max-width:1413px"></div><figcaption><strong>Section A-A.</strong> The hotel cut together with the buildings on either side.</figcaption></figure>
-    <figure class="full draw"><div class="pc"><img src="p2/ht-street.jpg" alt="Street elevation" loading="lazy" style="max-width:1052px"></div><figcaption><strong>Street elevation.</strong> Akarsu Yokuşu façade, drawn with the existing row.</figcaption></figure>
+    <figure id="f-ht-front" data-kind="visual" class="full render"><img src="p2/ht-front.jpg" alt="Street front" loading="lazy" style="max-width:1688px"><figcaption><strong>Street front.</strong> The hotel between its neighbours in Cihangir.</figcaption></figure>
+    <figure id="f-ht-site-map" data-kind="map" class="half render"><img src="p2/ht-site-map.jpg" alt="Site analysis" loading="lazy" style="max-width:2400px"><figcaption><strong>Site analysis.</strong> Cihangir drawn as a dark AutoCAD sheet: contours, streets and building layers.</figcaption></figure>
+    <figure id="f-ht-site-layers" data-kind="map" class="half render"><img src="p2/ht-site-layers.jpg" alt="Layers" loading="lazy" style="max-width:2000px"><figcaption><strong>Layers.</strong> The district pulled apart into separate layers.</figcaption></figure>
+    <figure id="f-ht-ground" data-kind="drawing" class="half draw"><div class="pc"><img src="p2/ht-ground.jpg" alt="Ground floor" loading="lazy" style="max-width:1413px"></div><figcaption><strong>Ground floor.</strong> The plan inside its street block.</figcaption></figure>
+    <figure id="f-ht-section" data-kind="drawing" class="half draw"><div class="pc"><img src="p2/ht-section.jpg" alt="Section A-A" loading="lazy" style="max-width:1413px"></div><figcaption><strong>Section A-A.</strong> The hotel cut together with the buildings on either side.</figcaption></figure>
+    <figure id="f-ht-street" data-kind="drawing" class="full draw"><div class="pc"><img src="p2/ht-street.jpg" alt="Street elevation" loading="lazy" style="max-width:1052px"></div><figcaption><strong>Street elevation.</strong> Akarsu Yokuşu façade, drawn with the existing row.</figcaption></figure>
   </div>
   <details class="sheets"><summary>Full sheets (8)</summary>
   <div class="plates">
@@ -654,14 +678,14 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
   </div>
   </details>
 </section>
-<section class="project" id="uncanny" data-bg="#1B1416" data-accent="#D99A8E">
+<section class="project" id="uncanny" data-bg="#0B0B0B" data-accent="#FFFFFF">
   <header class="p-head">
     <div><div class="term">2025–26 Fall</div><h3>The Uncanny</h3></div>
     <div class="p-info"><dl><dt>Course</dt><dd>Architectural Design Studio</dd><dt>Method</dt><dd>Layered urban analysis</dd><dt>Team</dt><dd>Individual; the two site analysis sheets were group work (four students)</dd></dl><p>An attempt to find, map and finally design for the feeling of uncanniness: the familiar city made slightly strange.</p></div>
   </header>
   <div class="plates">
-    <figure class="full render"><img src="p2/un-concept.jpg" alt="Concept" loading="lazy" style="max-width:1800px"><figcaption><strong>Concept.</strong> Photographs and notes on where a familiar street turns strange.</figcaption></figure>
-    <figure class="full draw"><div class="pc"><img src="p2/un-heat.jpg" alt="Multisensory mapping" loading="lazy" style="max-width:1888px"></div><figcaption><strong>Multisensory mapping.</strong> Where the senses get crowded along the route. Group work.</figcaption></figure>
+    <figure id="f-un-concept" data-kind="collage" class="full render"><img src="p2/un-concept.jpg" alt="Concept" loading="lazy" style="max-width:1800px"><figcaption><strong>Concept.</strong> Photographs and notes on where a familiar street turns strange.</figcaption></figure>
+    <figure id="f-un-heat" data-kind="map" class="full draw"><div class="pc"><img src="p2/un-heat.jpg" alt="Multisensory mapping" loading="lazy" style="max-width:1888px"></div><figcaption><strong>Multisensory mapping.</strong> Where the senses get crowded along the route. Group work.</figcaption></figure>
   </div>
   <details class="sheets"><summary>Full sheets (4)</summary>
   <div class="plates">
@@ -672,17 +696,17 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
   </div>
   </details>
 </section>
-<section class="project" id="karasurlari" data-bg="#131A14" data-accent="#B4CB8C">
+<section class="project" id="karasurlari" data-bg="#0B0B0B" data-accent="#FFFFFF">
   <header class="p-head">
     <div><div class="term">2024–25 Spring</div><h3>Karasurları Healing Centre</h3></div>
     <div class="p-info"><dl><dt>Course</dt><dd>Architectural Design Studio IV</dd><dt>Site</dt><dd>Bostans along the land walls, Istanbul</dd><dt>Sheets</dt><dd>2 × A1 and process book</dd><dt>Instructors</dt><dd>Assoc. Prof. Dr. Derya Güleç Özer, Elif Erkol</dd><dt>Team</dt><dd>Individual</dd></dl><p>A healing centre in the market gardens beside the Theodosian walls, with plant care, nature walks and group therapy.</p><p>A modular timber frame and rainwater harvesting let the units sit lightly between the wall and the gardens.</p></div>
   </header>
   <div class="plates">
-    <figure class="full render"><img src="p2/ks-render.jpg" alt="Between the wall and the gardens" loading="lazy" style="max-width:2600px"><figcaption><strong>Between the wall and the gardens.</strong> The units among the bostans under the Theodosian walls.</figcaption></figure>
-    <figure class="half draw"><div class="pc"><img src="p2/ks-axo.jpg" alt="Axonometric, 1:500" loading="lazy" style="max-width:2200px"></div><figcaption><strong>Axonometric, 1:500.</strong> The units stepping down the terrain beside the wall.</figcaption></figure>
-    <figure class="half render"><img src="p2/ks-wall-module.jpg" alt="Module and wall" loading="lazy" style="max-width:2000px"><figcaption><strong>Module and wall.</strong> A frame unit set against the stone of the land walls.</figcaption></figure>
-    <figure class="half render"><img src="p2/ks-modules.jpg" alt="Module types" loading="lazy" style="max-width:1600px"><figcaption><strong>Module types.</strong> The steel frame filled in different ways, from open platforms to closed rooms.</figcaption></figure>
-    <figure class="half render"><img src="p2/ks-garden.jpg" alt="Platforms" loading="lazy" style="max-width:1600px"><figcaption><strong>Platforms.</strong> Shared platforms for gardening, rest and group sessions.</figcaption></figure>
+    <figure id="f-ks-render" data-kind="visual" class="full render"><img src="p2/ks-render.jpg" alt="Between the wall and the gardens" loading="lazy" style="max-width:2600px"><figcaption><strong>Between the wall and the gardens.</strong> The units among the bostans under the Theodosian walls.</figcaption></figure>
+    <figure id="f-ks-axo" data-kind="drawing" class="half draw"><div class="pc"><img src="p2/ks-axo.jpg" alt="Axonometric, 1:500" loading="lazy" style="max-width:2200px"></div><figcaption><strong>Axonometric, 1:500.</strong> The units stepping down the terrain beside the wall.</figcaption></figure>
+    <figure id="f-ks-wall-module" data-kind="collage" class="half render"><img src="p2/ks-wall-module.jpg" alt="Module and wall" loading="lazy" style="max-width:2000px"><figcaption><strong>Module and wall.</strong> A frame unit set against the stone of the land walls.</figcaption></figure>
+    <figure id="f-ks-modules" data-kind="visual" class="half render"><img src="p2/ks-modules.jpg" alt="Module types" loading="lazy" style="max-width:1600px"><figcaption><strong>Module types.</strong> The steel frame filled in different ways, from open platforms to closed rooms.</figcaption></figure>
+    <figure id="f-ks-garden" data-kind="visual" class="half render"><img src="p2/ks-garden.jpg" alt="Platforms" loading="lazy" style="max-width:1600px"><figcaption><strong>Platforms.</strong> Shared platforms for gardening, rest and group sessions.</figcaption></figure>
   </div>
   <details class="sheets"><summary>Full sheets (6)</summary>
   <div class="plates">
@@ -695,15 +719,15 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
   </div>
   </details>
 </section>
-<section class="project" id="model" data-bg="#111722" data-accent="#F0A443">
+<section class="project" id="model" data-bg="#0B0B0B" data-accent="#FFFFFF">
   <header class="p-head">
     <div><div class="term">2024–25 Spring</div><h3>1:20 Section Model</h3></div>
     <div class="p-info"><dl><dt>Course</dt><dd>Building Elements Design</dd><dt>Model</dt><dd>Cardboard, foam board, acetate, cork</dd><dt>Instructor</dt><dd>Prof. Dr. Hülya Kuş</dd><dt>Team</dt><dd>With Başak Yenigün and Berat Ali Turgut</dd></dl><p>A cut-away model of a narrow three-storey house, built to study how a building is put together, from the slabs and wall layers to the timber façade and the gravel roof.</p></div>
   </header>
   <div class="plates">
-    <figure class="half grey"><img src="p2/yet-model.jpg" alt="Full model" loading="lazy" style="max-width:1650px"><figcaption><strong>Full model.</strong> Three storeys cut open on one side, built from cardboard, foam board, acetate and cork.</figcaption></figure>
-    <figure class="quarter grey"><img src="p2/yet-d1.jpg" alt="Slab and window" loading="lazy" style="max-width:1500px"><figcaption><strong>Slab and window.</strong> The floor build-up and the timber window.</figcaption></figure>
-    <figure class="quarter grey"><img src="p2/yet-d2.jpg" alt="Roof build-up" loading="lazy" style="max-width:1333px"><figcaption><strong>Roof build-up.</strong> Layers of the gravel roof and the parapet.</figcaption></figure>
+    <figure id="f-yet-model" data-kind="model" class="half grey"><img src="p2/yet-model.jpg" alt="Full model" loading="lazy" style="max-width:1650px"><figcaption><strong>Full model.</strong> Three storeys cut open on one side, built from cardboard, foam board, acetate and cork.</figcaption></figure>
+    <figure id="f-yet-d1" data-kind="model" class="quarter grey"><img src="p2/yet-d1.jpg" alt="Slab and window" loading="lazy" style="max-width:1500px"><figcaption><strong>Slab and window.</strong> The floor build-up and the timber window.</figcaption></figure>
+    <figure id="f-yet-d2" data-kind="model" class="quarter grey"><img src="p2/yet-d2.jpg" alt="Roof build-up" loading="lazy" style="max-width:1333px"><figcaption><strong>Roof build-up.</strong> Layers of the gravel roof and the parapet.</figcaption></figure>
   </div>
   <details class="sheets"><summary>Full sheets (3)</summary>
   <div class="plates">
@@ -713,18 +737,18 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
   </div>
   </details>
 </section>
-<section class="project" id="atlas" data-bg="#0E1B1D" data-accent="#74CEC6">
+<section class="project" id="atlas" data-bg="#0B0B0B" data-accent="#FFFFFF">
   <header class="p-head">
     <div><div class="term">2024–25 Fall</div><h3>Atlas, Cibali</h3></div>
     <div class="p-info"><dl><dt>Course</dt><dd>Architectural Design Studio III</dd><dt>Site</dt><dd>Golden Horn waterfront, Cibali</dd><dt>Program</dt><dd>Study centre</dd><dt>Team</dt><dd>Individual</dd></dl><p>A study centre that separates quiet and noisy use: a cafeteria, library and group areas on the ground floor, group rooms and a digital library above.</p></div>
   </header>
   <div class="plates">
-    <figure class="half draw"><div class="pc"><img src="p2/at-persp.jpg" alt="Perspective" loading="lazy" style="max-width:1860px"></div><figcaption><strong>Perspective.</strong> The study centre on the Cibali waterfront.</figcaption></figure>
-    <figure class="half grey"><img src="p2/at-model-1.jpg" alt="Mockup" loading="lazy" style="max-width:2061px"><figcaption><strong>Mockup.</strong> The latest model with its timber roof structure.</figcaption></figure>
-    <figure class="full draw"><div class="pc"><img src="p2/at-exploded.jpg" alt="Exploded isometric, 1:200" loading="lazy" style="max-width:2600px"></div><figcaption><strong>Exploded isometric, 1:200.</strong> The two floors and the roof pulled apart.</figcaption></figure>
-    <figure class="half draw"><div class="pc"><img src="p2/at-bubble.jpg" alt="Bubble diagram" loading="lazy" style="max-width:2200px"></div><figcaption><strong>Bubble diagram.</strong> Quiet and noisy areas drawn over both floors.</figcaption></figure>
-    <figure class="half render"><img src="p2/at-model-parts.jpg" alt="Model parts" loading="lazy" style="max-width:1800px"><figcaption><strong>Model parts.</strong> The physical model taken apart floor by floor.</figcaption></figure>
-    <figure class="half draw"><div class="pc"><img src="p2/at-site.jpg" alt="Site plan, 1:500" loading="lazy" style="max-width:2200px"></div><figcaption><strong>Site plan, 1:500.</strong> Sun, wind and the waterfront path, coloured by hand.</figcaption></figure>
+    <figure id="f-at-persp" data-kind="drawing" class="half draw"><div class="pc"><img src="p2/at-persp.jpg" alt="Perspective" loading="lazy" style="max-width:1860px"></div><figcaption><strong>Perspective.</strong> The study centre on the Cibali waterfront.</figcaption></figure>
+    <figure id="f-at-model-1" data-kind="model" class="half grey"><img src="p2/at-model-1.jpg" alt="Mockup" loading="lazy" style="max-width:2061px"><figcaption><strong>Mockup.</strong> The latest model with its timber roof structure.</figcaption></figure>
+    <figure id="f-at-exploded" data-kind="drawing" class="full draw"><div class="pc"><img src="p2/at-exploded.jpg" alt="Exploded isometric, 1:200" loading="lazy" style="max-width:2600px"></div><figcaption><strong>Exploded isometric, 1:200.</strong> The two floors and the roof pulled apart.</figcaption></figure>
+    <figure id="f-at-bubble" data-kind="map" class="half draw"><div class="pc"><img src="p2/at-bubble.jpg" alt="Bubble diagram" loading="lazy" style="max-width:2200px"></div><figcaption><strong>Bubble diagram.</strong> Quiet and noisy areas drawn over both floors.</figcaption></figure>
+    <figure id="f-at-model-parts" data-kind="model" class="half render"><img src="p2/at-model-parts.jpg" alt="Model parts" loading="lazy" style="max-width:1800px"><figcaption><strong>Model parts.</strong> The physical model taken apart floor by floor.</figcaption></figure>
+    <figure id="f-at-site" data-kind="map" class="half draw"><div class="pc"><img src="p2/at-site.jpg" alt="Site plan, 1:500" loading="lazy" style="max-width:2200px"></div><figcaption><strong>Site plan, 1:500.</strong> Sun, wind and the waterfront path, coloured by hand.</figcaption></figure>
   </div>
   <details class="sheets"><summary>Full sheets (3)</summary>
   <div class="plates">
@@ -734,17 +758,17 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
   </div>
   </details>
 </section>
-<section class="project" id="bio" data-bg="#1B1611" data-accent="#D2AE7E">
+<section class="project" id="bio" data-bg="#0B0B0B" data-accent="#FFFFFF">
   <header class="p-head">
     <div><div class="term">2023–24 Spring</div><h3>Biomaterial Studies</h3></div>
     <div class="p-info"><dl><dt>Course</dt><dd>Architectural Design Studio II</dd><dt>Theme</dt><dd>Biomaterials and architecture</dd><dt>Team</dt><dd>Individual</dd></dl><p>A test studio on combining biomaterials with architecture, worked through collage models and axonometric drawings.</p></div>
   </header>
   <div class="plates">
-    <figure class="half draw"><div class="pc"><img src="p2/bio-64.jpg" alt="Cast form" loading="lazy" style="max-width:688px"></div><figcaption><strong>Cast form.</strong> A standing piece built up in layers.</figcaption></figure>
-    <figure class="half draw"><div class="pc"><img src="p2/bio-71.jpg" alt="Collage model 01" loading="lazy" style="max-width:568px"></div><figcaption><strong>Collage model 01.</strong> Fibre, mesh and a dark shell.</figcaption></figure>
-    <figure class="half draw"><div class="pc"><img src="p2/bio-72.jpg" alt="Collage model 02" loading="lazy" style="max-width:672px"></div><figcaption><strong>Collage model 02.</strong> A shell held up on twisted fibre.</figcaption></figure>
-    <figure class="half draw"><div class="pc"><img src="p2/bio-74.jpg" alt="Collage model 03" loading="lazy" style="max-width:652px"></div><figcaption><strong>Collage model 03.</strong> Fibre wrapped around the shell.</figcaption></figure>
-    <figure class="half draw"><div class="pc"><img src="p2/bio-76.jpg" alt="Collage model 04" loading="lazy" style="max-width:643px"></div><figcaption><strong>Collage model 04.</strong> Loose fibre over a dark core.</figcaption></figure>
+    <figure id="f-bio-64" data-kind="model" class="half draw"><div class="pc"><img src="p2/bio-64.jpg" alt="Cast form" loading="lazy" style="max-width:688px"></div><figcaption><strong>Cast form.</strong> A standing piece built up in layers.</figcaption></figure>
+    <figure id="f-bio-71" data-kind="model" class="half draw"><div class="pc"><img src="p2/bio-71.jpg" alt="Collage model 01" loading="lazy" style="max-width:568px"></div><figcaption><strong>Collage model 01.</strong> Fibre, mesh and a dark shell.</figcaption></figure>
+    <figure id="f-bio-72" data-kind="model" class="half draw"><div class="pc"><img src="p2/bio-72.jpg" alt="Collage model 02" loading="lazy" style="max-width:672px"></div><figcaption><strong>Collage model 02.</strong> A shell held up on twisted fibre.</figcaption></figure>
+    <figure id="f-bio-74" data-kind="model" class="half draw"><div class="pc"><img src="p2/bio-74.jpg" alt="Collage model 03" loading="lazy" style="max-width:652px"></div><figcaption><strong>Collage model 03.</strong> Fibre wrapped around the shell.</figcaption></figure>
+    <figure id="f-bio-76" data-kind="model" class="half draw"><div class="pc"><img src="p2/bio-76.jpg" alt="Collage model 04" loading="lazy" style="max-width:643px"></div><figcaption><strong>Collage model 04.</strong> Loose fibre over a dark core.</figcaption></figure>
   </div>
   <details class="sheets"><summary>Full sheets (5)</summary>
   <div class="plates">
@@ -826,7 +850,7 @@ document.querySelectorAll('section.project').forEach(p => p.querySelector('h3').
 /* ===== Hero: a sheet of project marks that turn toward the cursor ===== */
 (() => {
   const cv = document.getElementById('field'), ctx = cv.getContext('2d');
-  const INK = '#C7BFAE', LINE = '#4B5964', MARK = '#E9E4D6';
+  const INK = '#BDBDBD', LINE = '#5A5A5A', MARK = '#EFEFEF';
   // every symbol belongs to one project: its colour near the pointer, its card when clicked
   const toPts = r => { const p = []; r.forEach((row, y) => [...row].forEach((ch, x) => ch === '#' && p.push([x - 4, y - 4]))); return p; };
   const PROJ = [...document.querySelectorAll('section.project')].map(p => ({id: p.id, accent: p.dataset.accent,
@@ -968,7 +992,7 @@ function pixelCursor(kind, fill) {
   const {hot, rows} = PIX[kind], S = 2, w = Math.max(...rows.map(r => r.length));
   let rects = '';
   rows.forEach((r, y) => [...r].forEach((c, x) => {
-    if (c === 'B') rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="#0B1014"/>`;
+    if (c === 'B') rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="#0B0B0B"/>`;
     else if (c === 'W') rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${fill}"/>`;
   }));
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w * S}" height="${rows.length * S}" viewBox="0 0 ${w} ${rows.length}" shape-rendering="crispEdges">${rects}</svg>`;
@@ -1108,7 +1132,7 @@ const wipeTo = (() => {
     };
     if (reduce || busy) return jump();
     busy = true;
-    w.style.setProperty('--w', target.dataset.accent || '#C7BFAE');
+    w.style.setProperty('--w', target.dataset.accent || '#BDBDBD');
     const proj = target.closest('section.project'), wm = document.getElementById('wipe-mark');
     wm.innerHTML = proj ? pixSVG(proj.id) : '';
     w.style.transformOrigin = 'bottom';
@@ -1266,8 +1290,8 @@ const loupe = (() => {
     const mid = innerHeight * .4;
     const sec = [...document.querySelectorAll('main section, section.project')].find(s => !s.closest('[hidden]') && s.getBoundingClientRect().top <= mid && s.getBoundingClientRect().bottom > mid);
     at.textContent = sec ? (sec.querySelector('h3, h2')?.textContent || '') : '';
-    d.style.color = sec && sec.dataset.accent ? sec.dataset.accent : '#E9E4D6';
-    d.style.color = 'color-mix(in srgb,' + d.style.color + ' 60%,#0F181E)';
+    d.style.color = sec && sec.dataset.accent ? sec.dataset.accent : '#EFEFEF';
+    d.style.color = 'color-mix(in srgb,' + d.style.color + ' 60%,#0B0B0B)';
   };
   addEventListener('scroll', () => {
     if (!raf) raf = requestAnimationFrame(place);
@@ -1413,7 +1437,7 @@ document.querySelectorAll('section.project .p-head .term').forEach(t => {
     }).filter(Boolean).sort((a, b) => b.score - a.score);
     if (newest || oldest) res = (oldest ? res.sort((a, b) => b.n - a.n) : res.sort((a, b) => a.n - b.n)).slice(0, words.length ? 9 : 1);
     if (acts.length && !groups.length) res = [];
-    const html = acts.map(a => row(a.href || '#', '#C7BFAE', plus, a.t, '', esc(a.d), (a.dl ? ' download' : '') + (a.fn ? ` data-act="${ACT.indexOf(a)}"` : ''))).join('')
+    const html = acts.map(a => row(a.href || '#', '#BDBDBD', plus, a.t, '', esc(a.d), (a.dl ? ' download' : '') + (a.fn ? ` data-act="${ACT.indexOf(a)}"` : ''))).join('')
       + res.map(r => row('#' + r.id, r.c, pixSVG(r.id), r.title, r.no, r.sub)).join('');
     out.innerHTML = html || '<li class="none">Nothing for that yet. Try a place, a drawing type or a course.</li>';
     out.hidden = false; inp.setAttribute('aria-expanded', 'true');
@@ -1452,6 +1476,17 @@ document.querySelectorAll('#work .index a').forEach(a => {
 document.querySelectorAll('#work .index .term, section.project .p-head .term').forEach(t => {
   [...t.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).forEach(n => { const y = document.createElement('span'); y.className = 'yr'; y.textContent = n.textContent; n.replaceWith(y); });
 });
+</script>
+<script>
+/* ===== By type grid ===== */
+(() => {
+  const grid=document.querySelector('.tgrid'), bar=document.querySelector('.tfilt'); if(!grid) return;
+  const figs=[...document.querySelectorAll('#projects section.project > .plates figure[data-kind]')];
+  const draw=k=>{ grid.innerHTML=figs.filter(f=>f.dataset.kind===k).map(f=>{const img=f.querySelector('img'), sec=f.closest('section'), t=(f.querySelector('figcaption strong')||{}).textContent||'';
+    return `<a href="#${f.id}"><div class="tb${f.classList.contains('draw')?' pad':''}"><img src="${img.getAttribute('src')}" alt="${img.alt}" loading="lazy"></div><span><b>${t.replace(/\.$/,'')}</b> · ${sec.querySelector('h3').textContent.trim()}</span></a>`}).join(''); };
+  bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); draw(b.dataset.k);});
+  draw('drawing');
+})();
 </script>
 </body>
 </html>
