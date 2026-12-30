@@ -521,6 +521,81 @@ body,input,button,textarea{text-transform:lowercase}
 
 /* headings and project names keep their own case */
 h1,h2,h3,.index .title,.tgrid b,.p-head h3,figcaption strong,#pop h2,.foot-name{text-transform:none}
+
+/* ===== Black and white only: no cream left; floating surfaces are dark, see-through glass ===== */
+:root{--glass:rgba(22,22,22,.55);--glass-strong:rgba(18,18,18,.72);--glass-line:rgba(255,255,255,.14)}
+.glass,#pop,.top,#ctx,#hs-out,#toast,#datum,#coord,#hcard{
+  --ink:#F2F2F2;--paper:#0B0B0B;--graphite:#9A9A9A;--line:rgba(255,255,255,.14);--marker:#FFFFFF;--sheet:#141414;
+  background:var(--glass)!important;color:#F2F2F2!important;border:1px solid var(--glass-line)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);box-shadow:0 18px 50px rgba(0,0,0,.45)!important}
+#pop,#ctx,#hs-out{background:var(--glass-strong)!important}
+#pop.on{box-shadow:0 24px 60px rgba(0,0,0,.55)!important}
+.top nav a,.top a,.top button,#ctx button,#hs-out a,#pop a,#hcard{color:#F2F2F2!important}
+#ctx button:hover,#ctx button:focus-visible,#hs-out a:hover,#hs-out a[aria-selected="true"],.top nav a:hover{background:rgba(255,255,255,.1)!important}
+#hs-out a .sh,#hs-out a small,#hcard .term,.hs-ic,.hs kbd,#ctx button span{color:#9A9A9A!important}
+.hs kbd{border-color:rgba(255,255,255,.22)!important}
+#hs-in{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.14)!important;color:#F2F2F2!important}
+#hs-in::placeholder{color:#8A8A8A}
+/* hero card: both faces dark glass */
+.tb-front,.tb-back{--ink:#F2F2F2;--graphite:#9A9A9A;--line:rgba(255,255,255,.14);--marker:#FFFFFF;color:#F2F2F2!important;
+  background:rgba(18,18,18,.55)!important;border-color:rgba(255,255,255,.14)!important;-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+.tb-back .bk-k,.tb-back .bk-s,.tb-turn{color:#9A9A9A!important}
+.tb-back a{color:#F2F2F2!important}
+.tb-back a:hover,.tb-back a:focus-visible{background:#F2F2F2!important;color:#0B0B0B!important}
+/* the drafting grid suits the page now: on by default, in white */
+#grid{background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),
+  linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px)}
+#loupe{border-color:rgba(255,255,255,.4)}
+
+/* ===== Hero card, HUD style: hairline frame, corner ticks, mono read-outs ===== */
+.tb-front,.tb-back{border-radius:4px!important;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)) ,rgba(10,10,10,.5)!important;
+  border:1px solid rgba(255,255,255,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 80px rgba(0,0,0,.5)}
+.tb-front::before,.tb-front::after,.tb-back::before,.tb-back::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none;border:0 solid #FFFFFF}
+.tb-front::before,.tb-back::before{left:-1px;top:-1px;border-left-width:2px;border-top-width:2px}
+.tb-front::after,.tb-back::after{right:-1px;bottom:-1px;border-right-width:2px;border-bottom-width:2px}
+.tb-front{grid-template-columns:auto 1fr!important}
+.tb-front .hud{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.1);
+  font:500 11px var(--mono);letter-spacing:.06em;color:#8C8C8C;text-transform:uppercase}
+.tb-front .hud .live{display:inline-flex;align-items:center;gap:7px;color:#CFCFCF}
+.tb-front .hud .live::before{content:"";width:6px;height:6px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 8px #FFFFFF;animation:hudblink 2.4s steps(2) infinite}
+@keyframes hudblink{50%{opacity:.25}}
+.tb-front .tb-mark{border-right:1px solid rgba(255,255,255,.1)!important}
+.hero .tb-front h1{font-weight:500;letter-spacing:-.025em;font-size:clamp(32px,3.8vw,52px);border-bottom:1px solid rgba(255,255,255,.1)}
+.hero .tb-front .kicker{color:#FFFFFF;border-bottom:1px solid rgba(255,255,255,.1)}
+.tb-front .stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.1)}
+.tb-front .stats div{padding:9px 14px;border-right:1px solid rgba(255,255,255,.1);font:500 11px var(--mono);letter-spacing:.06em;color:#8C8C8C;text-transform:uppercase}
+.tb-front .stats div:last-child{border-right:0}
+.tb-front .stats b{display:block;font:500 20px var(--font);letter-spacing:-.02em;color:#FFFFFF;text-transform:none;margin-bottom:1px}
+.tb-front .tb-turn{top:auto;bottom:auto;position:static;justify-self:end}
+.tb-front .hud .tb-turn{color:#8C8C8C!important}
+@media (prefers-reduced-motion:reduce){.tb-front .hud .live::before{animation:none}}
+@media (max-width:700px){.tb-front .stats b{font-size:16px}.tb-front .hud{font-size:10px}}
+
+/* ===== Modern pass: soft depth instead of offset pixel shadows, smooth motion, glass controls ===== */
+.plates img,.plates .pc,.tgrid .tb{border-radius:10px!important;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s cubic-bezier(.2,.8,.2,1)!important}
+.plates figure:hover img,.plates .draw:hover .pc,.tgrid a:hover .tb{transform:translateY(-4px)!important;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--marker) 55%,transparent),0 18px 50px rgba(0,0,0,.55),0 0 40px color-mix(in srgb,var(--marker) 14%,transparent)!important}
+.plates .draw:hover img{box-shadow:none!important;transform:none!important}
+.btn,.more{border-radius:999px!important;border:1px solid rgba(255,255,255,.22)!important;background:rgba(255,255,255,.04)!important;box-shadow:none!important;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background-color .25s,border-color .25s,color .25s,transform .25s cubic-bezier(.2,.8,.2,1)!important}
+.btn:hover,.btn:focus-visible,.more:hover{background:#F2F2F2!important;color:#0B0B0B!important;border-color:#F2F2F2!important;transform:translateY(-2px)!important}
+#work .btn.more{border-radius:12px!important;border-style:dashed!important}
+#lb .lb-close,#lb .lb-nav{border-radius:999px!important;border:1px solid rgba(255,255,255,.2)!important;background:rgba(20,20,20,.6)!important;box-shadow:none!important;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background-color .2s,transform .2s!important}
+#lb .lb-close:hover,#lb .lb-nav:hover{background:rgba(255,255,255,.16)!important;transform:none!important}
+#lb img{border-radius:10px}
+#pop.on{box-shadow:0 30px 80px rgba(0,0,0,.6)!important}
+/* the preview that follows the pointer over the work list: a glass card with a thin project-colour edge */
+#pv{border-radius:14px!important;padding:6px;background:rgba(18,18,18,.6)!important;-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 0 1px color-mix(in srgb,var(--c) 0%,transparent),0 24px 60px rgba(0,0,0,.55),0 0 50px color-mix(in srgb,var(--c) 22%,transparent)!important;
+  transition:opacity .25s,transform .25s cubic-bezier(.2,.8,.2,1)!important}
+#pv img{border-radius:9px;display:block;width:100%}
+#pv::before{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;border-radius:2px;background:var(--c);box-shadow:0 0 12px var(--c);z-index:1}
+
+.tb-front{grid-template-areas:"hud hud" "mark name" "mark kick" "mark desc" "stats stats"!important;grid-template-columns:auto 1fr!important;grid-template-rows:auto auto auto 1fr auto}
+.tb-front .hud{grid-area:hud}.tb-front .tb-mark{grid-area:mark;grid-row:auto!important}.tb-front h1{grid-area:name}.tb-front .kicker{grid-area:kick}
+.tb-front p:not(.kicker){grid-area:desc}.tb-front .stats{grid-area:stats}
+@media (max-width:700px){.tb-front .hud span:nth-child(2){display:none}}
 </style>
 </head>
 <body>
@@ -566,10 +641,11 @@ h1,h2,h3,.index .title,.tgrid b,.p-head h3,figcaption strong,#pop h2,.foot-name{
   <div class="hero-text" role="button" tabindex="0" aria-label="Turn the card for contact details">
     <div class="tb-in">
       <div class="tb-front">
+    <div class="hud"><span class="live">Taşkışla, Istanbul</span><span>41.04° N · 28.99° E</span><span class="tb-turn" aria-hidden="true">Turn ↻</span></div>
     <div class="tb-mark"><svg class="me" viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h1v1h-1zM4 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1z"/></svg></div><h1>Ali Çolak</h1>
     <p class="kicker">Architecture Portfolio, 2023–2026</p>
     <p>Architecture student at Istanbul Technical University, working between the city, the model table and the drawing.</p>
-        <span class="tb-turn" aria-hidden="true">Turn</span>
+        <div class="stats"><div><b class="st-p">10</b>projects</div><div><b class="st-s">6</b>semesters</div><div><b>2</b>internships</div></div>
       </div>
       <div class="tb-back">
         <span class="bk-k">Contact</span>
@@ -581,7 +657,7 @@ h1,h2,h3,.index .title,.tgrid b,.p-head h3,figcaption strong,#pop h2,.foot-name{
     </div>
   </div>
   <a id="hcard" class="glass" href="#"><img alt=""><span class="term"></span><b></b><em>Open project</em></a>
-  <div class="hint">Move the disc through the drawing, click for the next one</div>
+  <div class="hint">Hit the balls with the disc, click for the next one</div>
 </section>
 
 <section id="work" class="work" data-bg="#0B0B0B" data-accent="#FFFFFF">
@@ -746,7 +822,7 @@ h1,h2,h3,.index .title,.tgrid b,.p-head h3,figcaption strong,#pop h2,.foot-name{
   </header>
   <div class="plates">
     <figure id="f-ks-render" data-kind="visual" class="full render"><img src="p2/ks-render.jpg" alt="Between the wall and the gardens" loading="lazy" style="max-width:2600px"><figcaption><strong>Between the wall and the gardens.</strong> The units among the bostans under the Theodosian walls.</figcaption></figure>
-    <figure id="f-ks-axo" data-kind="drawing" class="half draw"><div class="pc"><img src="p2/ks-axo.jpg" alt="Axonometric, 1:500" loading="lazy" style="max-width:2200px"></div><figcaption><strong>Axonometric, 1:500.</strong> The units stepping down the terrain beside the wall.</figcaption></figure>
+    <figure id="f-ks-axo" data-kind="drawing" class="half draw"><div class="pc"><img src="p2/ks-axo.jpg" alt="Axonometric, 1:500" loading="lazy" style="max-width:2087px"></div><figcaption><strong>Axonometric, 1:500.</strong> The units stepping down the terrain beside the wall.</figcaption></figure>
     <figure id="f-ks-wall-module" data-kind="collage" class="half render"><img src="p2/ks-wall-module.jpg" alt="Module and wall" loading="lazy" style="max-width:2000px"><figcaption><strong>Module and wall.</strong> A frame unit set against the stone of the land walls.</figcaption></figure>
     <figure id="f-ks-modules" data-kind="visual" class="half render"><img src="p2/ks-modules.jpg" alt="Module types" loading="lazy" style="max-width:1600px"><figcaption><strong>Module types.</strong> The steel frame filled in different ways, from open platforms to closed rooms.</figcaption></figure>
     <figure id="f-ks-garden" data-kind="visual" class="half render"><img src="p2/ks-garden.jpg" alt="Platforms" loading="lazy" style="max-width:1600px"><figcaption><strong>Platforms.</strong> Shared platforms for gardening, rest and group sessions.</figcaption></figure>
@@ -912,70 +988,102 @@ const pixSVG = id => {
 // put each project's mark in the work list and on its project title
 document.querySelectorAll('#work .index a').forEach(a => a.querySelector('.title').insertAdjacentHTML('afterbegin', pixSVG(a.getAttribute('href').slice(1))));
 document.querySelectorAll('section.project').forEach(p => p.querySelector('h3').insertAdjacentHTML('afterbegin', pixSVG(p.id)));
-/* ===== Hero: one of my drawings, made of grains; the disc pushes them away and they settle back ===== */
+/* ===== Hero: a drawing, model or collage made of small balls; the disc knocks them away, they roll back, a click brings the next one ===== */
 (() => {
   const cv = document.getElementById('field'), ctx = cv.getContext('2d'), hint = document.querySelector('.hint');
   const SHAPES = [
-    {src: 'p2/bio-axo-hand.jpg', id: 'bio', label: 'Axonometric, drawn by hand'},
-    {src: 'p2/ks-axo.jpg', id: 'karasurlari', label: 'Axonometric, Karasurları'},
-    {src: 'p2/sv-cad-elev.jpg', id: 'survey', label: 'Elevation, measured survey'},
-    {src: 'p2/p1-type.jpg', id: 'stairs', label: 'Typography composition, Stairways to Power', crop: [.07, .05, .07, .05]}
+    {src: 'p2/bio-axo-hand.jpg', id: 'bio', label: 'Axonometric, drawn by hand', kind: 'line'},
+    {src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/P%C3%B3rtico_da_Lisnave_-_Cacilhas_-_Portugal_%286528244413%29.jpg/1280px-P%C3%B3rtico_da_Lisnave_-_Cacilhas_-_Portugal_%286528244413%29.jpg', id: 'lisnave', label: 'The Lisnave gantry crane (photo: Vitor Oliveira, CC BY-SA 2.0)', kind: 'photo', keep: 'red'},
+    {src: 'p2/lis-model-1.jpg', id: 'lisnave', label: 'Site model, Old Lisnave Shipyard', kind: 'photo'},
+    {src: 'p2/ks-axo.jpg', id: 'karasurlari', label: 'Axonometric, Karasurları', kind: 'line'},
+    {src: 'p2/lis-strata.jpg', id: 'lisnave', label: 'Collage, Old Lisnave Shipyard', kind: 'photo', crop: [0, 0, 0, .66]},
+    {src: 'p2/yet-model.jpg', id: 'model', label: '1:20 section model', kind: 'photo'},
+    {src: 'p2/sv-cad-elev.jpg', id: 'survey', label: 'Elevation, measured survey', kind: 'line'},
+    {src: 'p2/p1-letters-2.jpg', id: 'stairs', label: 'Letter model, Stairways to Power', kind: 'photo'},
+    {src: 'p2/bio-72.jpg', id: 'bio', label: 'Collage model, biomaterial studies', kind: 'photo'}
   ].map(s => ({...s, accent: document.getElementById(s.id)?.dataset.accent || '#FFFFFF'}));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W, H, dpr, N, P = [], cur = 0, homes = [], mouse = {x: -9999, y: -9999, px: -9999, py: -9999, on: false};
-  const imgs = SHAPES.map(s => { const i = new Image(); i.src = s.src; return i; });
+  let W, H, dpr, N, GAP, RAD, P = [], cur = 0, homes = [], mouse = {x: -9999, y: -9999, px: -9999, py: -9999, on: false};
+  const imgs = SHAPES.map(s => { const i = new Image(); if (/^https?:/.test(s.src)) i.crossOrigin = 'anonymous'; i.src = s.src; return i; });
   const ready = i => i.complete && i.naturalWidth ? Promise.resolve(i) : new Promise(r => { i.onload = () => r(i); i.onerror = () => r(null); });
-  // the box the drawing sits in: right of the name card on wide screens, above it on narrow ones
-  const box = () => W < 700 ? {x: 16, y: 84, w: W - 32, h: H * .52} : {x: W * .4, y: 96, w: W * .56, h: H - 180};
-  function sample(img) {
-    const cr = SHAPES[imgs.indexOf(img)].crop || [0, 0, 0, 0], iw = img.naturalWidth, ih = img.naturalHeight;
+  const box = () => W < 700 ? {x: 16, y: 84, w: W - 32, h: H * .5} : {x: W * .4, y: 96, w: W * .56, h: H - 180};
+  const LINE = '#D9D9D9';
+  function sample(img, s) {
+    const cr = s.crop || [0, 0, 0, 0], iw = img.naturalWidth, ih = img.naturalHeight;
     const sx = iw * cr[0], sy = ih * cr[1], sw = iw * (1 - cr[0] - cr[2]), sh = ih * (1 - cr[1] - cr[3]);
-    const b = box(), s = Math.min(b.w / sw, b.h / sh), w = Math.round(sw * s), h = Math.round(sh * s);
+    const b = box(), k = Math.min(b.w / sw, b.h / sh), w = Math.round(sw * k), h = Math.round(sh * k);
     const ox = b.x + (b.w - w) / 2, oy = b.y + (b.h - h) / 2, o = document.createElement('canvas'); o.width = w; o.height = h;
-    const c = o.getContext('2d', {willReadFrequently: true}); c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
-    const d = c.getImageData(0, 0, w, h).data, L = new Float32Array(w * h), pts = [];
-    for (let i = 0; i < w * h; i++) L[i] = d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11;
-    // lines shrink to grey when the drawing is scaled down, so the cut-off follows the sheet's own paper tone
-    const paper = [...L.filter((_, i) => i % 7 === 0)].sort((a, b) => a - b)[Math.floor(L.length / 7 * .6)];
-    const cut = paper - 38;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = L[y * w + x]; if (v < cut && Math.random() < .25 + .75 * Math.min(1, (cut - v) / 90)) pts.push([ox + x, oy + y]); }
+    const c = o.getContext('2d', {willReadFrequently: true}); c.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+    const d = c.getImageData(0, 0, w, h).data, px = (x, y) => { const i = (y * w + x) * 4; return [d[i], d[i + 1], d[i + 2]]; };
+    const pts = [];
+    if (s.kind === 'line') {
+      // drawings: every dark point of the line work, at a fine step, all in one light grey
+      const L = (x, y) => { const p = px(x, y); return p[0] * .3 + p[1] * .59 + p[2] * .11; };
+      const tones = []; for (let y = 0; y < h; y += 6) for (let x = 0; x < w; x += 6) tones.push(L(x, y)); tones.sort((a, b) => a - b);
+      const cut = tones[Math.floor(tones.length * .6)] - 38;
+      for (let y = 0; y < h; y += GAP * .7) for (let x = 0; x < w; x += GAP * .7) { const X = x | 0, Y = y | 0; if (L(X, Y) < cut) pts.push([ox + X, oy + Y, s.color || LINE]); }
+    } else {
+      // photos: the board colour from the corners; every ball that is not board keeps the photo's own colour
+      const cs = [px(2, 2), px(w - 3, 2), px(2, h - 3), px(w - 3, h - 3)], bg = [0, 1, 2].map(j => cs.reduce((a, p) => a + p[j], 0) / 4);
+      for (let y = 0; y < h; y += GAP) for (let x = 0; x < w; x += GAP) {
+        const p = px(x | 0, y | 0), dist = Math.hypot(p[0] - bg[0], p[1] - bg[1], p[2] - bg[2]);
+        const keep = s.keep === 'red' ? p[0] > 100 && p[0] - p[1] > 40 && p[0] - p[2] > 40 : dist > 30;
+        if (keep) { const lum = p[0] * .3 + p[1] * .59 + p[2] * .11, lift = lum < 70 ? 70 - lum : 0; // very dark parts lifted so they read on black
+          pts.push([ox + x, oy + y, `rgb(${Math.min(255, p[0] + lift) & 248},${Math.min(255, p[1] + lift) & 248},${Math.min(255, p[2] + lift) & 248})`]); }
+      }
+    }
     for (let i = pts.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [pts[i], pts[j]] = [pts[j], pts[i]]; }
-    const out = []; for (let i = 0; i < N; i++) out.push(pts.length ? pts[i % pts.length] : [W / 2, H / 2]);
+    // balls with no place in this picture park off to the side, out of sight
+    const out = []; for (let i = 0; i < N; i++) out.push(i < pts.length ? pts[i] : [b.x + Math.random() * b.w, H + 40 + Math.random() * 60, LINE]);
     return out;
   }
   async function build() {
     dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    N = W < 700 ? 3200 : 7000;
+    const narrow = W < 700; GAP = narrow ? 5 : 6.5; RAD = narrow ? 1.9 : 2.5; N = narrow ? 2600 : 5200;
     const all = await Promise.all(imgs.map(ready));
-    homes = all.map(i => i ? sample(i) : null);
-    if (P.length !== N) P = Array.from({length: N}, () => ({x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, f: .35 + Math.random() * 1.1}));
+    homes = all.map((i, k) => { try { return i ? sample(i, SHAPES[k]) : null; } catch (e) { return null; } });
+    if (P.length !== N) P = Array.from({length: N}, () => ({x: Math.random() * W, y: H + Math.random() * 200, vx: 0, vy: 0, f: .35 + Math.random() * 1.1, hit: 0}));
     setShape(cur);
   }
   function setShape(i) {
     cur = i; const h = homes[cur]; if (!h) return;
-    P.forEach((p, k) => { p.hx = h[k][0]; p.hy = h[k][1]; });
-    if (hint) hint.innerHTML = `<b style="color:${SHAPES[cur].accent};font-weight:500">${SHAPES[cur].label}</b> · move the disc through it, click for the next drawing`;
+    P.forEach((p, k) => { p.hx = h[k][0]; p.hy = h[k][1]; p.c = h[k][2]; });
+    if (hint) hint.innerHTML = `<b style="color:${SHAPES[cur].accent};font-weight:500">${SHAPES[cur].label}</b> · hit the balls with the disc, click for the next one`;
   }
-  const R = () => W < 700 ? 60 : 95;
+  const HIT = 24; // the disc's radius, a little over the drawn disc so a touch counts
   function frame() {
     ctx.clearRect(0, 0, W, H);
-    const sc = Math.min(1, Math.max(0, scrollY / H)), drop = sc * sc * H * .9, r = R(), r2 = r * r;
-    const mvx = mouse.x - mouse.px, mvy = mouse.y - mouse.py; mouse.px = mouse.x; mouse.py = mouse.y;
-    const acc = SHAPES[cur].accent;
-    const calm = [], busy = [];
+    const sc = Math.min(1, Math.max(0, scrollY / H)), drop = sc * sc * H * .9;
+    let mvx = mouse.x - mouse.px, mvy = mouse.y - mouse.py; mouse.px = mouse.x; mouse.py = mouse.y;
+    const sp = Math.hypot(mvx, mvy); if (sp > 60) { mvx *= 60 / sp; mvy *= 60 / sp; }
+    const R = HIT + RAD, groups = new Map();
     for (const p of P) {
       if (mouse.on) {
         const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
-        if (d2 < r2 && d2 > .01) { const d = Math.sqrt(d2), f = (1 - d / r) * 2.6; p.vx += dx / d * f + mvx * .06 * (1 - d / r); p.vy += dy / d * f + mvy * .06 * (1 - d / r); }
+        if (d2 < R * R) { // a hit: the ball is pushed out of the disc and takes the disc's speed, like a struck ball
+          const d = Math.sqrt(d2) || .01, nx = dx / d, ny = dy / d, dot = mvx * nx + mvy * ny;
+          p.x = mouse.x + nx * R; p.y = mouse.y + ny * R;
+          p.vx += nx * (1.5 + Math.max(0, dot) * 1.15) + mvx * .35; p.vy += ny * (1.5 + Math.max(0, dot) * 1.15) + mvy * .35;
+          p.hit = 1;
+        }
       }
-      p.vx += (p.hx - p.x) * .028; p.vy += (p.hy - p.y) * .028; p.vx *= .86; p.vy *= .86;
+      // a struck ball rolls freely for a moment, then is drawn back home
+      const pull = p.hit > .02 ? .004 : .03; p.hit *= .985;
+      p.vx += (p.hx - p.x) * pull; p.vy += (p.hy - p.y) * pull;
+      const damp = p.hit > .02 ? .965 : .84; p.vx *= damp; p.vy *= damp;
       p.x += p.vx; p.y += p.vy;
-      (Math.abs(p.vx) + Math.abs(p.vy) > 1.2 ? busy : calm).push(p);
+      if (p.x < RAD) { p.x = RAD; p.vx = Math.abs(p.vx) * .7; } else if (p.x > W - RAD) { p.x = W - RAD; p.vx = -Math.abs(p.vx) * .7; }
+      if (p.y < RAD) { p.y = RAD; p.vy = Math.abs(p.vy) * .7; }
+      const moving = Math.abs(p.vx) + Math.abs(p.vy) > 2.2, col = moving && SHAPES[cur].kind === 'line' && !SHAPES[cur].color ? SHAPES[cur].accent : moving && SHAPES[cur].color ? '#FFFFFF' : p.c;
+      let g = groups.get(col); if (!g) groups.set(col, g = []); g.push(p);
     }
     ctx.globalAlpha = 1 - sc * .85;
-    ctx.fillStyle = '#D6D6D6'; for (const p of calm) ctx.fillRect(p.x, p.y + drop * p.f, 1.6, 1.6);
-    ctx.fillStyle = acc; for (const p of busy) ctx.fillRect(p.x, p.y + drop * p.f, 2, 2); // grains in motion take the project's colour
+    for (const [col, g] of groups) { // one path per colour keeps thousands of balls cheap
+      ctx.fillStyle = col; ctx.beginPath();
+      for (const p of g) { const y = p.y + drop * p.f; ctx.moveTo(p.x + RAD, y); ctx.arc(p.x, y, RAD, 0, 6.2832); }
+      ctx.fill();
+    }
     ctx.globalAlpha = 1;
     if (!reduce && onScreen) requestAnimationFrame(frame); else running = false;
   }
@@ -987,12 +1095,12 @@ document.querySelectorAll('section.project').forEach(p => p.querySelector('h3').
   hero.addEventListener('pointerleave', () => mouse.on = false);
   hero.addEventListener('touchmove', e => set(e.touches[0].clientX, e.touches[0].clientY), {passive: true});
   hero.addEventListener('touchend', () => mouse.on = false);
-  // click: the grains burst from the disc and gather into the next drawing
+  // click: the balls burst away from the disc and come together as the next piece
   hero.addEventListener('click', e => {
     if (e.target.closest('.hero-text, a, button')) return;
     const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
-    for (const p of P) { const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1, f = 4 + Math.random() * 10; p.vx += dx / d * f; p.vy += dy / d * f; }
-    setShape((cur + 1) % SHAPES.length); if (reduce) frame();
+    for (const p of P) { const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1, f = 3 + Math.random() * 9; p.vx += dx / d * f; p.vy += dy / d * f; p.hit = .4; }
+    let n = (cur + 1) % SHAPES.length; while (!homes[n] && n !== cur) n = (n + 1) % SHAPES.length; setShape(n); if (reduce) frame();
   });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 150); });
   build().then(() => requestAnimationFrame(frame));
@@ -1218,7 +1326,7 @@ const toast = (() => {
 })();
 const prefs = (() => { let p = {}; try { p = JSON.parse(localStorage.getItem('ac-prefs') || '{}'); } catch (e) {}
   return {get: (k, d) => k in p ? p[k] : d, set: (k, v) => { p[k] = v; try { localStorage.setItem('ac-prefs', JSON.stringify(p)); } catch (e) {} }}; })();
-document.documentElement.classList.toggle('grid-on', prefs.get('grid', false));
+document.documentElement.classList.toggle('grid-on', prefs.get('grid', true));
 
 // loupe: a round lens that magnifies plates under the pointer (mouse only)
 const loupe = (() => {
@@ -1381,6 +1489,10 @@ document.querySelectorAll('section.project .p-head .term').forEach(t => {
   addEventListener('pointerup', () => r.classList.remove('down'));
   document.addEventListener('mouseleave', () => r.classList.remove('on'));
 })();
+
+/* ===== Hero card read-outs: counted from the page ===== */
+(() => { const ps = document.querySelectorAll('section.project'), terms = new Set([...ps].map(p => (p.querySelector('.term')?.textContent.match(/\d{4}–\d{2} (Fall|Spring)/) || [])[0]).filter(Boolean));
+  const a = document.querySelector('.st-p'), b = document.querySelector('.st-s'); if (a) a.textContent = ps.length; if (b) b.textContent = terms.size; })();
 
 /* ===== Hero card: click (or Enter / Space) turns it over ===== */
 (() => {
