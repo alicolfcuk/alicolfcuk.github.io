@@ -493,6 +493,15 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
 .lv{display:flex;gap:4px}.lv i{width:10px;height:10px;border:1px solid var(--graphite)}.lv i.on{background:var(--ink);border-color:var(--ink)}
 .hand li{padding:7px 0;border-bottom:1px solid var(--line)}
 @media (max-width:700px){.skills{grid-template-columns:1fr}}
+
+/* ===== Work list: coloured icons, soft hover, pointer preview ===== */
+.index .strip{display:none}
+.index a:hover,.index a:focus-visible{background:color-mix(in srgb,var(--c) 16%,transparent)!important;color:var(--ink)!important;border-color:color-mix(in srgb,var(--c) 55%,transparent)!important}
+.index a:hover .term,.index a:hover .kind,.index a:hover .sh,.index a:hover .sem{color:var(--graphite)!important}
+.index .pi,.index a:hover .pi,.index a:focus-visible .pi{color:var(--c)!important}
+.index .term .sh{color:var(--c)}
+#pv{position:fixed;left:0;top:0;z-index:40;width:260px;pointer-events:none;opacity:0;transition:opacity .18s;border-radius:8px;overflow:hidden;background:#DEDDDB;box-shadow:0 0 0 1px var(--c),8px 8px 0 color-mix(in srgb,var(--c) 70%,transparent)}
+#pv.on{opacity:1}#pv img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 </style>
 </head>
 <body>
@@ -563,15 +572,15 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
   </div>
   <div class="filt" role="group" aria-label="Filter projects"><button type="button" aria-pressed="true" data-f="">All</button><button type="button" aria-pressed="false" data-f="studio">Studio</button><button type="button" aria-pressed="false" data-f="practice">Practice</button><button type="button" aria-pressed="false" data-f="making">Making</button></div>
   <ul class="index folded">
-    <li data-cat="studio"><a href="#lisnave" style="--c:#FFFFFF"><span class="term">2026–27 Fall</span><span class="title">Old Lisnave, Almada</span><span class="kind">Studio, in progress</span></a></li>
-    <li data-cat="practice"><a href="#survey" style="--c:#FFFFFF"><span class="term">2026–27 Fall</span><span class="title">Measured Survey, Cedid Ali Paşa</span><span class="kind">Survey and restoration</span></a></li>
-    <li data-cat="practice"><a href="#notperfect" style="--c:#FFFFFF"><span class="term">Summer 2026</span><span class="title">Not-Perfect, Kurtuluş</span><span class="kind">Internship, Base Architect</span></a></li>
-    <li data-cat="studio"><a href="#hotel" style="--c:#FFFFFF"><span class="term">2025–26 Spring</span><span class="title">Boutique Hotel, Kılıçalipaşa</span><span class="kind">Studio</span></a></li>
-    <li data-cat="studio"><a href="#uncanny" style="--c:#FFFFFF"><span class="term">2025–26 Fall</span><span class="title">The Uncanny</span><span class="kind">Studio</span></a></li>
-    <li data-cat="studio"><a href="#karasurlari" style="--c:#FFFFFF"><span class="term">2024–25 Spring</span><span class="title">Karasurları Healing Centre</span><span class="kind">Studio</span></a></li>
-    <li data-cat="making"><a href="#model" style="--c:#FFFFFF"><span class="term">2024–25 Spring</span><span class="title">1:20 Section Model</span><span class="kind">Building Elements Design</span></a></li>
-    <li data-cat="studio"><a href="#atlas" style="--c:#FFFFFF"><span class="term">2024–25 Fall</span><span class="title">Atlas, Cibali</span><span class="kind">Studio</span></a></li>
-    <li data-cat="making"><a href="#bio" style="--c:#FFFFFF"><span class="term">2023–24 Spring</span><span class="title">Biomaterial Studies</span><span class="kind">Studio</span></a></li>
+    <li data-cat="studio"><a href="#lisnave" style="--c:#E2463A"><span class="term">2026–27 Fall</span><span class="title">Old Lisnave, Almada</span><span class="kind">Studio, in progress</span></a></li>
+    <li data-cat="practice"><a href="#survey" style="--c:#A9C1D6"><span class="term">2026–27 Fall</span><span class="title">Measured Survey, Cedid Ali Paşa</span><span class="kind">Survey and restoration</span></a></li>
+    <li data-cat="practice"><a href="#notperfect" style="--c:#D9A45C"><span class="term">Summer 2026</span><span class="title">Not-Perfect, Kurtuluş</span><span class="kind">Internship, Base Architect</span></a></li>
+    <li data-cat="studio"><a href="#hotel" style="--c:#E0708C"><span class="term">2025–26 Spring</span><span class="title">Boutique Hotel, Kılıçalipaşa</span><span class="kind">Studio</span></a></li>
+    <li data-cat="studio"><a href="#uncanny" style="--c:#D99A8E"><span class="term">2025–26 Fall</span><span class="title">The Uncanny</span><span class="kind">Studio</span></a></li>
+    <li data-cat="studio"><a href="#karasurlari" style="--c:#B4CB8C"><span class="term">2024–25 Spring</span><span class="title">Karasurları Healing Centre</span><span class="kind">Studio</span></a></li>
+    <li data-cat="making"><a href="#model" style="--c:#F0A443"><span class="term">2024–25 Spring</span><span class="title">1:20 Section Model</span><span class="kind">Building Elements Design</span></a></li>
+    <li data-cat="studio"><a href="#atlas" style="--c:#74CEC6"><span class="term">2024–25 Fall</span><span class="title">Atlas, Cibali</span><span class="kind">Studio</span></a></li>
+    <li data-cat="making"><a href="#bio" style="--c:#D2AE7E"><span class="term">2023–24 Spring</span><span class="title">Biomaterial Studies</span><span class="kind">Studio</span></a></li>
   </ul>
   <button type="button" class="btn more" aria-expanded="false" aria-controls="projects" aria-label="Show all projects"><span class="more-t" aria-hidden="true"><span>Show all projects</span><span>Hide projects</span></span></button>
 </section>
@@ -1478,11 +1487,20 @@ document.querySelectorAll('#work .index a .term').forEach(t => {
   const m = t.textContent.match(/(\d{4})–\d{2} (Fall|Spring)/);
   t.insertAdjacentHTML('beforeend', `<span class="sem">${m ? 'Semester ' + ((+m[1] - 2023) * 2 + (m[2] === 'Fall' ? 1 : 2)) : 'Internship'}</span>`);
 });
-/* ===== Work list: the hovered row opens to a strip of its plates ===== */
-document.querySelectorAll('#work .index a').forEach(a => {
-  const imgs = [...document.querySelectorAll(`${a.getAttribute('href')} .plates img`)].slice(0, 4);
-  if (imgs.length) a.insertAdjacentHTML('beforeend', `<span class="strip" aria-hidden="true"><span>${imgs.map((im, i) => `<img src="${im.getAttribute('src')}" alt="" loading="lazy" style="--i:${i}">`).join('')}</span></span>`);
-});
+/* ===== Work list: one preview image follows the pointer over a row ===== */
+(() => {
+  if (!matchMedia('(hover:hover)').matches) return;
+  const pv = document.createElement('div'); pv.id = 'pv'; pv.innerHTML = '<img alt="">'; document.body.appendChild(pv);
+  const im = pv.firstChild; let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+  const loop = () => { x += (tx - x) * .18; y += (ty - y) * .18; pv.style.transform = `translate(${x}px,${y}px)`; raf = Math.abs(tx - x) + Math.abs(ty - y) > .5 ? requestAnimationFrame(loop) : 0; };
+  document.querySelectorAll('#work .index a').forEach(a => {
+    const src = document.querySelector(`${a.getAttribute('href')} > .plates img`)?.getAttribute('src');
+    if (!src) return;
+    a.addEventListener('mouseenter', e => { im.src = src; pv.style.setProperty('--c', a.style.getPropertyValue('--c')); x = tx = Math.max(innerWidth * .62, Math.min(e.clientX + 40, innerWidth - 300)); y = ty = e.clientY - 90; pv.style.transform = `translate(${x}px,${y}px)`; pv.classList.add('on'); });
+    a.addEventListener('mousemove', e => { tx = Math.max(innerWidth * .62, Math.min(e.clientX + 40, innerWidth - 300)); ty = e.clientY - 90; if (!raf) raf = requestAnimationFrame(loop); });
+    a.addEventListener('mouseleave', () => pv.classList.remove('on'));
+  });
+})();
 
 /* ===== Show the school semester only: the calendar term stays in the page (search reads it) but is hidden ===== */
 document.querySelectorAll('#work .index .term, section.project .p-head .term').forEach(t => {
