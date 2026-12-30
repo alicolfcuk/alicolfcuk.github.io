@@ -267,7 +267,7 @@ a,button,.plates img,#lb,#lb img{cursor:var(--cur-arrow,default)}
   background-size:120px 120px,120px 120px,24px 24px,24px 24px}
 .grid-on #grid{opacity:1}
 /* loupe */
-#loupe{position:fixed;left:0;top:0;z-index:40;width:190px;height:190px;border-radius:50%;pointer-events:none;background-color:#fff;background-repeat:no-repeat;
+#loupe{position:fixed;left:0;top:0;z-index:40;width:190px;height:190px;border-radius:50%;pointer-events:none;background-color:#DEDDDB;background-repeat:no-repeat;
   border:1px solid rgba(233,228,214,.7);box-shadow:0 0 0 4px rgba(6,21,34,.35),0 14px 40px rgba(0,0,0,.45);opacity:0;transition:opacity .15s}
 #loupe.on{opacity:1}
 @media (prefers-reduced-motion:reduce){#hcard,#ctx,#toast{transition:none}}
@@ -502,6 +502,21 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
 .index .term .sh{color:var(--c)}
 #pv{position:fixed;left:0;top:0;z-index:40;width:260px;pointer-events:none;opacity:0;transition:opacity .18s;border-radius:8px;overflow:hidden;background:#DEDDDB;box-shadow:0 0 0 1px var(--c),8px 8px 0 color-mix(in srgb,var(--c) 70%,transparent)}
 #pv.on{opacity:1}#pv img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+
+#lb img{cursor:zoom-in!important;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+#lb img.zoom{cursor:zoom-out!important;box-shadow:none;z-index:2}
+#lb .lb-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font:500 12px var(--mono);color:#bbb}
+
+.plates .pc.wide{overflow-x:auto;padding:clamp(10px,1.4vw,20px)}
+.plates .pc.wide img{height:min(560px,62vh);width:auto;max-width:none!important;margin:0}
+.plates .pc.wide::-webkit-scrollbar{height:8px}.plates .pc.wide::-webkit-scrollbar-thumb{background:#9a9a98;border-radius:4px}
+
+/* show / hide all projects: a quiet full-width bar instead of the offset button */
+#work .btn.more{display:flex;width:100%;justify-content:center;align-items:center;box-shadow:none!important;transform:none!important;border:1px dashed color-mix(in srgb,var(--ink) 28%,transparent);border-radius:10px;background:none;color:var(--graphite);font:500 13px var(--mono);padding:18px;margin-top:8px}
+#work .btn.more:hover,#work .btn.more:focus-visible{border-style:solid;border-color:var(--ink);color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+
+/* everything in lower case (English casing rules, so I becomes i) */
+body,input,button,textarea{text-transform:lowercase}
 </style>
 </head>
 <body>
@@ -602,13 +617,18 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
   </header>
   <div class="plates">
     <figure id="f-lis-map" data-kind="map" class="full render"><img src="p2/lis-map.jpg" alt="Fractal Lisnave" loading="lazy" style="max-width:3508px"><figcaption><strong>Fractal Lisnave.</strong> The whole yard at 1:1500, drawn as one map and printed across four A3 sheets.</figcaption></figure>
-    <figure id="f-lis-mid" data-kind="map" class="full render"><img src="p2/lis-mid.jpg" alt="Closer in" loading="lazy" style="max-width:2600px"><figcaption><strong>Closer in.</strong> The dry docks and the two hulls on the Tagus.</figcaption></figure>
     <figure id="f-lis-zoom-hull" data-kind="map" class="full render"><img src="p2/lis-zoom-hull.jpg" alt="At print size" loading="lazy" style="max-width:2200px"><figcaption><strong>At print size.</strong> Workers on a hull, gulls on the rail and people on the avenue behind the yard.</figcaption></figure>
-    <figure id="f-lis-section-full" data-kind="drawing" class="full draw"><div class="pc"><img src="p2/lis-section-full.jpg" alt="Section 2-2, 1:400" loading="lazy" style="max-width:2600px"></div><figcaption><strong>Section 2-2, 1:400.</strong> One cut through the yard from the city to the river, printed as seven A3 sheets.</figcaption></figure>
-    <figure id="f-lis-section-zoom" data-kind="drawing" class="full draw"><div class="pc"><img src="p2/lis-section-zoom.jpg" alt="Section 2-2, closer" loading="lazy" style="max-width:2646px"></div><figcaption><strong>Section 2-2, closer.</strong> The gantry crane, the dock and Almada behind it.</figcaption></figure>
+    <figure id="f-lis-hangar-aa" data-kind="drawing" class="full draw"><div class="pc"><img src="p2/lis-hangar-aa.jpg" alt="Section A-A" loading="lazy" style="max-width:2198px"></div><figcaption><strong>Section A-A.</strong> The hangars, the gantry crane and the dry dock, with Almada rising behind.</figcaption></figure>
+    <figure id="f-lis-hangar-bb" data-kind="drawing" class="full draw"><div class="pc"><img src="p2/lis-hangar-bb.jpg" alt="Section B-B" loading="lazy" style="max-width:2198px"></div><figcaption><strong>Section B-B.</strong> The dock, the crane and the hangars cut along the other line.</figcaption></figure>
+    <figure id="f-lis-r-birdseye" data-kind="visual" class="full render"><img src="p2/lis-r-birdseye.jpg" alt="Bird's-eye view" loading="lazy" style="max-width:2400px"><figcaption><strong>Bird's-eye view.</strong> The proposal across the docks, modelled in Blender.</figcaption></figure>
+    <figure id="f-lis-r-marsh" data-kind="visual" class="half render"><img src="p2/lis-r-marsh.jpg" alt="From the marsh pier" loading="lazy" style="max-width:2400px"><figcaption><strong>From the marsh pier.</strong> The steel frame over the reeds at the water's edge.</figcaption></figure>
+    <figure id="f-lis-r-hide" data-kind="visual" class="half render"><img src="p2/lis-r-hide.jpg" alt="From the terrace hide" loading="lazy" style="max-width:2400px"><figcaption><strong>From the terrace hide.</strong> The basins and the red gantry crane seen from the hide.</figcaption></figure>
+    <figure id="f-lis-r-carehouse" data-kind="visual" class="half render"><img src="p2/lis-r-carehouse.jpg" alt="Care house" loading="lazy" style="max-width:2400px"><figcaption><strong>Care house.</strong> The sunken courtyard and the glass façade.</figcaption></figure>
+    <figure id="f-lis-r-pool" data-kind="visual" class="half render"><img src="p2/lis-r-pool.jpg" alt="Outer pool" loading="lazy" style="max-width:2400px"><figcaption><strong>Outer pool.</strong> Ropes and islands in the outer pool.</figcaption></figure>
+    <figure id="f-lis-sec-hangar-cross" data-kind="drawing" class="full draw"><div class="pc wide"><img src="p2/lis-sec-hangar-cross.jpg" alt="Hangar cross-section, 1:200" loading="lazy" style="max-width:4550px"></div><figcaption><strong>Hangar cross-section, 1:200.</strong> The bird naves under the old roof trusses. Scroll sideways to follow the full section.</figcaption></figure>
+    <figure id="f-lis-sec-hangar-long" data-kind="drawing" class="full draw"><div class="pc wide"><img src="p2/lis-sec-hangar-long.jpg" alt="Hangar long section, 1:200" loading="lazy" style="max-width:5855px"></div><figcaption><strong>Hangar long section, 1:200.</strong> The hangar along its length.</figcaption></figure>
     <figure id="f-lis-model-1" data-kind="model" class="half grey"><img src="p2/lis-model-1.jpg" alt="Site model" loading="lazy" style="max-width:862px"><figcaption><strong>Site model.</strong> The dry docks and the Lisnave halls in cardboard.</figcaption></figure>
     <figure id="f-lis-model-2" data-kind="model" class="half grey"><img src="p2/lis-model-2.jpg" alt="Site model, base" loading="lazy" style="max-width:1034px"><figcaption><strong>Site model, base.</strong> The yard and the ridge built up in layers of cardboard.</figcaption></figure>
-    <figure id="f-lis-3dmodel" data-kind="visual" class="full render"><img src="p2/lis-3dmodel.jpg" alt="3D model" loading="lazy" style="max-width:2400px"><figcaption><strong>3D model.</strong> Margueira and Almada modelled in SketchUp as the base for the drawings.</figcaption></figure>
     <figure id="f-lis-strata" data-kind="collage" class="half draw"><div class="pc"><img src="p2/lis-strata.jpg" alt="The ground as archive" loading="lazy" style="max-width:1951px"></div><figcaption><strong>The ground as archive.</strong> One section through the yard read as layers, from waiting and emptying to building and filling.</figcaption></figure>
     <figure id="f-lis-sections" data-kind="drawing" class="half draw"><div class="pc"><img src="p2/lis-sections.jpg" alt="Sections at equal intervals" loading="lazy" style="max-width:1444px"></div><figcaption><strong>Sections at equal intervals.</strong> Lisnave and the Golden Horn cut the same way and stacked side by side.</figcaption></figure>
   </div>
@@ -627,7 +647,7 @@ html.ringed #field,html.ringed #field *{cursor:none!important}
 <section class="project" id="survey" data-bg="#0B0B0B" data-accent="#FFFFFF">
   <header class="p-head">
     <div><div class="term">2026–27 Fall</div><h3>Measured Survey, Cedid Ali Paşa</h3></div>
-    <div class="p-info"><dl><dt>Course</dt><dd>Survey and Restoration</dd><dt>Building</dt><dd>Cedid Ali Paşa Mescidi, Istanbul</dd><dt>Status</dt><dd>In progress</dd><dt>Instructor</dt><dd>Assoc. Prof. Dr. Lana Kudumovic</dd><dt>Team</dt><dd>Group A, with Yusuf Adem, Fatih Mehmet Yılmaz, İsmail Sarı and Haluk Emir Hasancebi</dd></dl><p>A measured survey of a small Ottoman mosque, drawn up from site measurements into CAD plans and elevations, with a research board on the building&#x27;s history.</p></div>
+    <div class="p-info"><dl><dt>Course</dt><dd>Survey and Restoration</dd><dt>Building</dt><dd>Cedid Ali Paşa Mescidi, Istanbul</dd><dt>Status</dt><dd>In progress</dd><dt>Instructor</dt><dd>Assoc. Prof. Dr. Lana Kudumovic</dd><dt>Team</dt><dd>Group A, with Yusuf Adem, Fatih Mehmet Yılmaz, Ismail Sarı and Haluk Emir Hasancebi</dd></dl><p>A measured survey of a small Ottoman mosque, drawn up from site measurements into CAD plans and elevations, with a research board on the building&#x27;s history.</p></div>
   </header>
   <div class="plates">
     <figure id="f-sv-sketch-plan" data-kind="sketch" class="half draw"><div class="pc"><img src="p2/sv-sketch-plan.jpg" alt="Site sketch, plan" loading="lazy" style="max-width:1489px"></div><figcaption><strong>Site sketch, plan.</strong> Measured on site and drawn by hand, with the triangulation lines.</figcaption></figure>
@@ -1176,7 +1196,8 @@ document.addEventListener('click', e => {
 
 /* ===== Header links open small pop-ups instead of scrolling ===== */
 (() => {
-  const pop = document.getElementById('pop'), links = [...document.querySelectorAll('.top nav a')];
+  const pop = document.getElementById('pop'), links = [...document.querySelectorAll('.top nav a')].filter(l => l.getAttribute('href') !== '#types');
+  const tl = document.querySelector('.top nav a[href="#types"]'); if (tl) tl.addEventListener('click', e => { e.preventDefault(); const t = document.getElementById('types'); window.scrollTo({top: t.getBoundingClientRect().top + scrollY - 90, behavior: 'smooth'}); });
   const about = document.querySelector('#about > div:nth-child(2)'), contact = document.getElementById('contact');
   const build = {
     work: () => '<h2>Work</h2><ul>' + [...document.querySelectorAll('#work .index a')].map(a =>
@@ -1222,12 +1243,12 @@ document.documentElement.classList.toggle('grid-on', prefs.get('grid', false));
 // loupe: a round lens that magnifies plates under the pointer (mouse only)
 const loupe = (() => {
   const L = document.getElementById('loupe'), Z = 2.6, R = 95;
-  let on = prefs.get('loupe', false); // off by default: the ring shows over plates; the right-click menu turns the lens on
+  let on = prefs.get('loupe2', true); // on by default: the ring shows over plates; the right-click menu turns the lens on
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   document.addEventListener('pointermove', e => {
     const im = on && fine && !document.getElementById('ctx').classList.contains('on') && e.target.closest && e.target.closest('.plates img');
     if (!im) { L.classList.remove('on'); return; }
-    const r = im.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    const r = im.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height, Z = Math.max(1.6, Math.min(3, (im.naturalWidth || r.width) / r.width));
     L.style.backgroundImage = `url("${im.currentSrc || im.src}")`;
     L.style.backgroundSize = `${r.width * Z}px ${r.height * Z}px`;
     L.style.backgroundPosition = `${R - fx * r.width * Z}px ${R - fy * r.height * Z}px`;
@@ -1235,7 +1256,7 @@ const loupe = (() => {
     L.classList.add('on');
   }, {passive: true});
   addEventListener('scroll', () => L.classList.remove('on'), {passive: true});
-  return {get on() { return on; }, toggle() { on = !on; prefs.set('loupe', on); if (!on) L.classList.remove('on'); return on; }};
+  return {get on() { return on; }, toggle() { on = !on; prefs.set('loupe2', on); if (!on) L.classList.remove('on'); return on; }};
 })();
 
 // right-click: the site's own menu (Shift + right-click keeps the browser's)
@@ -1516,6 +1537,27 @@ document.querySelectorAll('#work .index .term, section.project .p-head .term').f
     return `<a href="#${f.id}"><div class="tb${f.classList.contains('draw')?' pad':''}"><img src="${img.getAttribute('src')}" alt="${img.alt}" loading="lazy"></div><span><b>${t.replace(/\.$/,'')}</b> · ${sec.querySelector('h3').textContent.trim()}</span></a>`}).join(''); };
   bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); draw(b.dataset.k);});
   draw('drawing');
+})();
+</script>
+<script>
+/* ===== Lightbox: click the image to zoom in, move to pan, click again to zoom out ===== */
+(() => {
+  const lb = document.getElementById('lb'), img = lb && lb.querySelector('img'); if (!img) return;
+  const reset = () => { img.classList.remove('zoom'); img.style.transform = ''; img.style.transformOrigin = ''; };
+  const pan = e => { const r = img.getBoundingClientRect(); const s = img._s || 1;
+    const bx = (e.clientX - (r.left + r.width / 2)) , by = (e.clientY - (r.top + r.height / 2));
+    img.style.transformOrigin = `${((e.clientX - img._l) / img._w * 100).toFixed(1)}% ${((e.clientY - img._t) / img._h * 100).toFixed(1)}%`; };
+  img.addEventListener('click', e => {
+    e.stopPropagation();
+    if (img.classList.contains('zoom')) { reset(); return; }
+    img.getAnimations().forEach(a => a.cancel());
+    const r = img.getBoundingClientRect(); img._l = r.left; img._t = r.top; img._w = r.width; img._h = r.height;
+    img._s = Math.max(1.8, Math.min(3.2, (img.naturalWidth || r.width) / r.width));
+    img.classList.add('zoom'); pan(e); img.style.transform = `scale(${img._s})`;
+  });
+  img.addEventListener('mousemove', e => { if (img.classList.contains('zoom')) pan(e); });
+  new MutationObserver(() => { if (!lb.classList.contains('on')) reset(); }).observe(lb, {attributes: true, attributeFilter: ['class']});
+  img.addEventListener('load', reset);
 })();
 </script>
 </body>
